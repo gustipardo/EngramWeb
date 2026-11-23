@@ -6,7 +6,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   locale="en"
   title="Privacy Policy"
   description="How Engram (Conversational Flashcards) collects, uses, and shares your information."
-  effective="November 16, 2026"
+  effective="November 23, 2026"
   selfPath="/en/privacy"
   altPath="/privacy"
 >
@@ -20,7 +20,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   </p>
 
   <div class="summary">
-    <p><strong>The short version.</strong> We use Google Sign-In to create your account, and we store your plan and how many voice minutes you used this month. During a study session the text of each card is sent to ElevenLabs to record the tutor's voice reading it, the recording of each spoken answer goes through our server to OpenAI to be transcribed, and the transcript, together with the card, is sent to TypeSafe (Jev) to grade it. If you build a deck with AI, the request and files you choose are sent to OpenAI. We do not store your voice. Payments are handled entirely by Google Play. We do not sell your data. You can delete your account in the app.</p>
+    <p><strong>The short version.</strong> We use Google Sign-In to create your account, and we store your plan and how many voice minutes you used this month. During a study session the text of each card is sent to ElevenLabs to record the tutor's voice reading it, the recording of each spoken answer goes through our server to OpenAI to be transcribed, and the transcript, together with the card, is sent to TypeSafe (Jev) to grade it. If you build a deck with AI or ask for a hint, the request, the files you choose or the card's text are sent to DeepSeek, which processes them in China. We do not store your voice. Payments are handled entirely by Google Play. We do not sell your data. You can delete your account in the app.</p>
   </div>
 
   <h2>1. Who we are</h2>
@@ -71,7 +71,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <ul>
     <li><strong>ElevenLabs</strong>, to record the tutor reading the question and the answer, and the hint if you ask for one. This happens the first time the card is studied, a few cards ahead during a session, or when you download a deck's audio.</li>
     <li><strong>TypeSafe (Jev)</strong>, together with the transcript of your answer, to grade it or to recognize a voice command (repeat, hint, next card, end).</li>
-    <li><strong>OpenAI</strong>, only when you ask for a hint, to write it. We ask OpenAI not to store these requests.</li>
+    <li><strong>DeepSeek</strong>, only when you ask for a hint, to write it (see "Decks you create with AI" about DeepSeek).</li>
   </ul>
   <p>
     When you answer, the app saves the grade on your device: in your local
@@ -98,10 +98,22 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <p>
     When you use "Create with AI", the request you type, your answers to its
     questions, and any files you attach (PDF, slides, documents, images) are
-    sent through our server to <strong>OpenAI</strong> to write the deck, and a
+    sent through our server to <strong>DeepSeek</strong> to write the deck, and a
     summary of the request is sent to <strong>TypeSafe (Jev)</strong> to pick
-    the deck's settings. We ask OpenAI not to store these requests, and we do
-    not keep your files. The resulting deck is saved only on your device.
+    the deck's settings. We do not keep your files. The resulting deck is saved
+    only on your device.
+  </p>
+  <p>
+    DeepSeek is a service of Hangzhou DeepSeek Artificial Intelligence Co.,
+    Ltd., which processes and stores data in the People's Republic of China.
+    PDFs are uploaded to its file service so the model can read them: we ask
+    it to delete them within an hour and we delete them as soon as the request
+    is done. Under its terms, DeepSeek keeps what it receives while our
+    developer account exists and may use it, de-identified, to improve its
+    services; it currently offers developers no way to opt these requests out.
+    So we recommend that your request and files contain no personal data about
+    you or anyone else (for example, medical records or patients' health
+    data): the study material is enough to build the deck.
   </p>
 
   <h3>Plan and usage data</h3>
@@ -167,7 +179,8 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <ul>
     <li><strong>Google (Firebase Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Crashlytics):</strong> account sign-in, plan and usage records, backend logic, storage of recorded voice clips, and crash reports.</li>
     <li><strong>ElevenLabs:</strong> recording the tutor's voice from the text of cards, hints and the tutor's prewritten phrases.</li>
-    <li><strong>OpenAI:</strong> transcribing your spoken answers, writing hints when you ask for one, and writing decks you create with AI.</li>
+    <li><strong>OpenAI:</strong> transcribing your spoken answers.</li>
+    <li><strong>DeepSeek (China):</strong> writing decks you create with AI and hints when you ask for one.</li>
     <li><strong>TypeSafe (Jev):</strong> grading your transcribed answers against the card, recognizing voice commands, and choosing settings for decks you create with AI.</li>
     <li><strong>Google Play Billing:</strong> processes all subscription payments. Engram never receives or stores your payment-card details.</li>
     <li><strong>PostHog:</strong> product usage analytics.</li>
@@ -182,8 +195,8 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <p>
     We do not keep your voice: each recorded answer is passed to OpenAI for
     transcription and discarded by our server. Recorded voice clips are kept as
-    described in "Recorded voice clips". ElevenLabs, OpenAI and TypeSafe keep
-    what they receive according to their own terms. Your account record, plan and usage counts are kept while your
+    described in "Recorded voice clips". ElevenLabs, OpenAI, DeepSeek and
+    TypeSafe keep what they receive according to their own terms. Your account record, plan and usage counts are kept while your
     account exists so the service can function. Feedback is kept until it has
     been handled. Analytics events and crash reports are retained for a limited
     period. When you delete your account, we delete your account record, usage
@@ -201,10 +214,11 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 
   <h2>7. International transfers</h2>
   <p>
-    Our providers (Google, ElevenLabs, OpenAI, TypeSafe and PostHog) operate globally, so your information may
+    Our providers (Google, ElevenLabs, OpenAI, DeepSeek, TypeSafe and PostHog) operate globally, so your information may
     be processed on servers located outside your country of residence, including
-    in the United States and the European Union. Where required, these transfers
-    rely on the safeguards offered by those providers.
+    in the United States, the European Union and, for decks created with AI and
+    hints, the People's Republic of China. Where required, these transfers rely
+    on the safeguards offered by those providers.
   </p>
 
   <h2>8. Your rights and choices</h2>

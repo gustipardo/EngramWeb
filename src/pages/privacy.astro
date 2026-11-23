@@ -6,7 +6,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   locale="es"
   title="Política de Privacidad"
   description="Cómo Engram (Flashcards Conversacionales) recopila, usa y comparte tu información."
-  effective="16 de noviembre de 2026"
+  effective="23 de noviembre de 2026"
   selfPath="/privacy"
   altPath="/en/privacy"
 >
@@ -20,7 +20,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   </p>
 
   <div class="summary">
-    <p><strong>En resumen.</strong> Usamos el inicio de sesión de Google para crear tu cuenta y guardamos tu plan y cuántos minutos de voz usaste en el mes. Durante una sesión de estudio, el texto de cada tarjeta se envía a ElevenLabs para grabar la voz del tutor que la lee, la grabación de cada respuesta hablada pasa por nuestro servidor hacia OpenAI para transcribirla, y la transcripción, junto con la tarjeta, se envía a TypeSafe (Jev) para calificarla. Si creás un mazo con IA, el pedido y los archivos que elijas se envían a OpenAI. No guardamos tu voz. Los pagos los gestiona por completo Google Play. No vendemos tus datos. Podés eliminar tu cuenta desde la app.</p>
+    <p><strong>En resumen.</strong> Usamos el inicio de sesión de Google para crear tu cuenta y guardamos tu plan y cuántos minutos de voz usaste en el mes. Durante una sesión de estudio, el texto de cada tarjeta se envía a ElevenLabs para grabar la voz del tutor que la lee, la grabación de cada respuesta hablada pasa por nuestro servidor hacia OpenAI para transcribirla, y la transcripción, junto con la tarjeta, se envía a TypeSafe (Jev) para calificarla. Si creás un mazo con IA o pedís una pista, el pedido, los archivos que elijas o el texto de la tarjeta se envían a DeepSeek, que los procesa en China. No guardamos tu voz. Los pagos los gestiona por completo Google Play. No vendemos tus datos. Podés eliminar tu cuenta desde la app.</p>
   </div>
 
   <h2>1. Quiénes somos</h2>
@@ -73,7 +73,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <ul>
     <li><strong>ElevenLabs</strong>, para grabar al tutor leyendo la pregunta y la respuesta, y la pista si pedís una. Esto ocurre la primera vez que se estudia la tarjeta, unas tarjetas antes durante una sesión, o cuando descargás el audio de un mazo.</li>
     <li><strong>TypeSafe (Jev)</strong>, junto con la transcripción de tu respuesta, para calificarla o reconocer un comando de voz (repetir, pista, siguiente tarjeta, terminar).</li>
-    <li><strong>OpenAI</strong>, solo cuando pedís una pista, para escribirla. Le pedimos a OpenAI que no guarde estos pedidos.</li>
+    <li><strong>DeepSeek</strong>, solo cuando pedís una pista, para escribirla (ver "Mazos que creás con IA" sobre DeepSeek).</li>
   </ul>
   <p>
     Cuando respondés, la app guarda la calificación en tu dispositivo: en tu
@@ -102,11 +102,24 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <p>
     Cuando usás "Crear con IA", el pedido que escribís, tus respuestas a sus
     preguntas y los archivos que adjuntes (PDF, presentaciones, documentos,
-    imágenes) se envían a través de nuestro servidor a <strong>OpenAI</strong>
+    imágenes) se envían a través de nuestro servidor a <strong>DeepSeek</strong>
     para escribir el mazo, y un resumen del pedido se envía a
-    <strong>TypeSafe (Jev)</strong> para elegir la configuración del mazo. Le
-    pedimos a OpenAI que no guarde estos pedidos, y nosotros no conservamos tus
-    archivos. El mazo resultante se guarda solo en tu dispositivo.
+    <strong>TypeSafe (Jev)</strong> para elegir la configuración del mazo.
+    Nosotros no conservamos tus archivos. El mazo resultante se guarda solo en
+    tu dispositivo.
+  </p>
+  <p>
+    DeepSeek es un servicio de Hangzhou DeepSeek Artificial Intelligence Co.,
+    Ltd., que procesa y almacena los datos en la República Popular China. Los
+    PDF se suben a su servicio de archivos para que el modelo los lea: le
+    pedimos que los borre a la hora como máximo y los borramos apenas termina
+    el pedido. Según sus términos, DeepSeek conserva lo que recibe mientras
+    exista nuestra cuenta de desarrollador y puede usarlo, desidentificado, para
+    mejorar sus servicios; hoy no ofrece a los desarrolladores una forma de
+    excluir estos pedidos. Por eso te recomendamos no incluir en el pedido ni en
+    los archivos datos personales tuyos o de otras personas (por ejemplo,
+    historias clínicas o datos de salud de pacientes): el material de estudio
+    alcanza para crear el mazo.
   </p>
 
   <h3>Datos de plan y uso</h3>
@@ -176,7 +189,8 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <ul>
     <li><strong>Google (Firebase Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Crashlytics):</strong> inicio de sesión, registros de plan y uso, lógica del backend, almacenamiento de los clips de voz grabados e informes de fallos.</li>
     <li><strong>ElevenLabs:</strong> grabación de la voz del tutor a partir del texto de las tarjetas, de las pistas y de las frases ya escritas del tutor.</li>
-    <li><strong>OpenAI:</strong> transcripción de tus respuestas habladas, escritura de pistas cuando pedís una, y escritura de los mazos que creás con IA.</li>
+    <li><strong>OpenAI:</strong> transcripción de tus respuestas habladas.</li>
+    <li><strong>DeepSeek (China):</strong> escritura de los mazos que creás con IA y de las pistas cuando pedís una.</li>
     <li><strong>TypeSafe (Jev):</strong> calificación de tus respuestas transcriptas según la tarjeta, reconocimiento de comandos de voz, y elección de la configuración de los mazos que creás con IA.</li>
     <li><strong>Google Play Billing:</strong> procesa todos los pagos de suscripción. Engram nunca recibe ni almacena los datos de tu tarjeta.</li>
     <li><strong>PostHog:</strong> analítica de uso del producto.</li>
@@ -191,8 +205,8 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <p>
     No conservamos tu voz: cada respuesta grabada se reenvía a OpenAI para
     transcribirla y nuestro servidor la descarta. Los clips de voz grabados se
-    conservan como se describe en "Clips de voz grabados". ElevenLabs, OpenAI y
-    TypeSafe conservan lo que reciben según sus propios términos. El registro de tu cuenta y los datos de suscripción se mantienen
+    conservan como se describe en "Clips de voz grabados". ElevenLabs, OpenAI,
+    DeepSeek y TypeSafe conservan lo que reciben según sus propios términos. El registro de tu cuenta y los datos de suscripción se mantienen
     mientras exista tu cuenta para que el servicio funcione, junto con las
     cantidades de uso. Los comentarios se conservan hasta que se resuelven. Los
     eventos de analítica y los informes de fallos se conservan por un período
@@ -213,10 +227,12 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 
   <h2>7. Transferencias internacionales</h2>
   <p>
-    Nuestros proveedores (Google, ElevenLabs, OpenAI, TypeSafe y PostHog) operan a nivel global, por lo que tu
+    Nuestros proveedores (Google, ElevenLabs, OpenAI, DeepSeek, TypeSafe y PostHog) operan a nivel global, por lo que tu
     información puede procesarse en servidores ubicados fuera de tu país de
-    residencia, incluidos Estados Unidos y la Unión Europea. Cuando corresponde,
-    estas transferencias se apoyan en las garantías que ofrecen esos proveedores.
+    residencia, incluidos Estados Unidos, la Unión Europea y, para los mazos
+    creados con IA y las pistas, la República Popular China. Cuando
+    corresponde, estas transferencias se apoyan en las garantías que ofrecen
+    esos proveedores.
   </p>
 
   <h2>8. Tus derechos y opciones</h2>
