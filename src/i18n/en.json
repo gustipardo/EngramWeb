@@ -245,7 +245,7 @@
       },
       {
         "title": "We don't keep your voice",
-        "body": "Each answer goes through our server to OpenAI, which transcribes it; our server does not keep it. The tutor's voice is an ElevenLabs recording made from the card's text."
+        "body": "Each answer goes through our server to ElevenLabs (Scribe), or to OpenAI as a fallback, to transcribe it; our server does not keep it. The tutor's voice is an ElevenLabs recording made from the card's text."
       }
     ]
   },
@@ -302,7 +302,7 @@
       },
       {
         "question": "Where does my voice go?",
-        "answer": "When you finish answering, the recording of your answer goes through our server to OpenAI, which transcribes it. The text goes to TypeSafe (Jev), which grades it. Our server does not store your audio. The tutor's voice is not yours: it is clips ElevenLabs records from the text of each card."
+        "answer": "When you finish answering, the recording of your answer goes through our server to ElevenLabs (Scribe), or to OpenAI as a fallback, to transcribe it. The text goes to TypeSafe (Jev), which grades it. Our server does not store your audio. The tutor's voice is not yours: it is clips ElevenLabs records from the text of each card."
       },
       {
         "question": "Does it work offline?",

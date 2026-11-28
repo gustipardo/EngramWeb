@@ -6,7 +6,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   locale="es"
   title="Política de Privacidad"
   description="Cómo Engram (Flashcards Conversacionales) recopila, usa y comparte tu información."
-  effective="23 de noviembre de 2026"
+  effective="28 de noviembre de 2026"
   selfPath="/privacy"
   altPath="/en/privacy"
 >
@@ -20,7 +20,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   </p>
 
   <div class="summary">
-    <p><strong>En resumen.</strong> Usamos el inicio de sesión de Google para crear tu cuenta y guardamos tu plan y cuántos minutos de voz usaste en el mes. Durante una sesión de estudio, el texto de cada tarjeta se envía a ElevenLabs para grabar la voz del tutor que la lee, la grabación de cada respuesta hablada pasa por nuestro servidor hacia OpenAI para transcribirla, y la transcripción, junto con la tarjeta, se envía a TypeSafe (Jev) para calificarla. Si creás un mazo con IA o pedís una pista, el pedido, los archivos que elijas o el texto de la tarjeta se envían a DeepSeek, que los procesa en China. No guardamos tu voz. Los pagos los gestiona por completo Google Play. No vendemos tus datos. Podés eliminar tu cuenta desde la app.</p>
+    <p><strong>En resumen.</strong> Usamos el inicio de sesión de Google para crear tu cuenta y guardamos tu plan y cuántos minutos de voz usaste en el mes. Durante una sesión de estudio, el texto de cada tarjeta se envía a ElevenLabs para grabar la voz del tutor que la lee, la grabación de cada respuesta hablada pasa por nuestro servidor hacia ElevenLabs (Scribe), o hacia OpenAI como respaldo, para transcribirla, y la transcripción, junto con la tarjeta, se envía a TypeSafe (Jev) para calificarla. Si creás un mazo con IA o pedís una pista, el pedido, los archivos que elijas o el texto de la tarjeta se envían a DeepSeek, que los procesa en China. No guardamos tu voz. Los pagos los gestiona por completo Google Play. No vendemos tus datos. Podés eliminar tu cuenta desde la app.</p>
   </div>
 
   <h2>1. Quiénes somos</h2>
@@ -49,12 +49,14 @@ import LegalLayout from '../layouts/LegalLayout.astro';
     "Clips de voz grabados"). Mientras una sesión está activa, la app escucha tu
     micrófono cuando el tutor termina de hablar. Cuando detecta que terminaste
     de responder, envía esa grabación de tu respuesta a través de nuestro
-    servidor (Google Cloud Functions) a <strong>OpenAI</strong>
-    (gpt-4o-mini-transcribe), que devuelve el texto de lo que dijiste. La
+    servidor (Google Cloud Functions) a <strong>ElevenLabs</strong> (Scribe), o
+    a <strong>OpenAI</strong> (gpt-4o-mini-transcribe) como respaldo si
+    ElevenLabs no responde, que devuelve el texto de lo que dijiste. La
     captura del micrófono ocurre <strong>solo durante una sesión activa</strong>
     y se detiene cuando la sesión termina. <strong>Nuestro servidor reenvía el
     audio sin guardarlo, y no grabamos ni almacenamos tu voz.</strong> El audio
-    lo procesa OpenAI bajo sus propios términos (ver "Servicios de terceros").
+    lo procesan ElevenLabs u OpenAI bajo sus propios términos (ver "Servicios de
+    terceros").
   </p>
 
   <h3>Contenido de las tarjetas</h3>
@@ -188,8 +190,8 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   </p>
   <ul>
     <li><strong>Google (Firebase Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Crashlytics):</strong> inicio de sesión, registros de plan y uso, lógica del backend, almacenamiento de los clips de voz grabados e informes de fallos.</li>
-    <li><strong>ElevenLabs:</strong> grabación de la voz del tutor a partir del texto de las tarjetas, de las pistas y de las frases ya escritas del tutor.</li>
-    <li><strong>OpenAI:</strong> transcripción de tus respuestas habladas.</li>
+    <li><strong>ElevenLabs:</strong> grabación de la voz del tutor a partir del texto de las tarjetas, de las pistas y de las frases ya escritas del tutor, y transcripción principal de tus respuestas habladas (Scribe).</li>
+    <li><strong>OpenAI:</strong> transcripción de respaldo de tus respuestas habladas cuando ElevenLabs no responde.</li>
     <li><strong>DeepSeek (China):</strong> escritura de los mazos que creás con IA y de las pistas cuando pedís una.</li>
     <li><strong>TypeSafe (Jev):</strong> calificación de tus respuestas transcriptas según la tarjeta, reconocimiento de comandos de voz, y elección de la configuración de los mazos que creás con IA.</li>
     <li><strong>Google Play Billing:</strong> procesa todos los pagos de suscripción. Engram nunca recibe ni almacena los datos de tu tarjeta.</li>
@@ -203,8 +205,8 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 
   <h2>5. Conservación de los datos</h2>
   <p>
-    No conservamos tu voz: cada respuesta grabada se reenvía a OpenAI para
-    transcribirla y nuestro servidor la descarta. Los clips de voz grabados se
+    No conservamos tu voz: cada respuesta grabada se reenvía a ElevenLabs (o a
+    OpenAI como respaldo) para transcribirla y nuestro servidor la descarta. Los clips de voz grabados se
     conservan como se describe en "Clips de voz grabados". ElevenLabs, OpenAI,
     DeepSeek y TypeSafe conservan lo que reciben según sus propios términos. El registro de tu cuenta y los datos de suscripción se mantienen
     mientras exista tu cuenta para que el servicio funcione, junto con las

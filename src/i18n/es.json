@@ -245,7 +245,7 @@
       },
       {
         "title": "No guardamos tu voz",
-        "body": "Cada respuesta pasa por nuestro servidor a OpenAI, que la transcribe; nuestro servidor no la guarda. La voz del tutor es una grabación de ElevenLabs hecha a partir del texto de la tarjeta."
+        "body": "Cada respuesta pasa por nuestro servidor a ElevenLabs (Scribe), o a OpenAI como respaldo, para transcribirla; nuestro servidor no la guarda. La voz del tutor es una grabación de ElevenLabs hecha a partir del texto de la tarjeta."
       }
     ]
   },
@@ -302,7 +302,7 @@
       },
       {
         "question": "¿Adónde va mi voz?",
-        "answer": "Cuando terminás de responder, la grabación de tu respuesta pasa por nuestro servidor a OpenAI, que la transcribe. El texto va a TypeSafe (Jev), que la evalúa. Nuestro servidor no guarda tu audio. La voz del tutor no es la tuya: son clips que ElevenLabs graba a partir del texto de cada tarjeta."
+        "answer": "Cuando terminás de responder, la grabación de tu respuesta pasa por nuestro servidor a ElevenLabs (Scribe), o a OpenAI como respaldo, para transcribirla. El texto va a TypeSafe (Jev), que la evalúa. Nuestro servidor no guarda tu audio. La voz del tutor no es la tuya: son clips que ElevenLabs graba a partir del texto de cada tarjeta."
       },
       {
         "question": "¿Funciona sin internet?",
