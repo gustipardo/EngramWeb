@@ -19,7 +19,10 @@ const { title, description } = Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<!-- ?v= changes when the icon changes, so browsers drop the one they cached (2026-12-04: café green) -->
+<link rel="icon" href="/favicon.ico?v=cafe" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=cafe" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=cafe" />
 
 <script is:inline>
   (function () {

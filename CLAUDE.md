@@ -40,7 +40,7 @@ Astro i18n: `defaultLocale: 'es'`, `prefixDefaultLocale: false` → Spanish at `
 Web/
 ├── astro.config.mjs        ← site, sitemap, i18n, tailwind (applyBaseStyles: false)
 ├── tailwind.config.mjs     ← `mesa-*` colours = the role variables; fonts disp / ui / mono / wordmark
-├── public/                 ← favicon.svg (green pixel card, café day), og-en.png / og-es.png, robots.txt
+├── public/                 ← favicon.svg + favicon.ico + apple-touch-icon.png (green card), og-en.png / og-es.png, robots.txt
 └── src/
     ├── styles/
     │   ├── cafe-tokens.css ← MIRROR of the cafe block (+ mesa fixed colours) of Design/03-tokens/tokens.css
@@ -88,4 +88,4 @@ Web/
 - **Tokens:** change `Design/03-tokens/tokens.json`, regenerate `tokens.css`, then copy its `BEGIN cafe … END cafe` block (and the mesa `:root` fixed colours) into `src/styles/cafe-tokens.css`.
 - **Musgo:** when the app regenerates `App/src/components/mesa/sprites/musgo.ts`, copy it to `src/lib/musgoFrames.ts` (keep the header comment).
 - **OG images:** build, `npm run preview`, then screenshot the hero at 1200 × 630 with Puppeteer, light scheme + `prefers-reduced-motion: reduce`, header / secondary button / hint hidden. Save as `public/og-en.png` and `public/og-es.png`.
-- **Favicon:** `logoGridN(32, 18, false, null, 0)` cropped to the card (no ray), colours resolved for café day (`cafe.objects`: ink #332E2A, green #3E6E40, light #FFFEFC; `lt`/`dk`/`q` mixed as in global.css), viewBox `1 1 20 24`.
+- **Favicon:** `logoGridN(32, 18, false, null, 0)` cropped to the card (no ray), colours resolved for café day (`cafe.objects`: ink #332E2A, green #3E6E40, light #FFFEFC; `lt`/`dk`/`q` mixed as in global.css), viewBox `1 1 20 24`. `favicon.ico` (16/32/48, the card on transparent) and `apple-touch-icon.png` (180, the card on café #E7D8C8) are cut from the app's launcher icon `App/assets/icon.png`. Head.astro links all three with `?v=`: change the value whenever the icon changes, or browsers keep the cached one.
