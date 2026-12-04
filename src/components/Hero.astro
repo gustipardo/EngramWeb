@@ -3,6 +3,7 @@ import type { Locale } from '../i18n';
 import { t } from '../i18n';
 import PxIcon from './PxIcon.astro';
 import SessionDemo from './SessionDemo.astro';
+import { getEngramHref, PLAY_URL } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -10,25 +11,22 @@ interface Props {
 
 const { locale } = Astro.props;
 const i = t(locale);
+const href = getEngramHref(i.cta.mailSubject);
 ---
 
 <section class="mat hero">
-  <div class="wrap grid items-center gap-x-14 gap-y-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:pb-24 lg:pt-20">
+  <div class="wrap grid items-center gap-x-14 gap-y-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:pb-16 lg:pt-12">
     <div>
       <p class="kicker">{i.hero.kicker}</p>
       <h1 class="disp hero-title mt-5">{i.hero.title}</h1>
       <p class="hero-lede mt-6 max-w-[34rem] text-[18px] leading-relaxed sm:text-[19px]">{i.hero.lede}</p>
-      <div class="mt-9 flex flex-wrap items-center gap-3">
-        <a href="#download" class="btn btn-back btn-lg drop">
-          <PxIcon name="down" />
-          {i.hero.ctaPrimary}
-        </a>
-        <a href="#session" class="btn btn-o btn-lg">
-          {i.hero.ctaSecondary}
-          <PxIcon name="arrow" />
+      <div class="mt-9">
+        <a href={href} class="btn btn-lg">
+          <PxIcon name={PLAY_URL ? 'down' : 'mail'} />
+          {PLAY_URL ? i.hero.ctaPrimary : i.hero.ctaEarly}
         </a>
       </div>
-      <p class="mt-6 font-mono text-[12px] tracking-wide" style="color:var(--mesa-on-felt2)">{i.hero.hint}</p>
+      <p class="mt-5 font-mono text-[12px] tracking-wide" style="color:var(--mesa-on-felt2)">{PLAY_URL ? i.hero.hint : i.cta.hintEarly}</p>
     </div>
 
     <SessionDemo locale={locale} />

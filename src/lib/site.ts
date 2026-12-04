@@ -9,10 +9,20 @@ export const SUPPORT_EMAIL = "support@engramcards.com";
  */
 export const PLAY_URL = "";
 
-/** Prices shown in the JSON-LD; keep in step with pricing.pro in src/i18n/*.json. */
-export const PRO_MONTHLY_USD = "9.99";
-export const PRO_YEARLY_USD = "79.99";
+/**
+ * Pro's price is not set yet (App functions/src/plans.ts, 2026-11-17): the page shows
+ * its minutes only and the JSON-LD lists the free offer. Add the Pro offer back to
+ * Layout.astro when the Play Console price exists.
+ */
 
 /** Day / night choices, as in the app's Account (Day / Night / System). */
 export const MODES = ["day", "night", "system"] as const;
 export type Mode = (typeof MODES)[number];
+
+/**
+ * Where every download button goes: the Play listing once it exists; until then a mail
+ * to support asking to join the closed test (the button says so: nav.ctaEarly).
+ */
+export function getEngramHref(mailSubject: string): string {
+  return PLAY_URL || `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(mailSubject)}`;
+}

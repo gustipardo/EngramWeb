@@ -16,7 +16,7 @@ const privacy = locale === 'es' ? '/privacy' : '/en/privacy';
 <section id="faq" class="scroll-mt-16 rule-t py-16 sm:py-24" aria-labelledby="faq-h">
   <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]">
     <div>
-      <SectionHead id="faq-h" eyebrow={i.eyebrow} title={i.title} />
+      <SectionHead id="faq-h" title={i.title} />
       <a href={privacy} class="reveal mt-6 inline-flex items-center gap-2 text-[15px] font-medium underline underline-offset-4">
         {i.privacyLink}
         <PxIcon name="arrow" size={13} />

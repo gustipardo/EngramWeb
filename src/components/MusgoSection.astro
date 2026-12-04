@@ -49,8 +49,7 @@ const rows = i.recapRows.map((r) => {
 
       <div class="reveal mt-12" role="group" aria-labelledby="modes-h">
         <h3 id="modes-h" class="disp text-[clamp(24px,2.6vw,30px)]">{i.modesTitle}</h3>
-        <p class="mt-2 max-w-[36rem] text-[15.5px] leading-relaxed" style="color:var(--mesa-ink2)">{i.modesLede}</p>
-        <div class="mt-5 grid grid-cols-3 gap-3">
+        <div class="mt-4 grid grid-cols-3 gap-3">
           {
             MODES.map((m) => (
               <button type="button" class="mode-tile" data-set-mode={m} aria-pressed="false">
@@ -74,7 +73,11 @@ const rows = i.recapRows.map((r) => {
                   )}
                 </span>
                 <span class="mt-2 block text-[15px] font-semibold">{i.modes[m].name}</span>
-                <span class="block font-mono text-[10.5px] leading-snug" style="color:var(--mesa-ink2)">{i.modes[m].sub}</span>
+                {m === 'system' && (
+                  <span class="block font-mono text-[10.5px] leading-snug" style="color:var(--mesa-ink2)">
+                    {i.modes.system.sub}
+                  </span>
+                )}
               </button>
             ))
           }

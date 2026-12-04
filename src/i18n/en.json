@@ -16,15 +16,16 @@
     "toNight": "Switch to night mode",
     "toDay": "Switch to day mode",
     "otherLang": "Español",
-    "otherLangShort": "ES"
+    "otherLangShort": "ES",
+    "ctaEarly": "Join the test"
   },
   "hero": {
     "kicker": "A voice tutor for your flashcards · Android",
     "title": "Study your flashcards out loud.",
     "lede": "Engram reads you a card and listens to your answer. Say it your way: it checks what you meant, not the exact words. Your phone can stay in your pocket.",
     "ctaPrimary": "Get Engram",
-    "ctaSecondary": "See how a card goes",
-    "hint": "Android 7 or newer · Works with AnkiDroid, or on its own"
+    "hint": "Android 7 or newer · Works with AnkiDroid, or on its own",
+    "ctaEarly": "Join the test"
   },
   "demo": {
     "label": "A slice of an Engram session, as it looks in the app: the tutor reads the card, you answer out loud, Engram grades it, the answer shows and the card goes to your pile or back into the deck.",
@@ -72,36 +73,35 @@
         "a": "In the liver.",
         "good": true
       }
-    ]
-  },
-  "manifesto": {
-    "title": "No hearts to lose. No streak to break.",
-    "body": "Cards you know go to your pile. Cards you miss go back under the deck and come round again. That's the whole game."
-  },
-  "session": {
-    "eyebrow": "01 · How it works",
-    "title": "Every card goes the same way.",
-    "lede": "Pick a deck, put your headphones on, and the session runs by voice. No need to look at the screen.",
+    ],
     "steps": [
       {
-        "title": "The tutor asks",
-        "body": "The question is read out loud, in the language you set for that deck."
+        "name": "Question",
+        "say": "It reads you the card, in the deck's language."
       },
       {
-        "title": "You answer",
-        "body": "Out loud, in your own words. The back of the card shows up on screen as soon as you finish."
+        "name": "You answer",
+        "say": "Out loud, in your own words."
       },
       {
-        "title": "Engram grades",
-        "body": "Your answer is checked against the card. A synonym or a different order is fine. A missing fact is not."
+        "name": "Grading",
+        "say": "A synonym counts. A missing fact doesn't."
       },
       {
-        "title": "You hear why",
-        "body": "Miss it and you hear the right answer. Then the next card is dealt."
+        "name": "Feedback",
+        "say": "Miss it and you hear the answer; the card goes back into the deck."
       }
     ],
+    "stepsLabel": "Steps of a card"
+  },
+  "manifesto": {
+    "title": "Know it and it goes. Miss it and it comes back.",
+    "body": "A card you get right goes to your pile until its next review. A card you miss goes back into the deck and comes up again in the same session."
+  },
+  "session": {
+    "eyebrow": "Voice commands",
     "commandsTitle": "Talk to it like a person.",
-    "commandsLede": "Any wording works, in any language. Some things you can say:",
+    "commandsLede": "Any way of saying it works, in any language.",
     "commands": [
       {
         "say": "Can you repeat that?",
@@ -134,22 +134,19 @@
     ]
   },
   "decks": {
-    "eyebrow": "02 · Decks",
+    "eyebrow": "Decks",
     "title": "Bring your decks, or make new ones.",
     "lede": "Engram studies any deck you point it at. You don't need AnkiDroid to start.",
     "items": [
       {
-        "tag": "AnkiDroid",
         "title": "Your AnkiDroid decks",
         "body": "Engram reads them through AnkiDroid's official API and writes each grade back as Good or Again, as if you had tapped it. Your cards, note types and deck options stay as they are."
       },
       {
-        "tag": "Engram",
         "title": "Decks you make in Engram",
         "body": "No AnkiDroid? Make decks right in the app and add cards by hand. A built-in scheduler brings each card back when it's due."
       },
       {
-        "tag": "AI",
         "title": "Decks written from your notes",
         "body": "Say what you want to learn, or attach notes: PDF, slides, Word files or photos. Musgo asks a few questions, writes the cards and sets up the tutor. You check every card before saving."
       }
@@ -195,7 +192,7 @@
     }
   },
   "musgo": {
-    "eyebrow": "03 · Musgo",
+    "eyebrow": "Musgo",
     "title": "Meet Musgo.",
     "body": [
       "Musgo is a calm toad. He deals the cards, writes the decks you ask for, and when the session ends he sorts out when each card comes back.",
@@ -211,15 +208,12 @@
     ],
     "recapBubble": "Done. 2 come back tomorrow.",
     "modesTitle": "Day or night.",
-    "modesLede": "Engram follows your phone's dark mode, or you pick a side in Account. Try it on this page:",
     "modes": {
       "day": {
-        "name": "Day",
-        "sub": "Light coffee"
+        "name": "Day"
       },
       "night": {
-        "name": "Night",
-        "sub": "Dark coffee"
+        "name": "Night"
       },
       "system": {
         "name": "System",
@@ -228,8 +222,8 @@
     }
   },
   "details": {
-    "eyebrow": "04 · Details",
-    "title": "The details people ask about.",
+    "eyebrow": "Details",
+    "title": "Good to know.",
     "items": [
       {
         "title": "Any subject, any language",
@@ -245,42 +239,38 @@
       },
       {
         "title": "We don't keep your voice",
-        "body": "Each answer goes through our server to ElevenLabs (Scribe), or to OpenAI as a fallback, to transcribe it; our server does not keep it. The tutor's voice is an ElevenLabs recording made from the card's text."
+        "body": "Each answer goes through our server to ElevenLabs (Scribe), or to OpenAI as a fallback, to transcribe it; our server does not keep it, except in the closed beta: with notice first, deleted after 30 days. The tutor's voice is an ElevenLabs recording made from the card's text."
       }
     ]
   },
   "pricing": {
-    "eyebrow": "05 · Pricing",
-    "title": "Priced by the minute of voice.",
-    "lede": "Each minute of voice costs us money to run, so plans are counted in minutes. Paused time doesn't count.",
+    "eyebrow": "Pricing",
+    "title": "One balance of minutes a month.",
+    "lede": "Studying and creating decks with AI draw on the same balance of minutes. Paused time doesn't count.",
     "free": {
       "label": "Free",
-      "amount": "30",
-      "unit": "voice minutes a month",
+      "amount": "300",
+      "unit": "minutes a month",
       "features": [
-        "2 decks written by AI a month",
-        "Every deck: AnkiDroid and Engram",
-        "No card needed. Sign in with Google"
+        "1 AI-written deck a month",
+        "All your decks: AnkiDroid and Engram",
+        "No credit card. Sign in with Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "price": "$9.99",
-      "priceMain": "$9",
-      "priceCents": "99",
-      "per": "a month",
-      "alt": "or $79.99 a year",
+      "amount": "1600",
+      "unit": "minutes a month",
+      "price": "Price set at the Google Play launch",
       "features": [
-        "300 voice minutes a month, about 10 a day",
-        "30 decks written by AI a month",
-        "Every deck: AnkiDroid and Engram",
-        "Cancel any time from Google Play"
+        "30 AI-written decks a month",
+        "All your decks: AnkiDroid and Engram",
+        "Cancel from Google Play"
       ]
     },
-    "note": "Cancel from Google Play like any other subscription. You keep Pro until the end of the period you paid for."
+    "note": "Engram is free during the closed test."
   },
   "faq": {
-    "eyebrow": "06 · FAQ",
     "title": "Questions.",
     "privacyLink": "Read the privacy policy",
     "items": [
@@ -302,7 +292,7 @@
       },
       {
         "question": "Where does my voice go?",
-        "answer": "When you finish answering, the recording of your answer goes through our server to ElevenLabs (Scribe), or to OpenAI as a fallback, to transcribe it. The text goes to TypeSafe (Jev), which grades it. Our server does not store your audio. The tutor's voice is not yours: it is clips ElevenLabs records from the text of each card."
+        "answer": "When you finish answering, the recording of your answer goes through our server to ElevenLabs (Scribe), or to OpenAI as a fallback, to transcribe it. The text goes to TypeSafe (Jev), which grades it. Our server does not store your audio, except in the closed beta: with notice first, deleted after 30 days. The tutor's voice is not yours: it is clips ElevenLabs records from the text of each card."
       },
       {
         "question": "Does it work offline?",
@@ -324,11 +314,12 @@
   },
   "cta": {
     "title": "Your next walk is a study session.",
-    "body": "Engram is coming to Google Play. Want to try it sooner? Write to us and we'll add you to the test group.",
+    "body": "Not on Google Play yet.",
     "button": "Get it on Google Play",
     "buttonEarly": "Join the test group",
     "mailSubject": "Engram test group",
-    "hint": "Android 7 or newer"
+    "hint": "Android 7 or newer",
+    "hintEarly": "Opens an email to support@engramcards.com · Android 7 or newer"
   },
   "footer": {
     "tagline": "Engram · Conversational Flashcards. A voice tutor for your flashcards.",

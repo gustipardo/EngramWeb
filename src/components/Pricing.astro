@@ -3,6 +3,7 @@ import type { Locale } from '../i18n';
 import { t } from '../i18n';
 import PxIcon from './PxIcon.astro';
 import SectionHead from './SectionHead.astro';
+import { getEngramHref, PLAY_URL } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -11,6 +12,8 @@ interface Props {
 const { locale } = Astro.props;
 const i = t(locale);
 const p = i.pricing;
+const href = getEngramHref(i.cta.mailSubject);
+const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
 ---
 
 <section id="pricing" class="scroll-mt-16 rule-t py-16 sm:py-24" aria-labelledby="pricing-h">
@@ -22,7 +25,7 @@ const p = i.pricing;
         <div class="panel plan">
           <p class="kicker">{p.free.label}</p>
           <p class="mt-5 flex items-baseline gap-3">
-            <span class="disp text-[72px] leading-none">{p.free.amount}</span>
+            <span class="disp amount">{p.free.amount}</span>
             <span class="text-[16px] font-medium" style="color:var(--mesa-ink2)">{p.free.unit}</span>
           </p>
           <ul class="mt-7 grid gap-3">
@@ -36,22 +39,18 @@ const p = i.pricing;
             }
           </ul>
           <span class="min-h-8 flex-1"></span>
-          <a href="#download" class="btn btn-o w-full">{i.nav.cta}</a>
+          <a href={href} class="btn w-full">{ctaLabel}</a>
         </div>
       </article>
 
-      <article class="reveal drop" style="transition-delay:80ms">
-        <div class="mat plan nt">
+      <article class="reveal" style="transition-delay:80ms">
+        <div class="mat plan nt drop-lg">
           <p class="kicker">{p.pro.label}</p>
-          <p class="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span class="sr-only">{p.pro.price}</span>
-            <span class="disp flex items-start text-[72px] leading-none" aria-hidden="true">
-              {p.pro.priceMain}<span class="cents">{p.pro.priceCents}</span>
-            </span>
-            <span class="text-[16px] font-medium" style="color:var(--mesa-on-felt2)">{p.pro.per}</span>
+          <p class="mt-5 flex items-baseline gap-3">
+            <span class="disp amount">{p.pro.amount}</span>
+            <span class="text-[16px] font-medium" style="color:var(--mesa-on-felt2)">{p.pro.unit}</span>
           </p>
-          <p class="mt-1 font-mono text-[13px]" style="color:var(--mesa-on-felt2)">{p.pro.alt}</p>
-          <ul class="mt-6 grid gap-3">
+          <ul class="mt-7 grid gap-3">
             {
               p.pro.features.map((f) => (
                 <li class="flex items-start gap-3 text-[15.5px]">
@@ -62,14 +61,12 @@ const p = i.pricing;
             }
           </ul>
           <span class="min-h-8 flex-1"></span>
-          <a href="#download" class="btn btn-back w-full">{i.nav.cta}</a>
+          <p class="pro-price">{p.pro.price}</p>
         </div>
       </article>
     </div>
 
-    <p class="reveal mx-auto mt-10 max-w-2xl text-center font-mono text-[12.5px] leading-relaxed" style="color:var(--mesa-ink3)">
-      {p.note}
-    </p>
+    {!PLAY_URL && <p class="reveal mx-auto mt-10 max-w-2xl text-center font-mono text-[12.5px] leading-relaxed" style="color:var(--mesa-ink3)">{p.note}</p>}
   </div>
 </section>
 
@@ -81,8 +78,22 @@ const p = i.pricing;
     padding: clamp(24px, 4vw, 36px);
     gap: 0;
   }
-  .cents {
-    font-size: 0.48em;
-    margin: 0.12em 0 0 0.06em;
+  .amount {
+    font-size: clamp(52px, 14vw, 72px);
+    line-height: 1;
+  }
+  .plan p:has(> .amount) > span:last-child {
+    white-space: nowrap;
+  }
+  .pro-price {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    border-radius: var(--cafe-radius-button);
+    border: 1px dashed var(--mesa-on-felt2);
+    font: 500 14px var(--ui);
+    color: var(--mesa-on-felt2);
+    text-align: center;
+    padding: 8px 12px;
   }
 </style>

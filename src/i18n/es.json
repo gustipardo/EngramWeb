@@ -16,15 +16,16 @@
     "toNight": "Cambiar a modo noche",
     "toDay": "Cambiar a modo día",
     "otherLang": "English",
-    "otherLangShort": "EN"
+    "otherLangShort": "EN",
+    "ctaEarly": "Sumate a la prueba"
   },
   "hero": {
-    "kicker": "Un tutor de voz para tus flashcards · Android",
+    "kicker": "Tutor de voz para tus flashcards · Android",
     "title": "Estudiá tus tarjetas en voz alta.",
     "lede": "Engram te lee una tarjeta y escucha tu respuesta. Decila a tu manera: evalúa lo que quisiste decir, no las palabras exactas. El teléfono puede quedarse en el bolsillo.",
     "ctaPrimary": "Conseguí Engram",
-    "ctaSecondary": "Mirá cómo va una tarjeta",
-    "hint": "Android 7 o superior · Funciona con AnkiDroid o por su cuenta"
+    "hint": "Android 7 o superior · Funciona con AnkiDroid o por su cuenta",
+    "ctaEarly": "Sumate a la prueba"
   },
   "demo": {
     "label": "Un fragmento de una sesión de Engram, como se ve en la app: el tutor lee la tarjeta, respondés en voz alta, Engram evalúa, la respuesta aparece y la tarjeta se va a tu pila o vuelve al mazo.",
@@ -72,36 +73,35 @@
         "a": "En el hígado.",
         "good": true
       }
-    ]
-  },
-  "manifesto": {
-    "title": "Sin vidas que perder. Sin racha que cortar.",
-    "body": "Las tarjetas que sabés van a tu pila. Las que fallás vuelven abajo del mazo y te tocan de nuevo. Ese es todo el juego."
-  },
-  "session": {
-    "eyebrow": "01 · Cómo funciona",
-    "title": "Cada tarjeta sigue el mismo camino.",
-    "lede": "Elegís un mazo, te ponés los auriculares y la sesión sigue por voz. No hace falta mirar la pantalla.",
+    ],
     "steps": [
       {
-        "title": "El tutor pregunta",
-        "body": "Te lee la pregunta en voz alta, en el idioma que elegiste para ese mazo."
+        "name": "Pregunta",
+        "say": "Te lee la tarjeta, en el idioma del mazo."
       },
       {
-        "title": "Respondés",
-        "body": "En voz alta, con tus palabras. El dorso de la tarjeta aparece en pantalla apenas terminás."
+        "name": "Respondés",
+        "say": "En voz alta, con tus palabras."
       },
       {
-        "title": "Engram evalúa",
-        "body": "Compara tu respuesta con la tarjeta. Un sinónimo o un orden distinto está bien. Que falte un dato, no."
+        "name": "Evalúa",
+        "say": "Un sinónimo vale. Que falte un dato, no."
       },
       {
-        "title": "Escuchás por qué",
-        "body": "Si fallaste, escuchás la respuesta correcta. Después se reparte la tarjeta siguiente."
+        "name": "Devolución",
+        "say": "Si fallaste, escuchás la respuesta y la tarjeta vuelve al mazo."
       }
     ],
+    "stepsLabel": "Pasos de una tarjeta"
+  },
+  "manifesto": {
+    "title": "Las que sabés se van. Las que fallás vuelven.",
+    "body": "Una tarjeta bien respondida va a tu pila hasta su próximo repaso. Una errada vuelve al mazo y te toca de nuevo en la misma sesión."
+  },
+  "session": {
+    "eyebrow": "Comandos de voz",
     "commandsTitle": "Hablale como a una persona.",
-    "commandsLede": "Sirve cualquier forma de decirlo, en cualquier idioma. Algunas cosas que podés decir:",
+    "commandsLede": "Sirve cualquier forma de decirlo, en cualquier idioma.",
     "commands": [
       {
         "say": "¿Podés repetir?",
@@ -134,22 +134,19 @@
     ]
   },
   "decks": {
-    "eyebrow": "02 · Mazos",
+    "eyebrow": "Mazos",
     "title": "Traé tus mazos, o armá nuevos.",
     "lede": "Engram estudia el mazo que le des. No necesitás AnkiDroid para empezar.",
     "items": [
       {
-        "tag": "AnkiDroid",
         "title": "Tus mazos de AnkiDroid",
         "body": "Engram los lee con la API oficial de AnkiDroid y guarda cada nota como Good o Again, igual que si la hubieras tocado vos. Tus tarjetas, tipos de nota y opciones de mazo quedan como están."
       },
       {
-        "tag": "Engram",
         "title": "Mazos que armás en Engram",
         "body": "¿No usás AnkiDroid? Armá mazos en la app y cargá las tarjetas a mano. Un programador de repasos propio te trae cada tarjeta cuando le toca."
       },
       {
-        "tag": "IA",
         "title": "Mazos escritos desde tus apuntes",
         "body": "Contá qué querés aprender o adjuntá tus apuntes: PDF, diapositivas, Word o fotos. Musgo te hace unas preguntas, escribe las tarjetas y prepara al tutor. Revisás cada tarjeta antes de guardar."
       }
@@ -195,7 +192,7 @@
     }
   },
   "musgo": {
-    "eyebrow": "03 · Musgo",
+    "eyebrow": "Musgo",
     "title": "Te presentamos a Musgo.",
     "body": [
       "Musgo es un sapo tranquilo. Reparte las tarjetas, escribe los mazos que le pedís y, cuando termina la sesión, ordena cuándo vuelve cada una.",
@@ -211,15 +208,12 @@
     ],
     "recapBubble": "Listo. 2 vuelven mañana.",
     "modesTitle": "De día o de noche.",
-    "modesLede": "Engram sigue el modo oscuro de tu teléfono, o elegís un lado en Cuenta. Probalo en esta página:",
     "modes": {
       "day": {
-        "name": "Día",
-        "sub": "Café claro"
+        "name": "Día"
       },
       "night": {
-        "name": "Noche",
-        "sub": "Café oscuro"
+        "name": "Noche"
       },
       "system": {
         "name": "Sistema",
@@ -228,8 +222,8 @@
     }
   },
   "details": {
-    "eyebrow": "04 · Detalles",
-    "title": "Lo que la gente pregunta.",
+    "eyebrow": "Detalles",
+    "title": "Lo que conviene saber.",
     "items": [
       {
         "title": "Cualquier tema, cualquier idioma",
@@ -245,42 +239,38 @@
       },
       {
         "title": "No guardamos tu voz",
-        "body": "Cada respuesta pasa por nuestro servidor a ElevenLabs (Scribe), o a OpenAI como respaldo, para transcribirla; nuestro servidor no la guarda. La voz del tutor es una grabación de ElevenLabs hecha a partir del texto de la tarjeta."
+        "body": "Cada respuesta pasa por nuestro servidor a ElevenLabs (Scribe), o a OpenAI como respaldo, para transcribirla; nuestro servidor no la guarda, salvo en la prueba beta cerrada: con aviso previo, se borra a los 30 días. La voz del tutor es una grabación de ElevenLabs hecha a partir del texto de la tarjeta."
       }
     ]
   },
   "pricing": {
-    "eyebrow": "05 · Precio",
-    "title": "Cobramos por minuto de voz.",
-    "lede": "Cada minuto de voz nos cuesta plata, así que los planes se cuentan en minutos. El tiempo en pausa no cuenta.",
+    "eyebrow": "Precio",
+    "title": "Un saldo de minutos por mes.",
+    "lede": "Estudiar y crear mazos con IA gastan del mismo saldo de minutos. El tiempo en pausa no cuenta.",
     "free": {
       "label": "Gratis",
-      "amount": "30",
-      "unit": "minutos de voz por mes",
+      "amount": "300",
+      "unit": "minutos por mes",
       "features": [
-        "2 mazos escritos con IA por mes",
+        "1 mazo escrito con IA por mes",
         "Todos tus mazos: AnkiDroid y Engram",
-        "Sin tarjeta. Entrás con Google"
+        "Sin tarjeta de crédito. Entrás con Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "price": "US$9,99",
-      "priceMain": "US$9",
-      "priceCents": "99",
-      "per": "por mes",
-      "alt": "o US$79,99 por año",
+      "amount": "1600",
+      "unit": "minutos por mes",
+      "price": "Precio al lanzar en Google Play",
       "features": [
-        "300 minutos de voz por mes, unos 10 por día",
         "30 mazos escritos con IA por mes",
         "Todos tus mazos: AnkiDroid y Engram",
-        "Cancelás cuando quieras desde Google Play"
+        "Se cancela desde Google Play"
       ]
     },
-    "note": "Cancelás desde Google Play como cualquier otra suscripción. Seguís con Pro hasta que termina el período que pagaste."
+    "note": "Durante la prueba cerrada, Engram es gratis."
   },
   "faq": {
-    "eyebrow": "06 · Preguntas",
     "title": "Preguntas.",
     "privacyLink": "Leé la política de privacidad",
     "items": [
@@ -302,7 +292,7 @@
       },
       {
         "question": "¿Adónde va mi voz?",
-        "answer": "Cuando terminás de responder, la grabación de tu respuesta pasa por nuestro servidor a ElevenLabs (Scribe), o a OpenAI como respaldo, para transcribirla. El texto va a TypeSafe (Jev), que la evalúa. Nuestro servidor no guarda tu audio. La voz del tutor no es la tuya: son clips que ElevenLabs graba a partir del texto de cada tarjeta."
+        "answer": "Cuando terminás de responder, la grabación de tu respuesta pasa por nuestro servidor a ElevenLabs (Scribe), o a OpenAI como respaldo, para transcribirla. El texto va a TypeSafe (Jev), que la evalúa. Nuestro servidor no guarda tu audio, salvo en la prueba beta cerrada: con aviso previo y borrado a los 30 días. La voz del tutor no es la tuya: son clips que ElevenLabs graba a partir del texto de cada tarjeta."
       },
       {
         "question": "¿Funciona sin internet?",
@@ -324,11 +314,12 @@
   },
   "cta": {
     "title": "Tu próxima caminata es una sesión de estudio.",
-    "body": "Engram llega pronto a Google Play. ¿Querés probarlo antes? Escribinos y te sumamos al grupo de prueba.",
+    "body": "Todavía no está en Google Play.",
     "button": "Descargalo en Google Play",
     "buttonEarly": "Sumate al grupo de prueba",
     "mailSubject": "Grupo de prueba de Engram",
-    "hint": "Android 7 o superior"
+    "hint": "Android 7 o superior",
+    "hintEarly": "Abre un mail a support@engramcards.com · Android 7 o superior"
   },
   "footer": {
     "tagline": "Engram · Flashcards Conversacionales. Un tutor de voz para tus tarjetas.",

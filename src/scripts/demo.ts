@@ -363,6 +363,11 @@ class Tape {
 export function runDemo(root: HTMLElement) {
   const cards: DemoCard[] = JSON.parse(root.dataset.cards || "[]");
   const labels: Record<Phase, [string, string]> = JSON.parse(root.dataset.phases || "{}");
+  const stepSays: string[] = JSON.parse(root.dataset.steps || "[]");
+  const STEP_OF: Record<Phase, number> = { asking: 0, answer: 1, evaluating: 2, feedback: 3 };
+  const stepBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-step]"));
+  const stepSay = root.querySelector<HTMLElement>("[data-step-say]");
+  let shownStep = -1;
   const q = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const cardEls = Array.from(root.querySelectorAll<HTMLElement>("[data-card]"));
   const segs = Array.from(q("[data-segs]").children) as HTMLElement[];
@@ -467,16 +472,37 @@ export function runDemo(root: HTMLElement) {
     el.ko.textContent = `✗${ko}`;
     segs.forEach((s, i) => s.classList.toggle("on", i < ok));
 
+    const step = STEP_OF[phase];
+    if (step !== shownStep) {
+      shownStep = step;
+      stepBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === step)));
+      if (stepSay) stepSay.textContent = stepSays[step] ?? "";
+    }
+
     const [label, hint] = labels[phase];
     if (el.label.textContent !== label) el.label.textContent = label;
     if (el.hint.textContent !== hint) el.hint.textContent = hint;
     tape.render(t);
   }
 
+  /** start of `step` for the card on screen at time t (phases go 4 per card, in order) */
+  function stepStart(t: number, step: number) {
+    const card = tl.deals.filter((d) => t >= d.at).length;
+    const entry = tl.phases[card * 4 + step];
+    return entry ? entry[0] + 0.01 : t;
+  }
+
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const still = () => render(tl.grades[0].at + 1.6);
   if (reduce.matches) {
+    // no motion: each step shows its moment of the first card, still
     still();
+    stepBtns.forEach((b) =>
+      b.addEventListener("click", () => {
+        const s = Number(b.dataset.step);
+        render(s === 3 ? tl.grades[0].at + 1.6 : stepStart(0, s) + (s === 1 ? 1.6 : 0.8));
+      }),
+    );
     return;
   }
 
@@ -520,6 +546,12 @@ export function runDemo(root: HTMLElement) {
     q("[data-pause-text]").textContent = label;
   };
   sync();
+  stepBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      clock = stepStart(clock, Number(b.dataset.step));
+      render(clock);
+    }),
+  );
   el.pause.addEventListener("click", () => {
     paused = !paused;
     sync();

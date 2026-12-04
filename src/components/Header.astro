@@ -3,6 +3,7 @@ import type { Locale } from '../i18n';
 import { t } from '../i18n';
 import PixelLogo from './PixelLogo.astro';
 import PxIcon from './PxIcon.astro';
+import { getEngramHref, PLAY_URL } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -10,11 +11,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const i = t(locale);
+const ctaHref = getEngramHref(i.cta.mailSubject);
+const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
 const home = locale === 'es' ? '/' : '/en/';
 const altPath = locale === 'es' ? '/en/' : '/';
 const altLang = locale === 'es' ? 'en' : 'es';
 const links = [
-  { href: '#session', label: i.nav.session },
+  { href: '#demo', label: i.nav.session },
   { href: '#decks', label: i.nav.decks },
   { href: '#musgo', label: i.nav.musgo },
   { href: '#pricing', label: i.nav.pricing },
@@ -56,7 +59,7 @@ const links = [
       <a href={altPath} hreflang={altLang} lang={altLang} class="btn btn-o btn-sm font-mono text-[13px]" aria-label={i.nav.otherLang}>
         {i.nav.otherLangShort}
       </a>
-      <a href="#download" class="btn btn-back btn-sm hidden sm:inline-flex">{i.nav.cta}</a>
+      <a href={ctaHref} class="btn btn-sm hidden sm:inline-flex">{ctaLabel}</a>
       <button type="button" class="btn btn-o btn-sm w-9 px-0 lg:hidden" data-menu-btn aria-expanded="false" aria-controls="site-menu" aria-label={i.nav.menu}>
         <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
       </button>
@@ -75,7 +78,7 @@ const links = [
         ))
       }
       <li class="pt-2 sm:hidden">
-        <a href="#download" class="btn btn-back w-full">{i.nav.cta}</a>
+        <a href={ctaHref} class="btn w-full">{ctaLabel}</a>
       </li>
     </ul>
   </div>

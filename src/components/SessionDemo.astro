@@ -21,7 +21,7 @@ const d = t(locale).demo;
 const total = d.cards.length;
 ---
 
-<figure class="demo relative mx-auto w-full" data-demo data-phases={JSON.stringify(d.phase)} data-cards={JSON.stringify(d.cards)}>
+<figure id="demo" class="demo relative mx-auto w-full scroll-mt-20" data-demo data-phases={JSON.stringify(d.phase)} data-cards={JSON.stringify(d.cards)} data-steps={JSON.stringify(d.steps.map((x) => x.say))}>
   <figcaption class="sr-only">{d.label}</figcaption>
 
   <div class="phone" aria-hidden="true">
@@ -109,11 +109,29 @@ const total = d.cards.length;
     </div>
   </div>
 
-  <button type="button" class="demo-pause btn btn-o btn-sm" data-pause data-play-label={d.play} data-pause-label={d.pause} aria-pressed="false" hidden>
+  <!-- the four steps of a card; the current one follows the demo, a tap jumps there -->
+  <div class="steps-wrap">
+    <ol class="steps" aria-label={d.stepsLabel}>
+      {
+        d.steps.map((st, n) => (
+          <li>
+            <button type="button" class="step" data-step={n} aria-pressed={n === 0 ? 'true' : 'false'}>
+              <i aria-hidden="true" />
+              <span>{st.name}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="step-row">
+      <p class="step-say" data-step-say>{d.steps[0].say}</p>
+      <button type="button" class="demo-pause" data-pause data-play-label={d.play} data-pause-label={d.pause} aria-pressed="false" hidden>
     <svg viewBox="0 0 16 16" aria-hidden="true" data-icon-pause><rect x="4" y="3" width="3" height="10" fill="currentColor" /><rect x="9" y="3" width="3" height="10" fill="currentColor" /></svg>
     <svg viewBox="0 0 16 16" aria-hidden="true" data-icon-play hidden><path d="M5 3l8 5-8 5z" fill="currentColor" /></svg>
     <span class="sr-only" data-pause-text>{d.pause}</span>
   </button>
+    </div>
+  </div>
 </figure>
 
 <script>
@@ -125,7 +143,7 @@ const total = d.cards.length;
   /* The screen is laid out in the app's dp at 360 × 740 and zoomed to fit. */
   .demo {
     max-width: 380px;
-    --z: 1;
+    --z: 0.84;
   }
   @media (max-width: 420px) {
     .demo {
@@ -437,17 +455,68 @@ const total = d.cards.length;
     background: var(--cafe-ink);
     opacity: 0.85;
   }
-  .demo-pause {
-    position: absolute;
-    right: -6px;
-    bottom: 64px;
-    width: 36px;
-    padding: 0;
-    border-radius: 50%;
+  .steps-wrap {
+    width: min(100%, calc(380px * var(--z)));
+    margin: 18px auto 0;
   }
-  @media (min-width: 1024px) {
-    .demo-pause {
-      right: -52px;
-    }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .step {
+    display: grid;
+    gap: 7px;
+    width: 100%;
+    padding: 0 0 4px;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    color: var(--mesa-on-felt2);
+    font: 600 13px/1.2 var(--ui);
+  }
+  .step i {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--cafe-material-progress-track);
+    transition: background-color 0.25s var(--ease);
+  }
+  .step[aria-pressed='true'] {
+    color: var(--mesa-on-felt);
+  }
+  .step[aria-pressed='true'] i {
+    background: var(--cafe-material-progress);
+  }
+  .step:hover i {
+    background: color-mix(in srgb, var(--cafe-material-progress) 55%, transparent);
+  }
+  .step-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    min-height: 44px;
+  }
+  .step-say {
+    font: 400 15px/1.4 var(--ui);
+    color: var(--mesa-on-felt);
+  }
+  .demo-pause {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--cafe-study-card-button-border);
+    background: var(--mesa-surface);
+    color: var(--mesa-ink);
+    cursor: pointer;
+  }
+  .demo-pause svg {
+    width: 14px;
+    height: 14px;
   }
 </style>

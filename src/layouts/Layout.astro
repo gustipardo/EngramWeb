@@ -2,7 +2,7 @@
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
 import Head from '../components/Head.astro';
-import { PRO_MONTHLY_USD, SITE_URL } from '../lib/site';
+import { SITE_URL } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -35,18 +35,6 @@ const appJsonLd = {
   url: `${SITE_URL}${currentPath}`,
   offers: [
     { '@type': 'Offer', name: i.pricing.free.label, price: '0', priceCurrency: 'USD' },
-    {
-      '@type': 'Offer',
-      name: i.pricing.pro.label,
-      price: PRO_MONTHLY_USD,
-      priceCurrency: 'USD',
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: PRO_MONTHLY_USD,
-        priceCurrency: 'USD',
-        unitText: 'MONTH',
-      },
-    },
   ],
 };
 ---
