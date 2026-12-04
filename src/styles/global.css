@@ -21,6 +21,40 @@
   --wordmark: "Fraunces", Georgia, serif;
 }
 
+/* Doto draws Latin only: Russian headings use Geist Mono (it has Cyrillic); Japanese,
+   Korean and Chinese use Noto Sans (loaded by Head.astro on those pages only). */
+:root:lang(ru) {
+  --disp: "Geist Mono", ui-monospace, monospace;
+}
+:root:lang(ja) {
+  --cjk: "Noto Sans JP";
+}
+:root:lang(ko) {
+  --cjk: "Noto Sans KR";
+}
+:root:lang(zh-Hans) {
+  --cjk: "Noto Sans SC";
+}
+:root:lang(ja),
+:root:lang(ko),
+:root:lang(zh-Hans) {
+  --disp: var(--cjk), system-ui, sans-serif;
+  --ui: "Geist", var(--cjk), system-ui, sans-serif;
+  --mono: "Geist Mono", var(--cjk), ui-monospace, monospace;
+}
+:root:lang(ja) body,
+:root:lang(ko) body,
+:root:lang(zh-Hans) body {
+  font-family: var(--ui);
+}
+:root:lang(ja) .disp,
+:root:lang(ko) .disp,
+:root:lang(zh-Hans) .disp,
+:root:lang(ru) .disp {
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
 /* ---------- roles → café tokens (App/src/theme/mesaTheme.ts does the same) ---------- */
 [data-pal] {
   --mesa-paper: var(--cafe-paper);

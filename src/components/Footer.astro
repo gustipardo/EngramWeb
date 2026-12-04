@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../i18n';
-import { t } from '../i18n';
+import { legalBase, t } from '../i18n';
 import { SUPPORT_EMAIL } from '../lib/site';
 import PixelLogo from './PixelLogo.astro';
 
@@ -12,8 +12,10 @@ const { locale } = Astro.props;
 const i = t(locale);
 const f = i.footer;
 const year = new Date().getFullYear();
-// Legal pages live at the locale root (ES default, /en/ for English).
-const base = locale === 'es' ? '' : '/en';
+// Legal pages exist in Spanish (/) and English (/en/); other languages link to English.
+const base = legalBase(locale);
+const inEn = f.legalInEnglish ? ` ${f.legalInEnglish}` : '';
+const enAttrs = f.legalInEnglish ? { hreflang: 'en' } : {};
 ---
 
 <footer class="rule-t py-14">
@@ -39,9 +41,9 @@ const base = locale === 'es' ? '' : '/en';
     <nav aria-labelledby="foot-legal">
       <h2 id="foot-legal" class="kicker">{f.legal}</h2>
       <ul class="mt-4 grid gap-2 text-[14.5px]">
-        <li><a class="foot-link" href={`${base}/privacy`}>{f.links.privacy}</a></li>
-        <li><a class="foot-link" href={`${base}/terms`}>{f.links.terms}</a></li>
-        <li><a class="foot-link" href={`${base}/delete-account`}>{f.links.deleteAccount}</a></li>
+        <li><a class="foot-link" href={`${base}/privacy`} {...enAttrs}>{f.links.privacy}{inEn}</a></li>
+        <li><a class="foot-link" href={`${base}/terms`} {...enAttrs}>{f.links.terms}{inEn}</a></li>
+        <li><a class="foot-link" href={`${base}/delete-account`} {...enAttrs}>{f.links.deleteAccount}{inEn}</a></li>
         <li><a class="foot-link" href={`mailto:${SUPPORT_EMAIL}`}>{f.links.contact}</a></li>
       </ul>
     </nav>

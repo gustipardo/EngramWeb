@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "title": "Engram · Studia le tue flashcard ad alta voce",
+    "description": "App Android che studia le tue flashcard con te a voce. Un tutor legge ogni carta, ascolta la tua risposta e valuta cosa intendevi. Funziona con i mazzi di AnkiDroid, con i mazzi che crei in Engram o con mazzi scritti dall'IA a partire dai tuoi appunti."
+  },
+  "skip": "Vai al contenuto",
+  "nav": {
+    "home": "Home di Engram",
+    "session": "Come funziona",
+    "decks": "Mazzi",
+    "musgo": "Musgo",
+    "pricing": "Prezzi",
+    "faq": "Domande",
+    "cta": "Scarica Engram",
+    "menu": "Menu",
+    "toNight": "Passa alla modalità notte",
+    "toDay": "Passa alla modalità giorno",
+    "ctaEarly": "Partecipa al test",
+    "language": "Lingua"
+  },
+  "hero": {
+    "kicker": "Un tutor vocale per le tue flashcard · Android",
+    "title": "Studia le tue flashcard ad alta voce.",
+    "lede": "Engram ti legge una carta e ascolta la tua risposta. Dilla a modo tuo: controlla cosa intendevi, non le parole esatte. Il telefono può restare in tasca.",
+    "ctaPrimary": "Scarica Engram",
+    "hint": "Android 7 o successivo · Funziona con AnkiDroid, o da solo",
+    "ctaEarly": "Partecipa al test"
+  },
+  "demo": {
+    "label": "Un estratto di una sessione di Engram, come appare nell'app: il tutor legge la carta, tu rispondi ad alta voce, Engram la valuta, compare la risposta e la carta va nella tua pila o torna nel mazzo.",
+    "pause": "Metti in pausa la demo",
+    "play": "Riprendi la demo",
+    "deck": "Fisiologia",
+    "grading": "Correzione: Standard",
+    "cardsLabel": "carte",
+    "answer": "Risposta",
+    "sticker": "Di' la tua risposta",
+    "pauseButton": "Pausa",
+    "endButton": "Termina sessione",
+    "help": "Comandi vocali",
+    "phase": {
+      "asking": [
+        "Domanda in corso",
+        "Ascolta attentamente..."
+      ],
+      "answer": [
+        "Tocca a te",
+        "Di' la tua risposta ora"
+      ],
+      "evaluating": [
+        "Valutazione",
+        "Controllo della risposta..."
+      ],
+      "feedback": [
+        "Feedback",
+        "Ascolta il feedback"
+      ]
+    },
+    "cards": [
+      {
+        "q": "Che cosa secerne il pancreas?",
+        "a": "Insulina, glucagone ed enzimi digestivi.",
+        "good": true
+      },
+      {
+        "q": "Quale ormone abbassa la glicemia?",
+        "a": "L'insulina.",
+        "good": false
+      },
+      {
+        "q": "Dove viene prodotta la bile?",
+        "a": "Nel fegato.",
+        "good": true
+      }
+    ],
+    "steps": [
+      {
+        "name": "Domanda",
+        "say": "Ti legge la carta, nella lingua del mazzo."
+      },
+      {
+        "name": "Rispondi",
+        "say": "Ad alta voce, con parole tue."
+      },
+      {
+        "name": "Valutazione",
+        "say": "Un sinonimo vale. Un dato mancante no."
+      },
+      {
+        "name": "Feedback",
+        "say": "Se sbagli, senti la risposta e la carta torna nel mazzo."
+      }
+    ],
+    "stepsLabel": "Passaggi di una carta"
+  },
+  "manifesto": {
+    "title": "La sai e se ne va. La sbagli e torna.",
+    "body": "Una carta che indovini va nella tua pila fino al prossimo ripasso. Una carta che sbagli torna nel mazzo e ricompare nella stessa sessione."
+  },
+  "session": {
+    "eyebrow": "Comandi vocali",
+    "commandsTitle": "Parlagli come a una persona.",
+    "commandsLede": "Va bene qualsiasi modo di dirlo, in qualsiasi lingua.",
+    "commands": [
+      {
+        "say": "Puoi ripetere?",
+        "does": "Riascolti la domanda."
+      },
+      {
+        "say": "Dammi un indizio",
+        "does": "Un aiuto, senza la risposta."
+      },
+      {
+        "say": "Non lo so",
+        "does": "Senti la risposta e si passa oltre."
+      },
+      {
+        "say": "Salta questa",
+        "does": "Si passa oltre. La carta torna più tardi."
+      },
+      {
+        "say": "Avevo ragione",
+        "does": "Cambia il voto della carta a cui hai appena risposto."
+      },
+      {
+        "say": "Archivia questa carta",
+        "does": "Non compare più finché non la correggi."
+      },
+      {
+        "say": "Fermiamoci qui",
+        "does": "Termina la sessione con un breve riepilogo."
+      }
+    ]
+  },
+  "decks": {
+    "eyebrow": "Mazzi",
+    "title": "Porta i tuoi mazzi, o creane di nuovi.",
+    "lede": "Engram studia qualsiasi mazzo gli indichi. Per iniziare non ti serve AnkiDroid.",
+    "items": [
+      {
+        "title": "I tuoi mazzi di AnkiDroid",
+        "body": "Engram li legge tramite l'API ufficiale di AnkiDroid e riscrive ogni voto come Good o Again, come se l'avessi toccato tu. Le tue carte, i tipi di nota e le opzioni dei mazzi restano come sono."
+      },
+      {
+        "title": "Mazzi creati in Engram",
+        "body": "Niente AnkiDroid? Crea i mazzi direttamente nell'app e aggiungi le carte a mano. Un programmatore integrato ripropone ogni carta quando è il momento."
+      },
+      {
+        "title": "Mazzi scritti dai tuoi appunti",
+        "body": "Di' cosa vuoi imparare, o allega appunti: PDF, slide, file Word o foto. Musgo ti fa qualche domanda, scrive le carte e prepara il tutor. Controlli ogni carta prima di salvare."
+      }
+    ],
+    "aiPrompt": "Cosa vuoi studiare?",
+    "aiExamples": [
+      "Verbi spagnoli per un viaggio in Messico",
+      "Esame AWS Solutions Architect tra 3 settimane",
+      "Esercitarmi nelle risposte da colloquio in inglese"
+    ],
+    "aiAttach": "appunti.pdf",
+    "list": {
+      "cols": [
+        "nuove",
+        "studio",
+        "ripasso"
+      ],
+      "rows": [
+        {
+          "name": "Farmacologia",
+          "n": 20,
+          "l": 4,
+          "d": 31
+        },
+        {
+          "name": "Giapponese base",
+          "n": 10,
+          "l": 0,
+          "d": 12
+        },
+        {
+          "name": "AWS SAA",
+          "n": 0,
+          "l": 2,
+          "d": 7
+        }
+      ]
+    },
+    "cardSample": {
+      "front": "Mitocondri",
+      "back": "Dove la cellula produce la maggior parte della sua energia",
+      "newCard": "Nuova carta"
+    }
+  },
+  "musgo": {
+    "eyebrow": "Musgo",
+    "title": "Ecco Musgo.",
+    "body": [
+      "Musgo è un rospo tranquillo. Distribuisce le carte, scrive i mazzi che gli chiedi e, quando la sessione finisce, decide quando torna ogni carta.",
+      "Se vuoi, ti ricorda di studiare: al massimo una volta al giorno, e solo quando ci sono carte in attesa. Salti un giorno e non si rompe niente."
+    ],
+    "tap": "Saluta Musgo",
+    "recapLabel": "Sessione completata",
+    "recapKnown": "6 sapute",
+    "recapRows": [
+      "2 domani",
+      "3 tra 4 giorni",
+      "1 tra 12 giorni"
+    ],
+    "recapBubble": "Fatto. 2 tornano domani.",
+    "modesTitle": "Giorno o notte.",
+    "modes": {
+      "day": {
+        "name": "Giorno"
+      },
+      "night": {
+        "name": "Notte"
+      },
+      "system": {
+        "name": "Sistema",
+        "sub": "Segue il telefono"
+      }
+    }
+  },
+  "details": {
+    "eyebrow": "Dettagli",
+    "title": "Buono a sapersi.",
+    "items": [
+      {
+        "title": "Qualsiasi materia, qualsiasi lingua",
+        "body": "Medicina, programmazione, lingue, diritto, certificazioni cloud. Imposta la lingua del tutor per ogni mazzo: carte in spagnolo in spagnolo, carte in giapponese in giapponese."
+      },
+      {
+        "title": "Una correzione che decidi tu",
+        "body": "L'idea, Standard o Preciso, per ogni mazzo. Aggiungi le tue istruzioni per il tutor, come \"sii severo con i termini tecnici\"."
+      },
+      {
+        "title": "Schermo spento, mani libere",
+        "body": "La sessione continua a schermo spento: durante una passeggiata, mentre lavi i piatti, in palestra. Mai alla guida."
+      },
+      {
+        "title": "Non conserviamo la tua voce",
+        "body": "Ogni risposta passa dal nostro server a ElevenLabs (Scribe), o a OpenAI in alternativa, per essere trascritta; il nostro server non la conserva, tranne nella beta chiusa: con avviso preventivo, cancellata dopo 30 giorni. La voce del tutor è una registrazione di ElevenLabs creata dal testo della carta."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Prezzi",
+    "title": "Un saldo di minuti al mese.",
+    "lede": "Studiare e creare mazzi con l'IA attingono allo stesso saldo di minuti. Il tempo in pausa non conta.",
+    "free": {
+      "label": "Gratis",
+      "amount": "300",
+      "unit": "minuti al mese",
+      "features": [
+        "1 mazzo scritto dall'IA al mese",
+        "Tutti i tuoi mazzi: AnkiDroid ed Engram",
+        "Nessuna carta di credito. Accedi con Google"
+      ]
+    },
+    "pro": {
+      "label": "Engram Pro",
+      "amount": "1600",
+      "unit": "minuti al mese",
+      "price": "Prezzo definito al lancio su Google Play",
+      "features": [
+        "30 mazzi scritti dall'IA al mese",
+        "Tutti i tuoi mazzi: AnkiDroid ed Engram",
+        "Disdici da Google Play"
+      ]
+    },
+    "note": "Engram è gratuito durante il test chiuso."
+  },
+  "faq": {
+    "title": "Domande.",
+    "privacyLink": "Leggi l'informativa sulla privacy",
+    "items": [
+      {
+        "question": "Mi serve AnkiDroid?",
+        "answer": "No. Puoi creare mazzi in Engram, o farne scrivere uno a Musgo dai tuoi appunti. Se usi già AnkiDroid, Engram può studiare anche quei mazzi."
+      },
+      {
+        "question": "Modifica la mia raccolta di Anki?",
+        "answer": "Solo i voti. Engram legge le tue carte tramite l'API ufficiale di AnkiDroid e riscrive ogni risultato come Good o Again, come se l'avessi toccato tu. Carte, tipi di nota e opzioni dei mazzi restano come sono."
+      },
+      {
+        "question": "E se mi valuta male?",
+        "answer": "Di' \"Avevo ragione\" e la carta a cui hai appena risposto viene segnata come corretta. \"Era sbagliata\" funziona al contrario."
+      },
+      {
+        "question": "Mi scombina il calendario dei ripassi?",
+        "answer": "No. Un voto di Engram è un ripasso normale, e il tuo programmatore lo gestisce come qualsiasi altro."
+      },
+      {
+        "question": "Dove va la mia voce?",
+        "answer": "Quando finisci di rispondere, la registrazione della tua risposta passa dal nostro server a ElevenLabs (Scribe), o a OpenAI in alternativa, per essere trascritta. Il testo va a TypeSafe (Jev), che lo valuta. Il nostro server non conserva il tuo audio, tranne nella beta chiusa: con avviso preventivo, cancellato dopo 30 giorni. La voce del tutor non è la tua: sono clip che ElevenLabs registra dal testo di ogni carta."
+      },
+      {
+        "question": "Funziona offline?",
+        "answer": "No. Il tutor funziona online, quindi una sessione richiede una connessione."
+      },
+      {
+        "question": "C'è una versione per iPhone?",
+        "answer": "Non ancora. Per ora Engram è solo per Android."
+      },
+      {
+        "question": "Posso usarlo mentre guido?",
+        "answer": "No. Né in auto, né in moto, né in bicicletta. Usalo camminando, cucinando, lavando i piatti o in palestra, dove un momento di distrazione non fa danni."
+      },
+      {
+        "question": "Perché ci sono limiti di minuti?",
+        "answer": "Ogni minuto di voce ci costa denaro con il fornitore di IA. Contare i minuti mantiene il prezzo fisso e ti dice esattamente cosa stai pagando."
+      }
+    ]
+  },
+  "cta": {
+    "title": "La tua prossima passeggiata è una sessione di studio.",
+    "body": "Non è ancora su Google Play.",
+    "button": "Scaricalo su Google Play",
+    "buttonEarly": "Entra nel gruppo di test",
+    "mailSubject": "Gruppo di test di Engram",
+    "hint": "Android 7 o successivo",
+    "hintEarly": "Apre un'email a support@engramcards.com · Android 7 o successivo"
+  },
+  "footer": {
+    "tagline": "Engram · Flashcard conversazionali. Un tutor vocale per le tue flashcard.",
+    "builtBy": "Creato da Tobías Pardo · UTN Facultad Regional Delta",
+    "product": "Prodotto",
+    "legal": "Note legali",
+    "links": {
+      "privacy": "Privacy",
+      "terms": "Termini",
+      "deleteAccount": "Elimina il tuo account",
+      "contact": "Assistenza"
+    },
+    "trademark": "Anki e AnkiDroid sono marchi dei rispettivi proprietari. Engram è un prodotto indipendente e non è affiliato né approvato da loro.",
+    "copyright": "Engram",
+    "legalInEnglish": "(in inglese)"
+  }
+}

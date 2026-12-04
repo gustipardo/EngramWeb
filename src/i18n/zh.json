@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "title": "Engram · 开口学习你的抽认卡",
+    "description": "一款用语音陪你学习抽认卡的 Android 应用。导师朗读每张卡片，听你的回答，并按你想表达的意思评分。支持 AnkiDroid 牌组、在 Engram 里自己做的牌组，以及 AI 根据你的笔记写出的牌组。"
+  },
+  "skip": "跳到正文",
+  "nav": {
+    "home": "Engram 首页",
+    "session": "怎么用",
+    "decks": "牌组",
+    "musgo": "Musgo",
+    "pricing": "价格",
+    "faq": "常见问题",
+    "cta": "获取 Engram",
+    "menu": "菜单",
+    "toNight": "切换到夜间模式",
+    "toDay": "切换到日间模式",
+    "ctaEarly": "加入测试",
+    "language": "语言"
+  },
+  "hero": {
+    "kicker": "抽认卡的语音导师 · Android",
+    "title": "开口学习你的抽认卡。",
+    "lede": "Engram 给你读一张卡片，然后听你回答。用你自己的话说：它看的是你的意思，不是一字不差。手机可以一直放在口袋里。",
+    "ctaPrimary": "获取 Engram",
+    "hint": "Android 7 或更高版本 · 可配合 AnkiDroid，也可单独使用",
+    "ctaEarly": "加入测试"
+  },
+  "demo": {
+    "label": "Engram 学习过程的一个片段，与应用里看到的一样：导师朗读卡片，你开口回答，Engram 评分，显示答案，卡片放进你的已学堆，或放回牌组。",
+    "pause": "暂停演示",
+    "play": "继续演示",
+    "deck": "生理学",
+    "grading": "评分：标准",
+    "cardsLabel": "张卡片",
+    "answer": "答案",
+    "sticker": "说出你的答案",
+    "pauseButton": "暂停",
+    "endButton": "结束学习",
+    "help": "语音指令",
+    "phase": {
+      "asking": [
+        "正在提问",
+        "请仔细听..."
+      ],
+      "answer": [
+        "轮到你了",
+        "现在说出你的答案"
+      ],
+      "evaluating": [
+        "正在评判",
+        "正在检查你的回答..."
+      ],
+      "feedback": [
+        "反馈",
+        "请听反馈"
+      ]
+    },
+    "cards": [
+      {
+        "q": "胰腺分泌什么？",
+        "a": "胰岛素、胰高血糖素和消化酶。",
+        "good": true
+      },
+      {
+        "q": "哪种激素能降低血糖？",
+        "a": "胰岛素。",
+        "good": false
+      },
+      {
+        "q": "胆汁在哪里生成？",
+        "a": "在肝脏。",
+        "good": true
+      }
+    ],
+    "steps": [
+      {
+        "name": "提问",
+        "say": "用牌组的语言给你读卡片。"
+      },
+      {
+        "name": "你回答",
+        "say": "开口说，用你自己的话。"
+      },
+      {
+        "name": "评分",
+        "say": "同义词算对。漏掉要点不算。"
+      },
+      {
+        "name": "反馈",
+        "say": "答错就会听到答案，卡片放回牌组。"
+      }
+    ],
+    "stepsLabel": "一张卡片的步骤"
+  },
+  "manifesto": {
+    "title": "会了就过，错了再来。",
+    "body": "答对的卡片进入你的已学堆，等到下次复习。答错的卡片放回牌组，在同一次学习中再次出现。"
+  },
+  "session": {
+    "eyebrow": "语音指令",
+    "commandsTitle": "像跟人说话一样跟它说。",
+    "commandsLede": "怎么说都行，用什么语言都行。",
+    "commands": [
+      {
+        "say": "再说一遍",
+        "does": "重听问题。"
+      },
+      {
+        "say": "给点提示",
+        "does": "给一条线索，不说答案。"
+      },
+      {
+        "say": "我不知道",
+        "does": "听答案，然后继续。"
+      },
+      {
+        "say": "跳过这张",
+        "does": "继续下一张。这张卡片稍后再出现。"
+      },
+      {
+        "say": "我答对了",
+        "does": "更改你刚回答那张卡片的评分。"
+      },
+      {
+        "say": "把这张归档",
+        "does": "在你修改之前不再出现。"
+      },
+      {
+        "say": "就到这儿吧",
+        "does": "结束学习，附一份简短总结。"
+      }
+    ]
+  },
+  "decks": {
+    "eyebrow": "牌组",
+    "title": "带上你的牌组，或者做新的。",
+    "lede": "你让 Engram 学哪个牌组，它就学哪个。开始用不需要 AnkiDroid。",
+    "items": [
+      {
+        "title": "你的 AnkiDroid 牌组",
+        "body": "Engram 通过 AnkiDroid 的官方 API 读取牌组，并把每次评分以 Good 或 Again 写回，就像你自己点的一样。你的卡片、笔记类型和牌组选项保持不变。"
+      },
+      {
+        "title": "在 Engram 里做的牌组",
+        "body": "没有 AnkiDroid？直接在应用里建牌组，手动添加卡片。内置的排程器会在每张卡片到期时让它再出现。"
+      },
+      {
+        "title": "根据你的笔记写成的牌组",
+        "body": "说出你想学什么，或者附上资料：PDF、幻灯片、Word 文件或照片。Musgo 会问几个问题，写好卡片并设置好导师。保存前你会逐张检查。"
+      }
+    ],
+    "aiPrompt": "你想学什么？",
+    "aiExamples": [
+      "去墨西哥旅行用的西班牙语动词",
+      "3 周后的 AWS 解决方案架构师考试",
+      "练习用英语回答面试问题"
+    ],
+    "aiAttach": "笔记.pdf",
+    "list": {
+      "cols": [
+        "新卡",
+        "学习",
+        "复习"
+      ],
+      "rows": [
+        {
+          "name": "药理学",
+          "n": 20,
+          "l": 4,
+          "d": 31
+        },
+        {
+          "name": "日语核心词汇",
+          "n": 10,
+          "l": 0,
+          "d": 12
+        },
+        {
+          "name": "AWS SAA",
+          "n": 0,
+          "l": 2,
+          "d": 7
+        }
+      ]
+    },
+    "cardSample": {
+      "front": "线粒体",
+      "back": "细胞产生大部分能量的地方",
+      "newCard": "新卡片"
+    }
+  },
+  "musgo": {
+    "eyebrow": "Musgo",
+    "title": "认识一下 Musgo。",
+    "body": [
+      "Musgo 是一只沉稳的蟾蜍。他负责发牌，写出你要的牌组，学习结束后安排好每张卡片什么时候再出现。",
+      "如果你愿意，他会提醒你学习：每天最多一次，而且只在有卡片等着你时。漏掉一天也不会有什么影响。"
+    ],
+    "tap": "跟 Musgo 打个招呼",
+    "recapLabel": "学习完成",
+    "recapKnown": "6 张已掌握",
+    "recapRows": [
+      "2 张明天",
+      "3 张 4 天后",
+      "1 张 12 天后"
+    ],
+    "recapBubble": "完成了。2 张明天再来。",
+    "modesTitle": "日间或夜间。",
+    "modes": {
+      "day": {
+        "name": "日间"
+      },
+      "night": {
+        "name": "夜间"
+      },
+      "system": {
+        "name": "跟随系统",
+        "sub": "跟随你的手机"
+      }
+    }
+  },
+  "details": {
+    "eyebrow": "细节",
+    "title": "值得了解。",
+    "items": [
+      {
+        "title": "任何科目，任何语言",
+        "body": "医学、编程、语言、法律、云认证。每个牌组可单独设置导师的语言：西班牙语卡片用西班牙语，日语卡片用日语。"
+      },
+      {
+        "title": "评分由你掌控",
+        "body": "大意、标准或精确，按牌组设置。还可以给导师加上你自己的要求，比如“专业术语要严格”。"
+      },
+      {
+        "title": "熄屏也能用，解放双手",
+        "body": "熄屏后学习照样继续：散步时、洗碗时、健身时。开车时绝对不要用。"
+      },
+      {
+        "title": "我们不保存你的声音",
+        "body": "每个回答经我们的服务器发送到 ElevenLabs (Scribe) 进行转写，备用方案是 OpenAI；我们的服务器不保存录音，封闭测试期间除外：会事先告知，30 天后删除。导师的声音是 ElevenLabs 根据卡片文字录制的音频。"
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "价格",
+    "title": "每月一份分钟额度。",
+    "lede": "学习和用 AI 创建牌组共用同一份分钟额度。暂停的时间不计算在内。",
+    "free": {
+      "label": "免费版",
+      "amount": "300",
+      "unit": "分钟 / 月",
+      "features": [
+        "每月 1 个 AI 写的牌组",
+        "你的全部牌组：AnkiDroid 和 Engram",
+        "无需信用卡。用 Google 登录"
+      ]
+    },
+    "pro": {
+      "label": "Engram Pro",
+      "amount": "1600",
+      "unit": "分钟 / 月",
+      "price": "价格将在 Google Play 上架时确定",
+      "features": [
+        "每月 30 个 AI 写的牌组",
+        "你的全部牌组：AnkiDroid 和 Engram",
+        "在 Google Play 中取消订阅"
+      ]
+    },
+    "note": "封闭测试期间 Engram 免费。"
+  },
+  "faq": {
+    "title": "常见问题。",
+    "privacyLink": "阅读隐私政策",
+    "items": [
+      {
+        "question": "我需要 AnkiDroid 吗？",
+        "answer": "不需要。你可以在 Engram 里做牌组，或者让 Musgo 根据你的笔记写一个。如果你已经在用 AnkiDroid，Engram 也能学那些牌组。"
+      },
+      {
+        "question": "它会改动我的 Anki 收藏吗？",
+        "answer": "只改评分。Engram 通过 AnkiDroid 的官方 API 读取你的卡片，并把每次结果以 Good 或 Again 写回，就像你自己点的一样。卡片、笔记类型和牌组选项保持不变。"
+      },
+      {
+        "question": "如果它评错了怎么办？",
+        "answer": "说“我答对了”，你刚回答的那张卡片就会标为正确。说“刚才是错的”则反过来。"
+      },
+      {
+        "question": "它会打乱我的复习计划吗？",
+        "answer": "不会。Engram 给出的评分就是一次普通的复习，你的排程器会像处理其他复习一样处理它。"
+      },
+      {
+        "question": "我的声音会去哪里？",
+        "answer": "你答完后，回答的录音经我们的服务器发送到 ElevenLabs (Scribe) 进行转写，备用方案是 OpenAI。文字会发送到 TypeSafe (Jev)，由它评分。我们的服务器不保存你的音频，封闭测试期间除外：会事先告知，30 天后删除。导师的声音不是你的：那是 ElevenLabs 根据每张卡片的文字录制的片段。"
+      },
+      {
+        "question": "可以离线使用吗？",
+        "answer": "不可以。导师在线运行，所以学习需要网络连接。"
+      },
+      {
+        "question": "有 iPhone 版吗？",
+        "answer": "还没有。Engram 目前只支持 Android。"
+      },
+      {
+        "question": "开车时可以用吗？",
+        "answer": "不可以。开汽车、骑摩托车或骑自行车时都不行。在走路、做饭、洗碗或健身时用，这些时候分一下心也无妨。"
+      },
+      {
+        "question": "为什么有分钟限制？",
+        "answer": "每一分钟语音都要向 AI 服务商付费。按分钟计算能让价格保持固定，也让你清楚知道自己在为什么付费。"
+      }
+    ]
+  },
+  "cta": {
+    "title": "下次散步，就是一次学习。",
+    "body": "尚未在 Google Play 上架。",
+    "button": "在 Google Play 上获取",
+    "buttonEarly": "加入测试组",
+    "mailSubject": "Engram 测试组",
+    "hint": "Android 7 或更高版本",
+    "hintEarly": "将打开一封发往 support@engramcards.com 的邮件 · Android 7 或更高版本"
+  },
+  "footer": {
+    "tagline": "Engram · 对话式抽认卡。抽认卡的语音导师。",
+    "builtBy": "由 Tobías Pardo 开发 · UTN Facultad Regional Delta",
+    "product": "产品",
+    "legal": "法律信息",
+    "links": {
+      "privacy": "隐私",
+      "terms": "条款",
+      "deleteAccount": "删除你的账户",
+      "contact": "支持"
+    },
+    "trademark": "Anki 和 AnkiDroid 是其各自所有者的商标。Engram 是独立产品，与它们没有关联，也未获得它们的认可。",
+    "copyright": "Engram",
+    "legalInEnglish": "（英文）"
+  }
+}

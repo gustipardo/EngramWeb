@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../i18n';
-import { t } from '../i18n';
+import { homePath, LANG_TAG, LANGUAGE_NAMES, LOCALES, t } from '../i18n';
 import PixelLogo from './PixelLogo.astro';
 import PxIcon from './PxIcon.astro';
 import { getEngramHref, PLAY_URL } from '../lib/site';
@@ -13,9 +13,7 @@ const { locale } = Astro.props;
 const i = t(locale);
 const ctaHref = getEngramHref(i.cta.mailSubject);
 const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
-const home = locale === 'es' ? '/' : '/en/';
-const altPath = locale === 'es' ? '/en/' : '/';
-const altLang = locale === 'es' ? 'en' : 'es';
+const home = homePath(locale);
 const links = [
   { href: '#demo', label: i.nav.session },
   { href: '#decks', label: i.nav.decks },
@@ -56,9 +54,29 @@ const links = [
         <PxIcon name="moon" class="when-day" />
         <PxIcon name="sun" class="when-night" />
       </button>
-      <a href={altPath} hreflang={altLang} lang={altLang} class="btn btn-o btn-sm font-mono text-[13px]" aria-label={i.nav.otherLang}>
-        {i.nav.otherLangShort}
-      </a>
+      <!-- language: one tap on a name opens the landing in that language -->
+      <details class="lang" data-lang>
+        <summary class="btn btn-o btn-sm font-mono text-[13px]" aria-label={`${i.nav.language}: ${LANGUAGE_NAMES[locale]}`}>
+          {locale.toUpperCase()}
+        </summary>
+        <ul class="lang-list" aria-label={i.nav.language}>
+          {
+            LOCALES.map((l) => (
+              <li>
+                <a
+                  href={homePath(l)}
+                  hreflang={LANG_TAG[l]}
+                  lang={LANG_TAG[l]}
+                  aria-current={l === locale ? 'page' : undefined}
+                >
+                  <span>{LANGUAGE_NAMES[l]}</span>
+                  <span class="lang-code">{l.toUpperCase()}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
       <a href={ctaHref} class="btn btn-sm hidden sm:inline-flex">{ctaLabel}</a>
       <button type="button" class="btn btn-o btn-sm w-9 px-0 lg:hidden" data-menu-btn aria-expanded="false" aria-controls="site-menu" aria-label={i.nav.menu}>
         <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -108,6 +126,51 @@ const links = [
     display: block;
     height: 2px;
     background: currentColor;
+  }
+  .lang {
+    position: relative;
+  }
+  .lang summary {
+    list-style: none;
+  }
+  .lang summary::-webkit-details-marker {
+    display: none;
+  }
+  .lang-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    z-index: 60;
+    width: 200px;
+    max-height: min(70vh, 520px);
+    overflow-y: auto;
+    padding: 6px;
+    border-radius: var(--cafe-radius-panel);
+    background: var(--mesa-surface);
+    border: 1px solid var(--mesa-rule);
+    box-shadow: var(--soft-shadow);
+  }
+  .lang-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: var(--cafe-radius-control);
+    font: 500 15px var(--ui);
+    color: var(--mesa-ink);
+  }
+  .lang-list a:hover {
+    background: color-mix(in srgb, var(--mesa-ink) 6%, transparent);
+  }
+  .lang-list a[aria-current='page'] {
+    background: color-mix(in srgb, var(--cafe-back) 14%, transparent);
+    font-weight: 600;
+  }
+  .lang-code {
+    font: 400 11px var(--mono);
+    color: var(--mesa-ink3);
   }
   .site-menu {
     border-top: 1px solid var(--mesa-rule);

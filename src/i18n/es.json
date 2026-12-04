@@ -15,9 +15,8 @@
     "menu": "Menú",
     "toNight": "Cambiar a modo noche",
     "toDay": "Cambiar a modo día",
-    "otherLang": "English",
-    "otherLangShort": "EN",
-    "ctaEarly": "Sumate a la prueba"
+    "ctaEarly": "Sumate a la prueba",
+    "language": "Idioma"
   },
   "hero": {
     "kicker": "Tutor de voz para tus flashcards · Android",
@@ -333,6 +332,7 @@
       "contact": "Soporte"
     },
     "trademark": "Anki y AnkiDroid son marcas de sus respectivos dueños. Engram es un producto independiente, sin relación ni aval de ellos.",
-    "copyright": "Engram"
+    "copyright": "Engram",
+    "legalInEnglish": ""
   }
 }

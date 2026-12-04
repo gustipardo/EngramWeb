@@ -19,11 +19,12 @@ export default {
         mesa: Object.fromEntries(mesa.map((k) => [k, `var(--mesa-${k})`])),
       },
       fontFamily: {
-        disp: ['Doto', '"Geist Mono"', 'ui-monospace', 'monospace'],
-        ui: ['Geist', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
-        sans: ['Geist', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
-        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-        wordmark: ['Fraunces', 'Georgia', 'serif'],
+        // the CSS variables of global.css, so per-language fallbacks (CJK, Cyrillic) apply here too
+        disp: ['var(--disp)'],
+        ui: ['var(--ui)'],
+        sans: ['var(--ui)'],
+        mono: ['var(--mono)'],
+        wordmark: ['var(--wordmark)'],
       },
     },
   },

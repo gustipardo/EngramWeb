@@ -90,6 +90,23 @@ const reveal = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((r) => reveal.observe(r));
 
+/* ---- language picker: closes on a tap outside it and on Escape ---- */
+const langs = Array.from(document.querySelectorAll<HTMLDetailsElement>("[data-lang]"));
+document.addEventListener("click", (e) =>
+  langs.forEach((d) => {
+    if (d.open && !d.contains(e.target as Node)) d.open = false;
+  }),
+);
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  langs.forEach((d) => {
+    if (d.open) {
+      d.open = false;
+      d.querySelector("summary")?.focus();
+    }
+  });
+});
+
 /* ---- mobile menu ---- */
 const menuBtn = document.querySelector<HTMLButtonElement>("[data-menu-btn]");
 const menu = document.querySelector<HTMLElement>("[data-menu]");

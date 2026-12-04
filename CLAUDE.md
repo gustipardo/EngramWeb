@@ -8,7 +8,9 @@ Guidance for working inside the Astro landing page (engramcards.com).
 
 ## What this is
 
-Bilingual ES/EN landing for Engram (product name Flashcards Conversacionales / Conversational Flashcards). Astro 5 + Tailwind 3.4, static output. Deployed by Cloudflare Pages on every push to `main` of `github.com/gustipardo/EngramWeb`, so **a push is a deploy**.
+Landing in all twelve app languages for Engram (product name Flashcards Conversacionales / Conversational Flashcards). Astro 5 + Tailwind 3.4, static output. Deployed by Cloudflare Pages on every push to `main` of `github.com/gustipardo/EngramWeb`, so **a push is a deploy**.
+
+As of 2026-12-04 the UTN domain loan has ended. engramcards.com serves the Engram landing.
 
 ## Commands
 
@@ -28,9 +30,9 @@ node_modules/.bin/tsc --noEmit -p .   # type-check src/lib + src/scripts (the bu
 
 ## Routing & i18n
 
-Astro i18n: `defaultLocale: 'es'`, `prefixDefaultLocale: false` → Spanish at `/`, English at `/en/`.
+Astro i18n: `defaultLocale: 'es'`, `prefixDefaultLocale: false` → Spanish at `/`, each other language at `/<code>/`.
 
-- `src/pages/index.astro` and `src/pages/en/index.astro` are one-line wrappers around `components/LandingPage.astro` (the shared stack). Edit the components, not the pages.
+- `src/pages/index.astro` and the localized index pages are one-line wrappers around `components/LandingPage.astro` (the shared stack). Edit the components, not the pages.
 - Legal pages (`privacy`, `terms`, `delete-account`, each ES + EN) use `layouts/LegalLayout.astro`. Their long-form text lives inline in the page by design.
 - Copy: `src/i18n/en.json` and `es.json`, same key tree (`meta`, `nav`, `hero`, `demo`, `manifesto`, `session`, `decks`, `musgo`, `details`, `pricing`, `faq`, `cta`, `footer`). The hero demo's cards are copy too (`demo.cards`). Spanish uses voseo. Keep both files key-for-key.
 

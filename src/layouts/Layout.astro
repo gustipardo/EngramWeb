@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../i18n';
-import { t } from '../i18n';
+import { homePath, LANG_TAG, LOCALES, OG_LOCALE, t } from '../i18n';
 import Head from '../components/Head.astro';
 import { SITE_URL } from '../lib/site';
 
@@ -10,9 +10,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const i = t(locale);
-const altLocale = locale === 'es' ? 'en' : 'es';
-const currentPath = locale === 'es' ? '/' : '/en/';
-const altPath = locale === 'es' ? '/en/' : '/';
+const currentPath = homePath(locale);
+const ogImage = `${SITE_URL}/og-${locale === 'es' ? 'es' : 'en'}.png`;
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -40,26 +39,25 @@ const appJsonLd = {
 ---
 
 <!doctype html>
-<html lang={locale} class="no-js" data-pal="cafe" data-cafe="day" data-night="0">
+<html lang={LANG_TAG[locale]} class="no-js" data-pal="cafe" data-cafe="day" data-night="0">
   <head>
-    <Head title={i.meta.title} description={i.meta.description} />
+    <Head title={i.meta.title} description={i.meta.description} lang={locale} />
     <link rel="canonical" href={`${SITE_URL}${currentPath}`} />
-    <link rel="alternate" hreflang={locale} href={`${SITE_URL}${currentPath}`} />
-    <link rel="alternate" hreflang={altLocale} href={`${SITE_URL}${altPath}`} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={LANG_TAG[l]} href={`${SITE_URL}${homePath(l)}`} />)}
     <link rel="alternate" hreflang="x-default" href={`${SITE_URL}/`} />
 
     <meta property="og:title" content={i.meta.title} />
     <meta property="og:description" content={i.meta.description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={`${SITE_URL}${currentPath}`} />
-    <meta property="og:locale" content={locale === 'es' ? 'es_AR' : 'en_US'} />
-    <meta property="og:image" content={`${SITE_URL}/og-${locale}.png`} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={i.meta.title} />
     <meta name="twitter:description" content={i.meta.description} />
-    <meta name="twitter:image" content={`${SITE_URL}/og-${locale}.png`} />
+    <meta name="twitter:image" content={ogImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(appJsonLd)} />

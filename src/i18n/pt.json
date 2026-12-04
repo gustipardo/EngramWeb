@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "title": "Engram · Estude seus flashcards em voz alta",
+    "description": "App para Android que estuda seus flashcards com você por voz. Um tutor lê cada cartão, escuta sua resposta e corrige o que você quis dizer. Funciona com baralhos do AnkiDroid, baralhos que você cria no Engram ou baralhos escritos por IA a partir das suas anotações."
+  },
+  "skip": "Pular para o conteúdo",
+  "nav": {
+    "home": "Início do Engram",
+    "session": "Como funciona",
+    "decks": "Baralhos",
+    "musgo": "Musgo",
+    "pricing": "Preços",
+    "faq": "Perguntas",
+    "cta": "Baixar o Engram",
+    "menu": "Menu",
+    "toNight": "Mudar para o modo noite",
+    "toDay": "Mudar para o modo dia",
+    "ctaEarly": "Entrar no teste",
+    "language": "Idioma"
+  },
+  "hero": {
+    "kicker": "Um tutor de voz para seus flashcards · Android",
+    "title": "Estude seus flashcards em voz alta.",
+    "lede": "O Engram lê um cartão para você e escuta sua resposta. Responda do seu jeito: ele confere o que você quis dizer, não as palavras exatas. O celular pode ficar no bolso.",
+    "ctaPrimary": "Baixar o Engram",
+    "hint": "Android 7 ou mais recente · Funciona com o AnkiDroid ou sozinho",
+    "ctaEarly": "Entrar no teste"
+  },
+  "demo": {
+    "label": "Um trecho de uma sessão do Engram, como aparece no app: o tutor lê o cartão, você responde em voz alta, o Engram corrige, a resposta aparece e o cartão vai para a sua pilha ou volta para o baralho.",
+    "pause": "Pausar a demonstração",
+    "play": "Retomar a demonstração",
+    "deck": "Fisiologia",
+    "grading": "Correção: Padrão",
+    "cardsLabel": "cartões",
+    "answer": "Resposta",
+    "sticker": "Diga sua resposta",
+    "pauseButton": "Pausa",
+    "endButton": "Encerrar sessão",
+    "help": "Comandos de voz",
+    "phase": {
+      "asking": [
+        "Fazendo a pergunta",
+        "Escute com atenção..."
+      ],
+      "answer": [
+        "Sua vez",
+        "Diga sua resposta agora"
+      ],
+      "evaluating": [
+        "Avaliando",
+        "Verificando sua resposta..."
+      ],
+      "feedback": [
+        "Retorno",
+        "Escute o retorno"
+      ]
+    },
+    "cards": [
+      {
+        "q": "O que o pâncreas secreta?",
+        "a": "Insulina, glucagon e enzimas digestivas.",
+        "good": true
+      },
+      {
+        "q": "Qual hormônio reduz o açúcar no sangue?",
+        "a": "A insulina.",
+        "good": false
+      },
+      {
+        "q": "Onde a bile é produzida?",
+        "a": "No fígado.",
+        "good": true
+      }
+    ],
+    "steps": [
+      {
+        "name": "Pergunta",
+        "say": "Ele lê o cartão para você, no idioma do baralho."
+      },
+      {
+        "name": "Você responde",
+        "say": "Em voz alta, com suas palavras."
+      },
+      {
+        "name": "Correção",
+        "say": "Um sinônimo vale. Um dado faltando, não."
+      },
+      {
+        "name": "Retorno",
+        "say": "Se errar, você ouve a resposta e o cartão volta para o baralho."
+      }
+    ],
+    "stepsLabel": "Etapas de um cartão"
+  },
+  "manifesto": {
+    "title": "Acertou, ele sai. Errou, ele volta.",
+    "body": "Um cartão que você acerta vai para a sua pilha até a próxima revisão. Um cartão que você erra volta para o baralho e aparece de novo na mesma sessão."
+  },
+  "session": {
+    "eyebrow": "Comandos de voz",
+    "commandsTitle": "Fale com ele como com uma pessoa.",
+    "commandsLede": "Qualquer jeito de dizer funciona, em qualquer idioma.",
+    "commands": [
+      {
+        "say": "Pode repetir?",
+        "does": "Ouvir a pergunta de novo."
+      },
+      {
+        "say": "Me dá uma dica",
+        "does": "Uma pista, sem a resposta."
+      },
+      {
+        "say": "Não sei",
+        "does": "Ouvir a resposta e seguir."
+      },
+      {
+        "say": "Pula essa",
+        "does": "Seguir em frente. O cartão volta depois."
+      },
+      {
+        "say": "Eu acertei",
+        "does": "Mudar a nota do cartão que você acabou de responder."
+      },
+      {
+        "say": "Arquiva esse cartão",
+        "does": "Ele para de aparecer até você corrigi-lo."
+      },
+      {
+        "say": "Vamos parar por aqui",
+        "does": "Encerrar a sessão com um resumo curto."
+      }
+    ]
+  },
+  "decks": {
+    "eyebrow": "Baralhos",
+    "title": "Traga seus baralhos ou crie novos.",
+    "lede": "O Engram estuda qualquer baralho que você indicar. Você não precisa do AnkiDroid para começar.",
+    "items": [
+      {
+        "title": "Seus baralhos do AnkiDroid",
+        "body": "O Engram lê esses baralhos pela API oficial do AnkiDroid e grava cada nota como Good ou Again, como se você tivesse tocado no botão. Seus cartões, tipos de nota e opções de baralho ficam como estão."
+      },
+      {
+        "title": "Baralhos que você cria no Engram",
+        "body": "Não usa o AnkiDroid? Crie baralhos no próprio app e adicione cartões à mão. Um agendador integrado traz cada cartão de volta quando chega a hora."
+      },
+      {
+        "title": "Baralhos escritos a partir das suas anotações",
+        "body": "Diga o que você quer aprender ou anexe anotações: PDF, slides, arquivos Word ou fotos. O Musgo faz algumas perguntas, escreve os cartões e prepara o tutor. Você revisa cada cartão antes de salvar."
+      }
+    ],
+    "aiPrompt": "O que você quer estudar?",
+    "aiExamples": [
+      "Verbos em espanhol para uma viagem ao México",
+      "Prova de AWS Solutions Architect em 3 semanas",
+      "Treinar respostas de entrevista de emprego em inglês"
+    ],
+    "aiAttach": "anotacoes.pdf",
+    "list": {
+      "cols": [
+        "novos",
+        "aprend.",
+        "revis."
+      ],
+      "rows": [
+        {
+          "name": "Farmacologia",
+          "n": 20,
+          "l": 4,
+          "d": 31
+        },
+        {
+          "name": "Japonês essencial",
+          "n": 10,
+          "l": 0,
+          "d": 12
+        },
+        {
+          "name": "AWS SAA",
+          "n": 0,
+          "l": 2,
+          "d": 7
+        }
+      ]
+    },
+    "cardSample": {
+      "front": "Mitocôndria",
+      "back": "Onde a célula produz a maior parte da sua energia",
+      "newCard": "Novo cartão"
+    }
+  },
+  "musgo": {
+    "eyebrow": "Musgo",
+    "title": "Este é o Musgo.",
+    "body": [
+      "O Musgo é um sapo tranquilo. Ele distribui os cartões, escreve os baralhos que você pede e, quando a sessão termina, organiza quando cada cartão volta.",
+      "Se você quiser, ele lembra você de estudar: no máximo uma vez por dia, e só quando há cartões esperando. Pulou um dia, nada quebra."
+    ],
+    "tap": "Diga oi para o Musgo",
+    "recapLabel": "Sessão concluída",
+    "recapKnown": "6 sabidos",
+    "recapRows": [
+      "2 amanhã",
+      "3 em 4 dias",
+      "1 em 12 dias"
+    ],
+    "recapBubble": "Pronto. 2 voltam amanhã.",
+    "modesTitle": "Dia ou noite.",
+    "modes": {
+      "day": {
+        "name": "Dia"
+      },
+      "night": {
+        "name": "Noite"
+      },
+      "system": {
+        "name": "Sistema",
+        "sub": "Segue o seu celular"
+      }
+    }
+  },
+  "details": {
+    "eyebrow": "Detalhes",
+    "title": "Bom saber.",
+    "items": [
+      {
+        "title": "Qualquer matéria, qualquer idioma",
+        "body": "Medicina, programação, idiomas, direito, certificações de nuvem. Defina o idioma do tutor por baralho: cartões em espanhol em espanhol, cartões em japonês em japonês."
+      },
+      {
+        "title": "Correção do seu jeito",
+        "body": "A ideia, Padrão ou Preciso, por baralho. Adicione suas próprias instruções para o tutor, como \"seja rigoroso com os termos técnicos\"."
+      },
+      {
+        "title": "Tela desligada, mãos livres",
+        "body": "A sessão continua com a tela desligada: numa caminhada, lavando a louça, na academia. Nunca dirigindo."
+      },
+      {
+        "title": "Não guardamos sua voz",
+        "body": "Cada resposta passa pelo nosso servidor até a ElevenLabs (Scribe), ou até a OpenAI como alternativa, para ser transcrita; nosso servidor não a guarda, exceto no beta fechado: com aviso prévio, apagada após 30 dias. A voz do tutor é uma gravação da ElevenLabs feita a partir do texto do cartão."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Preços",
+    "title": "Um saldo de minutos por mês.",
+    "lede": "Estudar e criar baralhos com IA usam o mesmo saldo de minutos. O tempo em pausa não conta.",
+    "free": {
+      "label": "Grátis",
+      "amount": "300",
+      "unit": "minutos por mês",
+      "features": [
+        "1 baralho escrito por IA por mês",
+        "Todos os seus baralhos: AnkiDroid e Engram",
+        "Sem cartão de crédito. Entre com o Google"
+      ]
+    },
+    "pro": {
+      "label": "Engram Pro",
+      "amount": "1600",
+      "unit": "minutos por mês",
+      "price": "Preço definido no lançamento no Google Play",
+      "features": [
+        "30 baralhos escritos por IA por mês",
+        "Todos os seus baralhos: AnkiDroid e Engram",
+        "Cancele pelo Google Play"
+      ]
+    },
+    "note": "O Engram é grátis durante o teste fechado."
+  },
+  "faq": {
+    "title": "Perguntas.",
+    "privacyLink": "Ler a política de privacidade",
+    "items": [
+      {
+        "question": "Preciso do AnkiDroid?",
+        "answer": "Não. Você pode criar baralhos no Engram ou pedir ao Musgo que escreva um a partir das suas anotações. Se você já usa o AnkiDroid, o Engram também pode estudar esses baralhos."
+      },
+      {
+        "question": "Ele altera minha coleção do Anki?",
+        "answer": "Só as notas. O Engram lê seus cartões pela API oficial do AnkiDroid e grava cada resultado como Good ou Again, como se você tivesse tocado no botão. Cartões, tipos de nota e opções de baralho ficam como estão."
+      },
+      {
+        "question": "E se ele me corrigir errado?",
+        "answer": "Diga \"eu acertei\" e o cartão que você acabou de responder fica marcado como correto. \"Isso estava errado\" funciona ao contrário."
+      },
+      {
+        "question": "Ele bagunça minhas revisões agendadas?",
+        "answer": "Não. Uma nota do Engram é uma revisão comum, e seu agendador a trata como qualquer outra."
+      },
+      {
+        "question": "Para onde vai minha voz?",
+        "answer": "Quando você termina de responder, a gravação da sua resposta passa pelo nosso servidor até a ElevenLabs (Scribe), ou até a OpenAI como alternativa, para ser transcrita. O texto vai para a TypeSafe (Jev), que faz a correção. Nosso servidor não guarda seu áudio, exceto no beta fechado: com aviso prévio, apagado após 30 dias. A voz do tutor não é a sua: são clipes que a ElevenLabs grava a partir do texto de cada cartão."
+      },
+      {
+        "question": "Funciona sem internet?",
+        "answer": "Não. O tutor funciona online, então uma sessão precisa de conexão."
+      },
+      {
+        "question": "Tem versão para iPhone?",
+        "answer": "Ainda não. Por enquanto o Engram é só para Android."
+      },
+      {
+        "question": "Posso usar dirigindo?",
+        "answer": "Não. Nem de carro, nem de moto, nem de bicicleta. Use caminhando, cozinhando, lavando a louça ou na academia, onde um momento de distração não faz mal."
+      },
+      {
+        "question": "Por que há limite de minutos?",
+        "answer": "Cada minuto de voz nos custa dinheiro com o provedor de IA. Contar minutos mantém o preço fixo e mostra exatamente o que você está pagando."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Sua próxima caminhada é uma sessão de estudo.",
+    "body": "Ainda não está no Google Play.",
+    "button": "Baixe no Google Play",
+    "buttonEarly": "Entrar no grupo de teste",
+    "mailSubject": "Grupo de teste do Engram",
+    "hint": "Android 7 ou mais recente",
+    "hintEarly": "Abre um e-mail para support@engramcards.com · Android 7 ou mais recente"
+  },
+  "footer": {
+    "tagline": "Engram · Flashcards conversacionais. Um tutor de voz para seus flashcards.",
+    "builtBy": "Feito por Tobías Pardo · UTN Facultad Regional Delta",
+    "product": "Produto",
+    "legal": "Legal",
+    "links": {
+      "privacy": "Privacidade",
+      "terms": "Termos",
+      "deleteAccount": "Excluir sua conta",
+      "contact": "Suporte"
+    },
+    "trademark": "Anki e AnkiDroid são marcas registradas de seus respectivos proprietários. O Engram é um produto independente, sem afiliação nem aprovação deles.",
+    "copyright": "Engram",
+    "legalInEnglish": "(em inglês)"
+  }
+}

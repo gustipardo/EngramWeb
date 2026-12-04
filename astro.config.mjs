@@ -15,13 +15,24 @@ export default defineConfig({
         locales: {
           es: "es",
           en: "en",
+          pt: "pt-BR",
+          ca: "ca",
+          fr: "fr",
+          de: "de",
+          it: "it",
+          nl: "nl",
+          ru: "ru",
+          ja: "ja",
+          ko: "ko",
+          zh: "zh-Hans",
         },
       },
     }),
   ],
   i18n: {
     defaultLocale: "es",
-    locales: ["es", "en"],
+    // the app's twelve interface languages (src/i18n/index.ts)
+    locales: ["es", "en", "pt", "ca", "fr", "de", "it", "nl", "ru", "ja", "ko", "zh"],
     routing: {
       prefixDefaultLocale: false,
     },

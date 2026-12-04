@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "title": "Engram · Lerne deine Karteikarten laut",
+    "description": "Android-App, die deine Karteikarten mit dir per Stimme lernt. Ein Tutor liest jede Karte vor, hört deine Antwort und bewertet, was du gemeint hast. Funktioniert mit AnkiDroid-Stapeln, mit Stapeln, die du in Engram erstellst, oder mit Stapeln, die eine KI aus deinen Notizen schreibt."
+  },
+  "skip": "Zum Inhalt springen",
+  "nav": {
+    "home": "Engram Startseite",
+    "session": "So funktioniert es",
+    "decks": "Stapel",
+    "musgo": "Musgo",
+    "pricing": "Preise",
+    "faq": "FAQ",
+    "cta": "Engram holen",
+    "menu": "Menü",
+    "toNight": "Zum Nachtmodus wechseln",
+    "toDay": "Zum Tagmodus wechseln",
+    "ctaEarly": "Am Test teilnehmen",
+    "language": "Sprache"
+  },
+  "hero": {
+    "kicker": "Ein Sprachtutor für deine Karteikarten · Android",
+    "title": "Lerne deine Karteikarten laut.",
+    "lede": "Engram liest dir eine Karte vor und hört deine Antwort. Sag es auf deine Art: Es prüft, was du meinst, nicht den genauen Wortlaut. Dein Handy kann in der Tasche bleiben.",
+    "ctaPrimary": "Engram holen",
+    "hint": "Android 7 oder neuer · Mit AnkiDroid oder ganz ohne",
+    "ctaEarly": "Am Test teilnehmen"
+  },
+  "demo": {
+    "label": "Ein Ausschnitt aus einer Engram-Sitzung, so wie sie in der App aussieht: Der Tutor liest die Karte vor, du antwortest laut, Engram bewertet, die Antwort erscheint und die Karte kommt auf deine Ablage oder zurück in den Stapel.",
+    "pause": "Demo pausieren",
+    "play": "Demo fortsetzen",
+    "deck": "Physiologie",
+    "grading": "Bewertung: Standard",
+    "cardsLabel": "Karten",
+    "answer": "Antwort",
+    "sticker": "Sag deine Antwort",
+    "pauseButton": "Pause",
+    "endButton": "Sitzung beenden",
+    "help": "Sprachbefehle",
+    "phase": {
+      "asking": [
+        "Frage wird gestellt",
+        "Hör genau zu..."
+      ],
+      "answer": [
+        "Du bist dran",
+        "Sag jetzt deine Antwort"
+      ],
+      "evaluating": [
+        "Auswertung",
+        "Antwort wird geprüft..."
+      ],
+      "feedback": [
+        "Rückmeldung",
+        "Hör dir das Feedback an"
+      ]
+    },
+    "cards": [
+      {
+        "q": "Was sezerniert die Bauchspeicheldrüse?",
+        "a": "Insulin, Glukagon und Verdauungsenzyme.",
+        "good": true
+      },
+      {
+        "q": "Welches Hormon senkt den Blutzucker?",
+        "a": "Insulin.",
+        "good": false
+      },
+      {
+        "q": "Wo wird Galle gebildet?",
+        "a": "In der Leber.",
+        "good": true
+      }
+    ],
+    "steps": [
+      {
+        "name": "Frage",
+        "say": "Es liest dir die Karte vor, in der Sprache des Stapels."
+      },
+      {
+        "name": "Du antwortest",
+        "say": "Laut, mit deinen eigenen Worten."
+      },
+      {
+        "name": "Bewertung",
+        "say": "Ein Synonym zählt. Ein fehlender Fakt nicht."
+      },
+      {
+        "name": "Rückmeldung",
+        "say": "Liegst du daneben, hörst du die Antwort; die Karte geht zurück in den Stapel."
+      }
+    ],
+    "stepsLabel": "Schritte einer Karte"
+  },
+  "manifesto": {
+    "title": "Gewusst, und sie geht. Verpasst, und sie kommt wieder.",
+    "body": "Eine Karte, die du richtig hast, kommt bis zur nächsten Wiederholung auf deine Ablage. Eine Karte, die du verpasst, geht zurück in den Stapel und kommt in derselben Sitzung noch einmal."
+  },
+  "session": {
+    "eyebrow": "Sprachbefehle",
+    "commandsTitle": "Sprich mit ihm wie mit einem Menschen.",
+    "commandsLede": "Jede Formulierung funktioniert, in jeder Sprache.",
+    "commands": [
+      {
+        "say": "Kannst du das wiederholen?",
+        "does": "Die Frage noch einmal hören."
+      },
+      {
+        "say": "Gib mir einen Tipp",
+        "does": "Ein Hinweis, ohne die Antwort."
+      },
+      {
+        "say": "Weiß ich nicht",
+        "does": "Die Antwort hören und weitermachen."
+      },
+      {
+        "say": "Überspring die",
+        "does": "Weitermachen. Die Karte kommt später wieder."
+      },
+      {
+        "say": "Das war richtig",
+        "does": "Die Bewertung der gerade beantworteten Karte ändern."
+      },
+      {
+        "say": "Archivier die Karte",
+        "does": "Sie kommt nicht mehr dran, bis du sie korrigierst."
+      },
+      {
+        "say": "Lass uns aufhören",
+        "does": "Die Sitzung mit einer kurzen Zusammenfassung beenden."
+      }
+    ]
+  },
+  "decks": {
+    "eyebrow": "Stapel",
+    "title": "Bring deine Stapel mit oder erstell neue.",
+    "lede": "Engram lernt jeden Stapel, den du ihm gibst. Für den Anfang brauchst du kein AnkiDroid.",
+    "items": [
+      {
+        "title": "Deine AnkiDroid-Stapel",
+        "body": "Engram liest sie über die offizielle API von AnkiDroid und schreibt jede Bewertung als Good oder Again zurück, als hättest du selbst getippt. Deine Karten, Notiztypen und Stapeloptionen bleiben, wie sie sind."
+      },
+      {
+        "title": "Stapel, die du in Engram erstellst",
+        "body": "Kein AnkiDroid? Erstell Stapel direkt in der App und füge Karten von Hand hinzu. Ein eingebauter Planer bringt jede Karte zurück, wenn sie fällig ist."
+      },
+      {
+        "title": "Stapel aus deinen Notizen",
+        "body": "Sag, was du lernen willst, oder häng Notizen an: PDF, Folien, Word-Dateien oder Fotos. Musgo stellt ein paar Fragen, schreibt die Karten und richtet den Tutor ein. Du prüfst jede Karte, bevor du speicherst."
+      }
+    ],
+    "aiPrompt": "Was willst du lernen?",
+    "aiExamples": [
+      "Spanische Verben für eine Reise nach Mexiko",
+      "AWS Solutions Architect Prüfung in 3 Wochen",
+      "Antworten fürs Vorstellungsgespräch auf Englisch üben"
+    ],
+    "aiAttach": "notizen.pdf",
+    "list": {
+      "cols": [
+        "neu",
+        "lernen",
+        "fällig"
+      ],
+      "rows": [
+        {
+          "name": "Pharmakologie",
+          "n": 20,
+          "l": 4,
+          "d": 31
+        },
+        {
+          "name": "Japanisch Grundwortschatz",
+          "n": 10,
+          "l": 0,
+          "d": 12
+        },
+        {
+          "name": "AWS SAA",
+          "n": 0,
+          "l": 2,
+          "d": 7
+        }
+      ]
+    },
+    "cardSample": {
+      "front": "Mitochondrien",
+      "back": "Wo die Zelle den Großteil ihrer Energie erzeugt",
+      "newCard": "Neue Karte"
+    }
+  },
+  "musgo": {
+    "eyebrow": "Musgo",
+    "title": "Das ist Musgo.",
+    "body": [
+      "Musgo ist eine ruhige Kröte. Er teilt die Karten aus, schreibt die Stapel, um die du ihn bittest, und wenn die Sitzung endet, legt er fest, wann jede Karte wiederkommt.",
+      "Wenn du willst, erinnert er dich ans Lernen: höchstens einmal am Tag und nur, wenn Karten warten. Lässt du einen Tag aus, geht nichts kaputt."
+    ],
+    "tap": "Sag Musgo Hallo",
+    "recapLabel": "Sitzung abgeschlossen",
+    "recapKnown": "6 gewusst",
+    "recapRows": [
+      "2 morgen",
+      "3 in 4 Tagen",
+      "1 in 12 Tagen"
+    ],
+    "recapBubble": "Fertig. 2 kommen morgen wieder.",
+    "modesTitle": "Tag oder Nacht.",
+    "modes": {
+      "day": {
+        "name": "Tag"
+      },
+      "night": {
+        "name": "Nacht"
+      },
+      "system": {
+        "name": "System",
+        "sub": "Folgt deinem Handy"
+      }
+    }
+  },
+  "details": {
+    "eyebrow": "Details",
+    "title": "Gut zu wissen.",
+    "items": [
+      {
+        "title": "Jedes Fach, jede Sprache",
+        "body": "Medizin, Programmieren, Sprachen, Jura, Cloud-Zertifizierungen. Stell die Sprache des Tutors pro Stapel ein: spanische Karten auf Spanisch, japanische Karten auf Japanisch."
+      },
+      {
+        "title": "Du bestimmst die Bewertung",
+        "body": "Sinngemäß, Standard oder Genau, pro Stapel. Gib dem Tutor eigene Anweisungen, etwa „sei streng bei Fachbegriffen“."
+      },
+      {
+        "title": "Bildschirm aus, Hände frei",
+        "body": "Die Sitzung läuft auch bei ausgeschaltetem Bildschirm weiter: beim Spazierengehen, beim Abwasch, im Fitnessstudio. Niemals beim Fahren."
+      },
+      {
+        "title": "Wir behalten deine Stimme nicht",
+        "body": "Jede Antwort geht über unseren Server an ElevenLabs (Scribe), ersatzweise an OpenAI, um sie zu transkribieren; unser Server speichert sie nicht, außer in der geschlossenen Beta: mit vorheriger Ankündigung und Löschung nach 30 Tagen. Die Stimme des Tutors ist eine ElevenLabs-Aufnahme aus dem Text der Karte."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Preise",
+    "title": "Ein Minutenguthaben pro Monat.",
+    "lede": "Lernen und Stapel mit KI erstellen nutzen dasselbe Minutenguthaben. Pausierte Zeit zählt nicht.",
+    "free": {
+      "label": "Kostenlos",
+      "amount": "300",
+      "unit": "Minuten im Monat",
+      "features": [
+        "1 KI-geschriebener Stapel im Monat",
+        "Alle deine Stapel: AnkiDroid und Engram",
+        "Keine Kreditkarte. Anmeldung mit Google"
+      ]
+    },
+    "pro": {
+      "label": "Engram Pro",
+      "amount": "1600",
+      "unit": "Minuten im Monat",
+      "price": "Preis wird zum Start auf Google Play festgelegt",
+      "features": [
+        "30 KI-geschriebene Stapel im Monat",
+        "Alle deine Stapel: AnkiDroid und Engram",
+        "Kündigung über Google Play"
+      ]
+    },
+    "note": "Während des geschlossenen Tests ist Engram kostenlos."
+  },
+  "faq": {
+    "title": "Fragen.",
+    "privacyLink": "Datenschutzerklärung lesen",
+    "items": [
+      {
+        "question": "Brauche ich AnkiDroid?",
+        "answer": "Nein. Du kannst Stapel in Engram erstellen oder Musgo einen aus deinen Notizen schreiben lassen. Wenn du AnkiDroid schon nutzt, kann Engram auch diese Stapel lernen."
+      },
+      {
+        "question": "Verändert es meine Anki-Sammlung?",
+        "answer": "Nur die Bewertungen. Engram liest deine Karten über die offizielle API von AnkiDroid und schreibt jedes Ergebnis als Good oder Again zurück, als hättest du selbst getippt. Karten, Notiztypen und Stapeloptionen bleiben, wie sie sind."
+      },
+      {
+        "question": "Was, wenn es mich falsch bewertet?",
+        "answer": "Sag „Das war richtig“, und die gerade beantwortete Karte wird als richtig markiert. „Das war falsch“ funktioniert umgekehrt."
+      },
+      {
+        "question": "Bringt es meinen Wiederholungsplan durcheinander?",
+        "answer": "Nein. Eine Bewertung von Engram ist eine ganz normale Wiederholung, und dein Planer behandelt sie wie jede andere."
+      },
+      {
+        "question": "Wohin geht meine Stimme?",
+        "answer": "Wenn du fertig geantwortet hast, geht die Aufnahme deiner Antwort über unseren Server an ElevenLabs (Scribe), ersatzweise an OpenAI, um sie zu transkribieren. Der Text geht an TypeSafe (Jev), das ihn bewertet. Unser Server speichert dein Audio nicht, außer in der geschlossenen Beta: mit vorheriger Ankündigung und Löschung nach 30 Tagen. Die Stimme des Tutors ist nicht deine: Es sind Clips, die ElevenLabs aus dem Text jeder Karte aufnimmt."
+      },
+      {
+        "question": "Funktioniert es offline?",
+        "answer": "Nein. Der Tutor läuft online, eine Sitzung braucht also eine Verbindung."
+      },
+      {
+        "question": "Gibt es eine iPhone-Version?",
+        "answer": "Noch nicht. Engram gibt es vorerst nur für Android."
+      },
+      {
+        "question": "Kann ich es beim Fahren nutzen?",
+        "answer": "Nein. Nicht im Auto, nicht auf dem Motorrad und nicht auf dem Fahrrad. Nutz es beim Gehen, beim Kochen, beim Abwasch oder im Fitnessstudio, wo ein Moment der Ablenkung harmlos ist."
+      },
+      {
+        "question": "Warum gibt es ein Minutenlimit?",
+        "answer": "Jede Sprachminute kostet uns Geld beim KI-Anbieter. Minuten zu zählen hält den Preis stabil und zeigt dir genau, wofür du bezahlst."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Dein nächster Spaziergang ist eine Lernsitzung.",
+    "body": "Noch nicht auf Google Play.",
+    "button": "Bei Google Play holen",
+    "buttonEarly": "Der Testgruppe beitreten",
+    "mailSubject": "Engram Testgruppe",
+    "hint": "Android 7 oder neuer",
+    "hintEarly": "Öffnet eine E-Mail an support@engramcards.com · Android 7 oder neuer"
+  },
+  "footer": {
+    "tagline": "Engram · Karteikarten im Gespräch. Ein Sprachtutor für deine Karteikarten.",
+    "builtBy": "Entwickelt von Tobías Pardo · UTN Facultad Regional Delta",
+    "product": "Produkt",
+    "legal": "Rechtliches",
+    "links": {
+      "privacy": "Datenschutz",
+      "terms": "Nutzungsbedingungen",
+      "deleteAccount": "Konto löschen",
+      "contact": "Support"
+    },
+    "trademark": "Anki und AnkiDroid sind Marken ihrer jeweiligen Inhaber. Engram ist ein unabhängiges Produkt und steht in keiner Verbindung zu ihnen und wird nicht von ihnen unterstützt.",
+    "copyright": "Engram",
+    "legalInEnglish": "(auf Englisch)"
+  }
+}

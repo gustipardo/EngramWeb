@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "title": "Engram · Estudia les teves targetes en veu alta",
+    "description": "App d'Android que estudia les teves targetes amb tu, de veu. Un tutor llegeix cada targeta, escolta la teva resposta i la corregeix pel que volies dir. Funciona amb paquets d'AnkiDroid, paquets que crees a Engram o paquets escrits per IA a partir dels teus apunts."
+  },
+  "skip": "Vés al contingut",
+  "nav": {
+    "home": "Inici d'Engram",
+    "session": "Com funciona",
+    "decks": "Paquets",
+    "musgo": "Musgo",
+    "pricing": "Preus",
+    "faq": "Preguntes",
+    "cta": "Aconsegueix Engram",
+    "menu": "Menú",
+    "toNight": "Canvia al mode nit",
+    "toDay": "Canvia al mode dia",
+    "ctaEarly": "Uneix-te a la prova",
+    "language": "Idioma"
+  },
+  "hero": {
+    "kicker": "Un tutor de veu per a les teves targetes · Android",
+    "title": "Estudia les teves targetes en veu alta.",
+    "lede": "Engram et llegeix una targeta i escolta la teva resposta. Digues-ho a la teva manera: comprova què volies dir, no les paraules exactes. El mòbil es pot quedar a la butxaca.",
+    "ctaPrimary": "Aconsegueix Engram",
+    "hint": "Android 7 o posterior · Funciona amb AnkiDroid, o tot sol",
+    "ctaEarly": "Uneix-te a la prova"
+  },
+  "demo": {
+    "label": "Un fragment d'una sessió d'Engram, tal com es veu a l'app: el tutor llegeix la targeta, tu respons en veu alta, Engram la corregeix, es mostra la resposta i la targeta va a la teva pila o torna al paquet.",
+    "pause": "Posa en pausa la demostració",
+    "play": "Reprèn la demostració",
+    "deck": "Fisiologia",
+    "grading": "Correcció: Estàndard",
+    "cardsLabel": "targetes",
+    "answer": "Resposta",
+    "sticker": "Digues la teva resposta",
+    "pauseButton": "Pausa",
+    "endButton": "Acaba la sessió",
+    "help": "Ordres de veu",
+    "phase": {
+      "asking": [
+        "Fent la pregunta",
+        "Escolta amb atenció..."
+      ],
+      "answer": [
+        "El teu torn",
+        "Digues la teva resposta ara"
+      ],
+      "evaluating": [
+        "Avaluant",
+        "Revisant la teva resposta..."
+      ],
+      "feedback": [
+        "Valoració",
+        "Escolta la valoració"
+      ]
+    },
+    "cards": [
+      {
+        "q": "Què secreta el pàncrees?",
+        "a": "Insulina, glucagó i enzims digestius.",
+        "good": true
+      },
+      {
+        "q": "Quina hormona fa baixar el sucre en sang?",
+        "a": "La insulina.",
+        "good": false
+      },
+      {
+        "q": "On es produeix la bilis?",
+        "a": "Al fetge.",
+        "good": true
+      }
+    ],
+    "steps": [
+      {
+        "name": "Pregunta",
+        "say": "Et llegeix la targeta, en l'idioma del paquet."
+      },
+      {
+        "name": "Respons",
+        "say": "En veu alta, amb les teves paraules."
+      },
+      {
+        "name": "Correcció",
+        "say": "Un sinònim compta. Una dada que falta, no."
+      },
+      {
+        "name": "Valoració",
+        "say": "Si falles, sents la resposta i la targeta torna al paquet."
+      }
+    ],
+    "stepsLabel": "Passos d'una targeta"
+  },
+  "manifesto": {
+    "title": "Si la saps, se'n va. Si falles, torna.",
+    "body": "Una targeta que encertes va a la teva pila fins al proper repàs. Una targeta que falles torna al paquet i surt de nou en la mateixa sessió."
+  },
+  "session": {
+    "eyebrow": "Ordres de veu",
+    "commandsTitle": "Parla-li com a una persona.",
+    "commandsLede": "Qualsevol manera de dir-ho funciona, en qualsevol idioma.",
+    "commands": [
+      {
+        "say": "Ho pots repetir?",
+        "does": "Tornes a sentir la pregunta."
+      },
+      {
+        "say": "Dona'm una pista",
+        "does": "Una pista, sense la resposta."
+      },
+      {
+        "say": "No ho sé",
+        "does": "Sents la resposta i passes a la següent."
+      },
+      {
+        "say": "Salta aquesta",
+        "does": "Passes a la següent. La targeta torna més tard."
+      },
+      {
+        "say": "Estava bé",
+        "does": "Canvia la nota de la targeta que acabes de respondre."
+      },
+      {
+        "say": "Arxiva aquesta targeta",
+        "does": "Deixa de sortir fins que l'arreglis."
+      },
+      {
+        "say": "Ho deixem aquí",
+        "does": "Acaba la sessió amb un breu resum."
+      }
+    ]
+  },
+  "decks": {
+    "eyebrow": "Paquets",
+    "title": "Porta els teus paquets, o fes-ne de nous.",
+    "lede": "Engram estudia qualsevol paquet que li indiquis. No et cal AnkiDroid per començar.",
+    "items": [
+      {
+        "title": "Els teus paquets d'AnkiDroid",
+        "body": "Engram els llegeix a través de l'API oficial d'AnkiDroid i hi escriu cada nota com a Good o Again, com si l'haguessis tocat tu. Les teves targetes, tipus de nota i opcions de paquet queden com estan."
+      },
+      {
+        "title": "Paquets que fas a Engram",
+        "body": "No tens AnkiDroid? Fes paquets a la mateixa app i afegeix-hi targetes a mà. Un planificador integrat et torna cada targeta quan toca."
+      },
+      {
+        "title": "Paquets escrits a partir dels teus apunts",
+        "body": "Digues què vols aprendre, o adjunta apunts: PDF, diapositives, fitxers Word o fotos. En Musgo et fa unes quantes preguntes, escriu les targetes i prepara el tutor. Revises cada targeta abans de desar-la."
+      }
+    ],
+    "aiPrompt": "Què vols estudiar?",
+    "aiExamples": [
+      "Verbs en castellà per a un viatge a Mèxic",
+      "Examen d'AWS Solutions Architect d'aquí a 3 setmanes",
+      "Practicar respostes d'entrevista de feina en anglès"
+    ],
+    "aiAttach": "apunts.pdf",
+    "list": {
+      "cols": [
+        "noves",
+        "aprèn.",
+        "repàs"
+      ],
+      "rows": [
+        {
+          "name": "Farmacologia",
+          "n": 20,
+          "l": 4,
+          "d": 31
+        },
+        {
+          "name": "Japonès bàsic",
+          "n": 10,
+          "l": 0,
+          "d": 12
+        },
+        {
+          "name": "AWS SAA",
+          "n": 0,
+          "l": 2,
+          "d": 7
+        }
+      ]
+    },
+    "cardSample": {
+      "front": "Mitocondris",
+      "back": "On la cèl·lula produeix la major part de la seva energia",
+      "newCard": "Targeta nova"
+    }
+  },
+  "musgo": {
+    "eyebrow": "Musgo",
+    "title": "Et presentem en Musgo.",
+    "body": [
+      "En Musgo és un gripau tranquil. Reparteix les targetes, escriu els paquets que li demanes i, quan acaba la sessió, decideix quan torna cada targeta.",
+      "Si vols, et recorda que estudiïs: com a màxim un cop al dia, i només quan hi ha targetes esperant. Si et saltes un dia, no passa res."
+    ],
+    "tap": "Saluda en Musgo",
+    "recapLabel": "Sessió completada",
+    "recapKnown": "6 sabudes",
+    "recapRows": [
+      "2 demà",
+      "3 d'aquí a 4 dies",
+      "1 d'aquí a 12 dies"
+    ],
+    "recapBubble": "Fet. Demà en tornen 2.",
+    "modesTitle": "Dia o nit.",
+    "modes": {
+      "day": {
+        "name": "Dia"
+      },
+      "night": {
+        "name": "Nit"
+      },
+      "system": {
+        "name": "Sistema",
+        "sub": "Segueix el teu mòbil"
+      }
+    }
+  },
+  "details": {
+    "eyebrow": "Detalls",
+    "title": "Bo de saber.",
+    "items": [
+      {
+        "title": "Qualsevol matèria, qualsevol idioma",
+        "body": "Medicina, programació, idiomes, dret, certificacions de núvol. Tria l'idioma del tutor per a cada paquet: targetes en castellà, en castellà; targetes en japonès, en japonès."
+      },
+      {
+        "title": "La correcció la controles tu",
+        "body": "La idea, Estàndard o Precís, per a cada paquet. Afegeix les teves pròpies instruccions per al tutor, com ara \"sigues estricte amb els termes tècnics\"."
+      },
+      {
+        "title": "Pantalla apagada, mans lliures",
+        "body": "La sessió continua amb la pantalla apagada: passejant, rentant els plats, al gimnàs. Mai mentre condueixes."
+      },
+      {
+        "title": "No guardem la teva veu",
+        "body": "Cada resposta passa pel nostre servidor cap a ElevenLabs (Scribe), o cap a OpenAI com a alternativa, per transcriure-la; el nostre servidor no la guarda, excepte a la beta tancada: amb avís previ, i s'esborra al cap de 30 dies. La veu del tutor és una gravació d'ElevenLabs feta a partir del text de la targeta."
+      }
+    ]
+  },
+  "pricing": {
+    "eyebrow": "Preus",
+    "title": "Un saldo de minuts al mes.",
+    "lede": "Estudiar i crear paquets amb IA gasten el mateix saldo de minuts. El temps en pausa no compta.",
+    "free": {
+      "label": "Gratuït",
+      "amount": "300",
+      "unit": "minuts al mes",
+      "features": [
+        "1 paquet escrit per IA al mes",
+        "Tots els teus paquets: AnkiDroid i Engram",
+        "Sense targeta de crèdit. Inicia sessió amb Google"
+      ]
+    },
+    "pro": {
+      "label": "Engram Pro",
+      "amount": "1600",
+      "unit": "minuts al mes",
+      "price": "Preu fixat al llançament a Google Play",
+      "features": [
+        "30 paquets escrits per IA al mes",
+        "Tots els teus paquets: AnkiDroid i Engram",
+        "Cancel·la des de Google Play"
+      ]
+    },
+    "note": "Engram és gratuït durant la prova tancada."
+  },
+  "faq": {
+    "title": "Preguntes.",
+    "privacyLink": "Llegeix la política de privadesa",
+    "items": [
+      {
+        "question": "Em cal AnkiDroid?",
+        "answer": "No. Pots fer paquets a Engram, o demanar a en Musgo que n'escrigui un a partir dels teus apunts. Si ja fas servir AnkiDroid, Engram també pot estudiar aquells paquets."
+      },
+      {
+        "question": "Canvia la meva col·lecció d'Anki?",
+        "answer": "Només les notes. Engram llegeix les teves targetes a través de l'API oficial d'AnkiDroid i hi escriu cada resultat com a Good o Again, com si l'haguessis tocat tu. Les targetes, els tipus de nota i les opcions de paquet queden com estan."
+      },
+      {
+        "question": "I si em corregeix malament?",
+        "answer": "Digues \"Estava bé\" i la targeta que acabes de respondre queda marcada com a correcta. \"Estava malament\" funciona a l'inrevés."
+      },
+      {
+        "question": "Em desquadra el calendari de repassos?",
+        "answer": "No. Una nota d'Engram és un repàs normal, i el teu planificador la gestiona com qualsevol altra."
+      },
+      {
+        "question": "On va la meva veu?",
+        "answer": "Quan acabes de respondre, la gravació de la teva resposta passa pel nostre servidor cap a ElevenLabs (Scribe), o cap a OpenAI com a alternativa, per transcriure-la. El text va a TypeSafe (Jev), que la corregeix. El nostre servidor no guarda el teu àudio, excepte a la beta tancada: amb avís previ, i s'esborra al cap de 30 dies. La veu del tutor no és la teva: són clips que ElevenLabs grava a partir del text de cada targeta."
+      },
+      {
+        "question": "Funciona sense connexió?",
+        "answer": "No. El tutor funciona en línia, així que una sessió necessita connexió."
+      },
+      {
+        "question": "Hi ha versió per a iPhone?",
+        "answer": "Encara no. De moment Engram només és per a Android."
+      },
+      {
+        "question": "El puc fer servir mentre condueixo?",
+        "answer": "No. Ni en cotxe, ni en moto, ni en bicicleta. Fes-lo servir caminant, cuinant, rentant els plats o al gimnàs, on un moment de distracció no fa mal."
+      },
+      {
+        "question": "Per què hi ha límits de minuts?",
+        "answer": "Cada minut de veu ens costa diners amb el proveïdor d'IA. Comptar minuts manté el preu fix i et diu exactament què pagues."
+      }
+    ]
+  },
+  "cta": {
+    "title": "El teu proper passeig és una sessió d'estudi.",
+    "body": "Encara no és a Google Play.",
+    "button": "Aconsegueix-lo a Google Play",
+    "buttonEarly": "Uneix-te al grup de prova",
+    "mailSubject": "Grup de prova d'Engram",
+    "hint": "Android 7 o posterior",
+    "hintEarly": "Obre un correu a support@engramcards.com · Android 7 o posterior"
+  },
+  "footer": {
+    "tagline": "Engram · Targetes conversacionals. Un tutor de veu per a les teves targetes.",
+    "builtBy": "Fet per Tobías Pardo · UTN Facultad Regional Delta",
+    "product": "Producte",
+    "legal": "Legal",
+    "links": {
+      "privacy": "Privadesa",
+      "terms": "Condicions",
+      "deleteAccount": "Elimina el teu compte",
+      "contact": "Suport"
+    },
+    "trademark": "Anki i AnkiDroid són marques comercials dels seus respectius propietaris. Engram és un producte independent i no hi està afiliat ni té el seu aval.",
+    "copyright": "Engram",
+    "legalInEnglish": "(en anglès)"
+  }
+}
