@@ -1,105 +1,118 @@
 ---
 /**
- * The hero's session loop, built from the app's own parts (ART-STYLE §10): a card is
- * dealt off the deck, the tutor asks (level bars in the card colour), you answer
- * (bars in green, your words below), the back shows when you finish, the stamp slams,
- * and the card goes to your pile (GOOD) or back under the deck (AGAIN).
- * Timeline in the <script> below; reduced motion shows the graded first card, still.
+ * The hero demo: a replica of the app's study screen (App/src/app/(main)/session.tsx,
+ * recorded-voice engine), not an illustration. Same parts and the same values as the
+ * app: header (deck, grading bar, "?"), SessionProgress (retired / total, ✓ ✗, one
+ * segment per card), the study card (IndexCard + CardFace: the "Say your answer"
+ * sticker peels off once the answer is graded), VerdictStamp, the voice tape
+ * (VoiceTape, Design/42-cinta-angosta) and the phase label, Pause / End Session.
+ * Three cards: right, wrong (back into the deck), right. Transcripts are not shown:
+ * production builds don't show them either.
+ * Timeline and drawing: src/scripts/demo.ts. Reduced motion: the first card graded, still.
  */
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
-import Archie from './Archie.astro';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const d = t(locale).demo;
-const first = d.cards[0];
-const SEGMENTS = 8;
+const total = d.cards.length;
 ---
 
-<figure
-  class="demo relative mx-auto w-full max-w-[460px]"
-  data-demo
-  data-cards={JSON.stringify(d.cards)}
-  data-phases={JSON.stringify(d.phase)}
->
+<figure class="demo relative mx-auto w-full" data-demo data-phases={JSON.stringify(d.phase)} data-cards={JSON.stringify(d.cards)}>
   <figcaption class="sr-only">{d.label}</figcaption>
 
-  <div class="demo-stage" aria-hidden="true">
-    <!-- progress: deck name + one segment per card in today's stack -->
-    <div class="flex items-baseline justify-between gap-3">
-      <span class="font-ui text-[15px] font-semibold" data-deck>{first.deck}</span>
-      <span class="font-mono text-xs" style="color:var(--mesa-on-felt2)">
-        <b class="disp text-[17px] font-black" style="color:var(--mesa-on-felt)" data-known-n>1</b> / {SEGMENTS}
-      </span>
-    </div>
-    <div class="demo-segs mt-2" data-segs>
-      {Array.from({ length: SEGMENTS }, (_, n) => <i class={n < 1 ? 'on' : ''} />)}
-    </div>
+  <div class="phone" aria-hidden="true">
+    <div class="screen">
+      <div class="status">9:41</div>
 
-    <!-- the table: deck (with Archie) on the left, your pile on the right -->
-    <div class="demo-piles mt-6">
-      <div class="flex items-end gap-3">
-        <Archie width={38} class="demo-archie" />
-        <div class="demo-deck" data-deck-pile>
-          <span class="cardback drop"></span><span class="cardback drop"></span><span class="cardback drop"></span>
+      <!-- top bar: deck, grading bar, voice commands -->
+      <div class="top">
+        <div class="min-w-0">
+          <p class="deck">{d.deck}</p>
+          <p class="grading">{d.grading}</p>
         </div>
-        <div class="leading-none">
-          <b class="disp block text-[26px]" data-left-n>7</b>
-          <span class="font-mono text-[11px]" style="color:var(--mesa-on-felt2)">{d.left}</span>
+        <span class="help" title={d.help}>?</span>
+      </div>
+
+      <!-- SessionProgress: cards retired (answered right) / today's cards -->
+      <div class="prog">
+        <div class="prog-row">
+          <p class="count"><span data-done>0</span> / {total}<small>{d.cardsLabel}</small></p>
+          <p class="tally"><span class="ok" data-ok>✓0</span><span class="ko" data-ko>✗0</span></p>
+        </div>
+        <div class="segs" data-segs>
+          {Array.from({ length: total }, () => <i />)}
         </div>
       </div>
-      <div class="flex items-end gap-3">
-        <div class="text-right leading-none">
-          <b class="disp block text-[26px]" data-known-pile-n>1</b>
-          <span class="font-mono text-[11px]" style="color:var(--mesa-on-felt2)">{d.known}</span>
-        </div>
-        <div class="demo-known" data-known-pile>
-          <span class="icard drop"></span>
-          <span class="icard drop"><span class="idx" style="--is:11px;top:5px;left:6px">1<i></i></span></span>
-        </div>
-      </div>
-    </div>
 
-    <!-- the dealt card -->
-    <div class="demo-slot">
-      <div class="demo-card" data-card>
-        <div class="demo-flip" data-flip>
-          <div class="demo-face demo-front icard">
-            <span class="idx" data-idx-a>1<i></i></span>
-            <span class="idx br" data-idx-b>1<i></i></span>
-            <p class="demo-q" data-q>{first.q}</p>
-            <div class="demo-ans" data-ans>
-              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.12em]">{d.answer}</span>
-              <span class="mt-1 block" data-a>{first.a}</span>
+      <!-- the study card(s); only the current one (and the one leaving) is shown -->
+      <div class="stage">
+        {
+          d.cards.map((c, n) => (
+            <div class="card" data-card hidden={n > 0}>
+              <span class="cidx">
+                {n + 1}
+                <i />
+              </span>
+              <span class="cidx br">
+                {n + 1}
+                <i />
+              </span>
+              <p class="q" data-q>
+                {c.q}
+              </p>
+              <span class="rule" />
+              <div class="ans">
+                <div class="ans-content" data-ans>
+                  <p class="lab">{d.answer}</p>
+                  <p class="txt">{c.a}</p>
+                </div>
+                <svg class="sticker" data-sticker viewBox="0 0 284 130" preserveAspectRatio="none">
+                  <defs>
+                    <clipPath id={`peel-${locale}-${n}`}>
+                      <polygon data-clip points="-4000,-4000 4000,-4000 -4000,4000" />
+                    </clipPath>
+                  </defs>
+                  <g clip-path={`url(#peel-${locale}-${n})`}>
+                    <rect class="st-face" x=".5" y=".5" width="283" height="129" rx="6" />
+                    <rect class="st-dash" x="7.5" y="7.5" width="269" height="115" rx="4" />
+                    <text class="st-text" x="142" y="69" text-anchor="middle">
+                      {d.sticker.toUpperCase()}
+                    </text>
+                    <rect class="st-flap" data-flap x=".5" y=".5" width="283" height="129" rx="6" />
+                  </g>
+                </svg>
+              </div>
+              <span class="vstamp" data-stamp>
+                <span>{c.good ? 'GOOD' : 'AGAIN'}</span>
+              </span>
             </div>
-            <span class="demo-stamp" data-stamp>
-              <span class="stamp stamp-good">GOOD</span>
-            </span>
-          </div>
-          <div class="demo-face demo-back cardback"></div>
-        </div>
+          ))
+        }
       </div>
-    </div>
 
-    <!-- who is speaking, then what you said -->
-    <div class="demo-who">
-      <div class="flex items-end gap-3.5">
-        <span class="bars" data-bars><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="dots3 hidden" data-dots><i></i><i></i><i></i></span>
-        <b class="font-ui text-[18px] font-semibold leading-none" data-phase>{d.phase.feedback}</b>
+      <!-- voice tape + phase label -->
+      <canvas class="tape" width="172" height="50" data-tape></canvas>
+      <div class="phase">
+        <b data-phase-label>{d.phase.asking[0]}</b>
+        <span data-phase-hint>{d.phase.asking[1]}</span>
       </div>
-      <p class="demo-said" data-said>
-        <span class="font-semibold" style="color:var(--mesa-on-felt)">{d.you}:</span>
-        <span data-said-text>“{first.said}”</span>
-      </p>
+
+      <div class="controls">
+        <span class="b-pause">{d.pauseButton}</span>
+        <span class="b-end">{d.endButton}</span>
+      </div>
+      <span class="pill"></span>
     </div>
   </div>
 
-  <button type="button" class="demo-pause btn btn-o btn-sm" data-pause data-play-label={d.play} data-pause-label={d.pause} hidden>
-    {d.pause}
+  <button type="button" class="demo-pause btn btn-o btn-sm" data-pause data-play-label={d.play} data-pause-label={d.pause} aria-pressed="false" hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true" data-icon-pause><rect x="4" y="3" width="3" height="10" fill="currentColor" /><rect x="9" y="3" width="3" height="10" fill="currentColor" /></svg>
+    <svg viewBox="0 0 16 16" aria-hidden="true" data-icon-play hidden><path d="M5 3l8 5-8 5z" fill="currentColor" /></svg>
+    <span class="sr-only" data-pause-text>{d.pause}</span>
   </button>
 </figure>
 
@@ -109,137 +122,332 @@ const SEGMENTS = 8;
 </script>
 
 <style>
-  .demo-stage {
-    --cw: min(300px, 74vw);
+  /* The screen is laid out in the app's dp at 360 × 740 and zoomed to fit. */
+  .demo {
+    max-width: 380px;
+    --z: 1;
+  }
+  @media (max-width: 420px) {
+    .demo {
+      --z: 0.86;
+    }
+  }
+  @media (max-width: 360px) {
+    .demo {
+      --z: 0.78;
+    }
+  }
+  .phone {
+    zoom: var(--z);
+    width: 380px;
+    margin-inline: auto;
+    padding: 10px;
+    border-radius: 46px;
+    background: color-mix(in srgb, var(--cafe-ink) 88%, #000);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--cafe-ink) 50%, transparent),
+      0 30px 60px -28px var(--cafe-study-card-shadow),
+      0 12px 24px -14px var(--cafe-study-card-shadow);
+  }
+  :global([data-cafe='night']) .phone {
+    background: #0e0b09;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--cafe-rule) 60%, transparent),
+      0 30px 60px -28px #000;
+  }
+  .screen {
     position: relative;
+    width: 360px;
+    height: 740px;
+    overflow: hidden;
+    border-radius: 36px;
+    background: linear-gradient(145deg, var(--cafe-felt), var(--cafe-felt2));
+    color: var(--cafe-ink);
+    font-family: var(--ui);
   }
-  .demo-segs {
+  .status {
+    position: absolute;
+    left: 28px;
+    top: 14px;
+    font: 500 13px var(--ui);
+    color: var(--cafe-on-felt);
+  }
+  .top {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .deck {
+    font: 500 15px/1.3 var(--ui);
+    color: var(--cafe-ink);
+  }
+  .grading {
+    font: 400 11px/1.4 var(--mono);
+    color: var(--cafe-ink3);
+  }
+  .help {
+    width: 28px;
+    height: 28px;
+    flex: none;
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 4px;
+    place-items: center;
+    border: 1px solid var(--cafe-rule);
+    border-radius: var(--cafe-radius-control);
+    font: 400 14px var(--ui);
+    color: var(--cafe-ink);
   }
-  .demo-segs i {
-    height: 5px;
-    background: color-mix(in srgb, var(--mesa-on-felt) 16%, transparent);
-    transition: background-color 0.3s var(--ease);
+  .prog {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 96px;
   }
-  .demo-segs i.on {
-    background: var(--mesa-back);
-  }
-  .demo-piles {
+  .prog-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    position: relative;
-    z-index: 3;
   }
-  .demo-deck,
-  .demo-known {
-    position: relative;
-    width: 52px;
-    height: 72px;
+  .count {
+    font: 900 20px/1 var(--disp);
+    color: var(--cafe-on-felt);
   }
-  .demo-deck > span,
-  .demo-known > span {
-    position: absolute;
-    inset: 0;
+  .count small {
+    font: 400 11px var(--mono);
+    color: var(--cafe-on-felt2);
+    margin-left: 10px;
   }
-  .demo-deck > span:nth-child(1) {
-    transform: translate(-3px, 3px) rotate(-4deg);
-  }
-  .demo-deck > span:nth-child(2) {
-    transform: translate(-1px, 1px) rotate(-1.5deg);
-  }
-  .demo-known > span {
-    --s: 4px;
-    --h: 2px;
-  }
-  .demo-known > span:nth-child(1) {
-    transform: rotate(5deg);
-  }
-  .demo-known > span:nth-child(2) {
-    transform: rotate(-2deg);
-  }
-  .demo-slot {
-    display: grid;
-    place-items: center;
-    margin-top: 18px;
-    perspective: 900px;
-    position: relative;
-    z-index: 2;
-  }
-  .demo-card {
-    width: var(--cw);
-    height: calc(var(--cw) * 0.96);
-    filter: drop-shadow(4px 4px 0 var(--shadow));
-  }
-  .demo-flip {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-  }
-  .demo-face {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-  }
-  .demo-back {
-    transform: rotateY(180deg);
-  }
-  .demo-front {
+  .tally {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 28px 30px;
-    text-align: center;
+    gap: 10px;
+    font: 900 16px/1 var(--disp);
   }
-  .demo-q {
-    font: 600 clamp(18px, 4.6vw, 21px) / 1.25 var(--ui);
+  .ok {
+    color: var(--cafe-due);
+  }
+  .ko {
+    color: var(--cafe-miss-felt);
+  }
+  .segs {
+    display: flex;
+    gap: 3px;
+    margin-top: 8px;
+  }
+  .segs i {
+    flex: 1;
+    height: 6px;
+    background: var(--cafe-material-progress-track);
+    transition: background-color 0.3s var(--ease);
+  }
+  .segs i.on {
+    background: var(--cafe-material-progress);
+  }
+  .stage {
+    position: absolute;
+    left: 16px;
+    top: 148px;
+    width: 328px;
+    height: 400px;
+  }
+  .card {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--cafe-radius-card);
+    background: linear-gradient(
+      180deg,
+      var(--cafe-study-card-from),
+      var(--cafe-study-card-mid) 55%,
+      var(--cafe-study-card-to)
+    );
+    border: 1px solid var(--cafe-study-card-border);
+    box-shadow: 3px 3px 0 var(--cafe-study-card-shadow);
+    color: var(--cafe-study-card-ink);
+    will-change: transform, opacity;
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .cidx {
+    position: absolute;
+    top: 10px;
+    left: 11px;
+    display: grid;
+    justify-items: center;
+    font: 900 22px/1 var(--disp);
+    color: var(--cafe-study-card-label);
+  }
+  .cidx i {
+    width: 18px;
+    height: 3px;
+    margin-top: 3px;
+    background: var(--cafe-material-progress);
+  }
+  .cidx.br {
+    top: auto;
+    left: auto;
+    right: 11px;
+    bottom: 10px;
+    transform: rotate(180deg);
+  }
+  .q {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 46px;
+    height: 132px;
+    font: 600 20px/27px var(--ui);
+    text-align: center;
     text-wrap: balance;
   }
-  .demo-ans {
-    margin-top: 14px;
-    font: 500 14.5px/1.35 var(--ui);
-    color: var(--mesa-card-ink2);
-    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  .rule {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 192px;
+    height: 1px;
+    background: var(--cafe-study-card-rule);
   }
-  .demo-ans.off {
+  .ans {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 205px;
+    height: 130px;
+  }
+  .ans-content {
     opacity: 0;
-    transform: translateY(4px);
   }
-  .demo-stamp {
-    margin-top: 16px;
-    min-height: 31px;
+  .lab {
+    font: 400 11px var(--mono);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cafe-study-card-label);
+    margin-bottom: 6px;
   }
-  .demo-stamp.slam .stamp {
-    animation: slam 0.3s var(--ease) both;
+  .txt {
+    font: 500 18px/25px var(--ui);
+    color: var(--cafe-study-card-ink);
   }
-  .demo-who {
-    margin-top: 24px;
-    min-height: 72px;
-    padding-right: 92px;
+  .sticker {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
   }
-  .demo-said {
+  .st-face {
+    fill: var(--cafe-study-card-button);
+    stroke: var(--cafe-study-card-button-border);
+  }
+  .st-dash {
+    fill: none;
+    stroke: color-mix(in srgb, var(--cafe-study-card-button-ink) 30%, transparent);
+    stroke-dasharray: 3 3;
+  }
+  .st-text {
+    font: 400 12px var(--mono);
+    letter-spacing: 2px;
+    fill: var(--cafe-study-card-button-ink);
+  }
+  .st-flap {
+    fill: var(--cafe-study-card-button-border);
+    stroke: color-mix(in srgb, var(--cafe-study-card-ink) 16%, transparent);
+    opacity: 0;
+  }
+  .vstamp {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+  }
+  .vstamp span {
+    font: 700 20px/23px var(--mono);
+    letter-spacing: 2px;
+    padding: 4px 5px 3px 7px;
+    border: 2px solid;
+    border-radius: var(--cafe-radius-control);
+    color: var(--mesa-good);
+  }
+  .vstamp.again span {
+    color: var(--mesa-again);
+  }
+  .tape {
+    position: absolute;
+    left: 94px;
+    top: 560px;
+    width: 172px;
+    height: 50px;
+  }
+  .phase {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    top: 616px;
+    text-align: center;
+  }
+  .phase b {
     display: block;
-    margin-top: 10px;
-    font: 400 13px/1.35 var(--mono);
-    color: var(--mesa-on-felt2);
-    min-height: 1.35em;
-    transition: opacity 0.3s var(--ease);
+    font: 600 16px/20px var(--ui);
+    color: var(--cafe-ink);
   }
-  .demo-said.off {
-    opacity: 0;
+  .phase span {
+    display: block;
+    font: 400 13px/16.5px var(--ui);
+    color: var(--cafe-ink3);
+  }
+  .controls {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 26px;
+    display: flex;
+    gap: 12px;
+  }
+  .controls span {
+    flex: 1;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--cafe-radius-button);
+    font: 600 15px var(--ui);
+  }
+  .b-pause {
+    background: var(--cafe-surface);
+    border: 1px solid var(--cafe-study-card-button-border);
+    color: var(--cafe-ink);
+  }
+  .b-end {
+    color: var(--cafe-ink3);
+  }
+  .pill {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    width: 110px;
+    height: 4px;
+    margin-left: -55px;
+    border-radius: 2px;
+    background: var(--cafe-ink);
+    opacity: 0.85;
   }
   .demo-pause {
     position: absolute;
-    right: 0;
-    bottom: 28px;
+    right: -6px;
+    bottom: 64px;
+    width: 36px;
+    padding: 0;
+    border-radius: 50%;
   }
-  .demo.paused .bars i,
-  .demo.paused .dots3 i {
-    animation-play-state: paused;
+  @media (min-width: 1024px) {
+    .demo-pause {
+      right: -52px;
+    }
   }
 </style>

@@ -1,9 +1,13 @@
-/* Mesa, modern pixel: the landing's primitives.
-   Spec: Design/09-mesa-pixel/ART-STYLE.md. Shapes, timings and pixel maps are ported
-   from Design/08-visual-divergence/engram-ui-kit.html. Colours come only from the
-   --mesa-* tokens (mesa-tokens.css); the active table is the data-pal attribute on <html>. */
+/* Café continuo: the landing's primitives, same look as the app since 2026-11-13.
+   Spec: Design/26-cafe-recorrido/UI-CAFE-CONTINUO.md (palette, materials, rounded
+   controls), Design/34-musgo/MUSGO.md (mascot), Design/33-tarjeta-oscuro (study card at
+   night). Colours come only from the --cafe-* tokens (cafe-tokens.css); <html data-pal>
+   is "cafe" or "cafe-dark" and <html data-cafe> is "day" or "night".
 
-@import "./mesa-tokens.css";
+   The components still read the --mesa-* role names (paper, ink, felt, back...), like
+   the app's MesaTheme does: the block below points each role at its café token. */
+
+@import "./cafe-tokens.css";
 
 @tailwind base;
 @tailwind components;
@@ -15,53 +19,60 @@
   --ui: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --wordmark: "Fraunces", Georgia, serif;
-  --s: 4px;
-  --h: 2px;
-  --notch: polygon(
-    var(--s) 0,
-    calc(100% - var(--s)) 0,
-    calc(100% - var(--s)) var(--h),
-    calc(100% - var(--h)) var(--h),
-    calc(100% - var(--h)) var(--s),
-    100% var(--s),
-    100% calc(100% - var(--s)),
-    calc(100% - var(--h)) calc(100% - var(--s)),
-    calc(100% - var(--h)) calc(100% - var(--h)),
-    calc(100% - var(--s)) calc(100% - var(--h)),
-    calc(100% - var(--s)) 100%,
-    var(--s) 100%,
-    var(--s) calc(100% - var(--h)),
-    var(--h) calc(100% - var(--h)),
-    var(--h) calc(100% - var(--s)),
-    0 calc(100% - var(--s)),
-    0 var(--s),
-    var(--h) var(--s),
-    var(--h) var(--h),
-    var(--s) var(--h)
-  );
 }
 
-/* Derived tokens (ART-STYLE §3): grid = on-felt 9%, grid2 = 18%, lt/dk = back lightened/darkened. */
-:root,
+/* ---------- roles → café tokens (App/src/theme/mesaTheme.ts does the same) ---------- */
 [data-pal] {
-  --grid: color-mix(in srgb, var(--mesa-on-felt) 9%, transparent);
+  --mesa-paper: var(--cafe-paper);
+  --mesa-surface: var(--cafe-surface);
+  --mesa-ink: var(--cafe-ink);
+  --mesa-ink2: var(--cafe-ink2);
+  --mesa-ink3: var(--cafe-ink3);
+  --mesa-rule: var(--cafe-rule);
+  --mesa-rule2: var(--cafe-rule2);
+  --mesa-new: var(--cafe-new);
+  --mesa-learn: var(--cafe-learn);
+  --mesa-due: var(--cafe-due);
+  --mesa-felt: var(--cafe-felt);
+  --mesa-felt2: var(--cafe-felt2);
+  --mesa-on-felt: var(--cafe-on-felt);
+  --mesa-on-felt2: var(--cafe-on-felt2);
+  --mesa-back: var(--cafe-back);
+  --mesa-on-back: var(--cafe-on-back);
+  --mesa-miss-felt: var(--cafe-miss-felt);
+  /* the study card: cream by day, café-au-lait gradient by night (variant A) */
+  --mesa-card: var(--cafe-study-card-from);
+  --mesa-card-ink: var(--cafe-study-card-ink);
+  --mesa-card-ink2: var(--cafe-study-card-label);
+  --card-bg: linear-gradient(
+    180deg,
+    var(--cafe-study-card-from),
+    var(--cafe-study-card-mid) 55%,
+    var(--cafe-study-card-to)
+  );
+  --mesa-outline: var(--cafe-objects-logo-ink);
+  /* derived */
   --grid2: color-mix(in srgb, var(--mesa-on-felt) 18%, transparent);
-  --lt: color-mix(in srgb, #fff 26%, var(--mesa-back));
-  --dk: color-mix(in srgb, #000 28%, var(--mesa-back));
-  --q: color-mix(in srgb, #fff 42%, var(--mesa-back));
   --half: color-mix(in srgb, var(--mesa-back) 50%, transparent);
-  --shadow: rgba(0, 0, 0, 0.18);
+  --shadow: var(--cafe-study-card-shadow);
+  --soft-shadow: 0 1px 2px var(--cafe-study-card-shadow),
+    0 8px 24px -12px var(--cafe-study-card-shadow);
+  /* voice tape (mirror of tokens.json cafe.tape / App colors.ts cafeTapeColours;
+     not generated into tokens.css yet) */
+  --tape-good: #2e7d4f;
+  --tape-light: #d7e6c8;
+  --tape-flash-good: #cfe3bf;
+  --tape-flash-bad: #f0c2b8;
 }
-[data-pal="gold"],
-[data-pal="midnight"],
-[data-pal="navy"] {
-  color-scheme: dark;
-  --shadow: rgba(0, 0, 0, 0.45);
-}
-[data-pal="stone"],
-[data-pal="sage"],
-[data-pal="sky"] {
+[data-pal="cafe"] {
   color-scheme: light;
+}
+[data-pal="cafe-dark"] {
+  color-scheme: dark;
+  --tape-good: #57d08c;
+  --tape-light: #f1f8e8;
+  --tape-flash-good: #e2f5d8;
+  --tape-flash-bad: #ffe0d8;
 }
 
 @layer base {
@@ -72,7 +83,12 @@
     scroll-padding-top: 76px;
   }
   body {
-    background: var(--mesa-paper);
+    background: linear-gradient(
+        150deg,
+        var(--cafe-material-screen-from),
+        var(--cafe-material-screen-to)
+      )
+      fixed var(--mesa-paper);
     color: var(--mesa-ink);
     font: 400 16px/1.6 var(--ui);
     -webkit-font-smoothing: antialiased;
@@ -94,24 +110,20 @@
   }
 }
 
-/* ---------- shape ---------- */
+/* ---------- shape: rounded, no stepped corners (UI-CAFE-CONTINUO §Componentes) ---------- */
 .nt {
-  clip-path: var(--notch);
+  border-radius: var(--cafe-radius-panel);
 }
-/* clip-path cuts box-shadow, so hard shadows go on a wrapper as a filter */
 .drop {
   filter: drop-shadow(3px 3px 0 var(--shadow));
 }
 .drop-lg {
-  filter: drop-shadow(4px 4px 0 var(--shadow));
+  box-shadow: var(--soft-shadow);
 }
 
-/* ---------- the mat: felt with a dot grid every 12 px ---------- */
+/* ---------- the table: the session's café gradient (Mat.tsx), no dot grid ---------- */
 .mat {
-  background:
-    radial-gradient(circle at 1px 1px, var(--grid2) 1px, transparent 1.6px) 0
-      0 / 12px 12px,
-    var(--mesa-felt);
+  background: linear-gradient(145deg, var(--mesa-felt), var(--mesa-felt2));
   color: var(--mesa-on-felt);
 }
 
@@ -137,21 +149,26 @@
   letter-spacing: -0.01em;
 }
 
-/* ---------- buttons (kit .btn / .pbtn) ---------- */
+/* ---------- buttons (MButton: coffee gradient, 10 px corners, quiet inner light) ---------- */
 .btn {
-  --s: 4px;
-  --h: 2px;
-  clip-path: var(--notch);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 44px;
+  height: 46px;
   padding: 0 18px;
   font: 600 15px/1 var(--ui);
-  background: var(--mesa-ink);
-  color: var(--mesa-paper);
-  border: 0;
+  border-radius: var(--cafe-radius-button);
+  border: 1px solid var(--cafe-material-button-border);
+  background: linear-gradient(
+    120deg,
+    var(--cafe-material-button-from),
+    var(--cafe-material-button-to)
+  );
+  color: var(--cafe-material-button-ink);
+  box-shadow:
+    inset 0 1px 0 var(--cafe-material-button-shine),
+    0 6px 16px -10px var(--cafe-study-card-shadow);
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -173,28 +190,21 @@
   height: 36px;
   padding: 0 12px;
   font-size: 14px;
+  border-radius: var(--cafe-radius-control);
 }
-.btn-back {
-  background: var(--mesa-back);
-  color: var(--mesa-on-back);
-}
-.btn-card {
-  background: var(--mesa-card);
-  color: var(--mesa-card-ink);
-}
+/* outline = the session's Pause button: surface, thin coffee border */
 .btn-o {
-  background: transparent;
+  background: var(--mesa-surface);
   color: var(--mesa-ink);
-  box-shadow: inset 0 0 0 1.5px var(--mesa-rule2);
+  border-color: var(--cafe-study-card-button-border);
+  box-shadow: none;
 }
 .mat .btn-o {
-  color: var(--mesa-on-felt);
-  box-shadow: inset 0 0 0 1.5px
-    color-mix(in srgb, var(--mesa-on-felt) 45%, transparent);
+  color: var(--mesa-ink);
 }
 .btn-o:hover {
   filter: none;
-  background: color-mix(in srgb, var(--mesa-ink) 6%, transparent);
+  background: color-mix(in srgb, var(--mesa-ink) 5%, var(--mesa-surface));
 }
 .btn svg {
   width: 16px;
@@ -204,40 +214,39 @@
 
 /* ---------- chips ---------- */
 .chip {
-  --s: 3px;
-  --h: 1.5px;
-  clip-path: var(--notch);
   display: inline-block;
   font: 700 10.5px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 5px 8px 4px;
+  border-radius: var(--cafe-radius-control);
 }
 .chip-ok {
   background: color-mix(in srgb, var(--mesa-due) 18%, transparent);
   color: var(--mesa-due);
 }
 .chip-back {
-  background: color-mix(in srgb, var(--mesa-back) 20%, transparent);
+  background: color-mix(in srgb, var(--mesa-back) 16%, transparent);
+  color: var(--mesa-ink);
+}
+.chip-green {
+  background: color-mix(in srgb, var(--cafe-objects-engram-back) 20%, transparent);
   color: var(--mesa-ink);
 }
 
 /* ---------- surfaces ---------- */
 .panel {
-  --s: 6px;
-  --h: 3px;
-  clip-path: var(--notch);
+  border-radius: var(--cafe-radius-panel);
   background: var(--mesa-surface);
   box-shadow: inset 0 0 0 1px var(--mesa-rule);
 }
 
-/* ---------- index card ---------- */
+/* ---------- study card (IndexCard + CardFace) ---------- */
 .icard {
-  --s: 8px;
-  --h: 4px;
-  clip-path: var(--notch);
   position: relative;
-  background: var(--mesa-card);
+  border-radius: var(--cafe-radius-card);
+  background: var(--card-bg);
+  border: 1px solid var(--cafe-study-card-border);
   color: var(--mesa-card-ink);
 }
 .idx {
@@ -246,13 +255,13 @@
   left: 11px;
   display: grid;
   justify-items: center;
-  font: 900 var(--is, 18px) / 1 var(--disp);
-  color: var(--mesa-card-ink);
+  font: 400 var(--is, 18px) / 1 var(--disp);
+  color: var(--mesa-card-ink2);
 }
 .idx i {
   width: calc(var(--is, 18px) * 0.8);
   height: 3px;
-  background: var(--mesa-back);
+  background: var(--cafe-material-progress);
   margin-top: 3px;
 }
 .idx.br {
@@ -263,25 +272,69 @@
   transform: rotate(180deg);
 }
 
-/* ---------- card back: Graph, the approved default (hairline squared paper) ---------- */
+/* ---------- card backs: green for Engram decks, coffee for AnkiDroid (cafe.objects) ---------- */
 .cardback {
-  --s: 4px;
-  --h: 2px;
-  clip-path: var(--notch);
+  border-radius: 4px;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px) 0 0 / 8px
-      8px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px) 0 0 /
-      8px 8px,
-    var(--mesa-back);
+    linear-gradient(
+        color-mix(in srgb, var(--weave) 30%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 8px 8px,
+    linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--weave) 30%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 8px 8px,
+    var(--deck);
+  --deck: var(--cafe-objects-engram-back);
+  --weave: var(--cafe-objects-engram-weave);
+}
+.cardback.anki {
+  --deck: var(--cafe-objects-anki-back);
+  --weave: var(--cafe-objects-anki-weave);
+}
+
+/* ---------- night light behind green objects (Halo.tsx; never by day) ---------- */
+.halo {
+  position: relative;
+  isolation: isolate;
+}
+[data-cafe="night"] .halo::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--halo, 15px) * -1);
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    var(--cafe-halo-from) 0%,
+    var(--cafe-halo-mid) 40%,
+    transparent 74%
+  );
+  filter: blur(4px);
+  pointer-events: none;
+}
+[data-cafe="night"] .halo.small::before {
+  background: radial-gradient(
+    ellipse,
+    var(--cafe-halo-small-from) 0%,
+    var(--cafe-halo-small-mid) 40%,
+    transparent 74%
+  );
+  filter: blur(3px);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .halo::before {
+    display: none;
+  }
 }
 
 /* ---------- stamps ---------- */
 .stamp {
-  --s: 3px;
-  --h: 1.5px;
-  clip-path: var(--notch);
   display: inline-block;
+  border-radius: var(--cafe-radius-control);
   font: 700 var(--ss, 15px) / 1 var(--mono);
   letter-spacing: 0.1em;
   border: 2px solid currentColor;
@@ -294,102 +347,39 @@
   color: var(--mesa-again);
 }
 
-/* ---------- level bars and evaluating dots (kit .bars / .dots3) ---------- */
-.bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 34px;
-}
-.bars i {
-  width: 6px;
-  height: 6px;
-  background: var(--mesa-back);
-  animation: lvl 0.9s steps(4) infinite;
-}
-.bars i:nth-child(2) {
-  animation-delay: -0.2s;
-}
-.bars i:nth-child(3) {
-  animation-delay: -0.55s;
-}
-.bars i:nth-child(4) {
-  animation-delay: -0.35s;
-}
-.bars i:nth-child(5) {
-  animation-delay: -0.7s;
-}
-.bars.you i {
-  background: var(--mesa-due);
-}
-.bars.idle i {
-  animation: none;
-  height: 6px;
-  background: var(--mesa-on-felt2);
-}
-@keyframes lvl {
-  0% {
-    height: 6px;
-  }
-  25% {
-    height: 24px;
-  }
-  50% {
-    height: 12px;
-  }
-  75% {
-    height: 34px;
-  }
-}
-.dots3 {
-  display: flex;
-  gap: 5px;
-  height: 34px;
-  align-items: center;
-}
-.dots3 i {
-  width: 7px;
-  height: 7px;
-  background: var(--mesa-on-felt);
-  animation: blinkd 1s steps(1) infinite;
-}
-.dots3 i:nth-child(2) {
-  animation-delay: 0.33s;
-}
-.dots3 i:nth-child(3) {
-  animation-delay: 0.66s;
-}
 @keyframes blinkd {
   50% {
     opacity: 0.2;
   }
 }
 
-/* ---------- pixel art: one class per palette key (src/lib/pixel.ts) ---------- */
+/* ---------- pixel art: one class per palette key (src/lib/pixel.ts) ----------
+   The logo is the café green object (App sprite.ts mesaSpritePalette): K = logo ink,
+   B = logo green, W = light detail, Q/L/D/S mixed from them as in the app. */
 .px {
   display: block;
   shape-rendering: crispEdges;
 }
 .pK {
-  fill: var(--mesa-outline);
+  fill: var(--cafe-objects-logo-ink);
 }
 .pW {
-  fill: #fff;
+  fill: var(--cafe-objects-logo-light);
 }
 .pQ {
-  fill: var(--q);
+  fill: color-mix(in srgb, var(--cafe-objects-logo-light) 42%, var(--cafe-objects-logo-green));
 }
 .pB {
-  fill: var(--mesa-back);
+  fill: var(--cafe-objects-logo-green);
 }
 .pS {
-  fill: var(--half);
+  fill: color-mix(in srgb, var(--cafe-objects-logo-green) 50%, transparent);
 }
 .pL {
-  fill: var(--lt);
+  fill: color-mix(in srgb, #fff 26%, var(--cafe-objects-logo-green));
 }
 .pD {
-  fill: var(--dk);
+  fill: color-mix(in srgb, #000 28%, var(--cafe-objects-logo-green));
 }
 .pR {
   fill: var(--mesa-tongue);
@@ -401,46 +391,52 @@
   fill: rgba(0, 0, 0, 0.2);
 }
 .px-hair {
-  fill: rgba(255, 255, 255, 0.34);
+  fill: color-mix(in srgb, var(--cafe-objects-logo-light) 34%, transparent);
 }
 .logo-muted {
   filter: grayscale(1) opacity(0.55);
 }
 
-/* ---------- Archie ---------- */
-.archie {
+/* ---------- Musgo (src/lib/musgo.ts, src/scripts/musgo.ts) ---------- */
+.musgo {
   position: relative;
   display: block;
-  aspect-ratio: 16 / 18;
+  aspect-ratio: 1;
   flex: none;
+  --halo: calc(var(--musgo-size, 44px) * 15 / 44);
 }
-.archie svg {
-  width: 100%;
-  height: 100%;
-  display: block;
+.musgo svg {
+  position: absolute;
+  /* the sprite is drawn ×1.25 over the box, anchored 80 % down (Musgo.tsx) */
+  width: 125%;
+  height: 150%;
+  left: -12.5%;
+  top: -40%;
+  shape-rendering: crispEdges;
   overflow: visible;
 }
-.archie g {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.archie .c-all {
-  transform-origin: 50% 100%;
-}
-.archie .c-blink,
-.archie .c-mouth {
-  opacity: 0;
-}
-.archie.blink .c-blink,
-.archie.open .c-mouth {
-  opacity: 1;
-}
-button.archie {
+button.musgo {
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
 }
+.m-a { fill: var(--cafe-musgo-outline); }
+.m-b { fill: var(--cafe-musgo-shadow); }
+.m-c { fill: var(--cafe-musgo-body); }
+.m-d { fill: var(--cafe-musgo-light); }
+.m-e { fill: var(--cafe-musgo-shine); }
+.m-f { fill: var(--cafe-musgo-belly); }
+.m-g { fill: var(--cafe-musgo-belly-shade); }
+.m-h { fill: var(--cafe-musgo-pupil); }
+.m-i { fill: var(--cafe-musgo-eye); }
+.m-j { fill: var(--cafe-musgo-stroke); }
+.m-k { fill: var(--cafe-musgo-leaf); }
+.m-l { fill: var(--cafe-musgo-grey); }
+.m-m { fill: var(--cafe-musgo-water); }
+.m-n { fill: var(--cafe-musgo-red); }
+.m-o { fill: var(--cafe-musgo-cream); }
+.m-p { fill: var(--cafe-musgo-spark); }
 
 /* ---------- motion ---------- */
 @keyframes slam {

@@ -9,7 +9,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const i = t(locale).session;
-// what each beat looks like in the app: tutor bars, your bars, the grade, the answer read back
+// what each beat looks like in the app's voice tape: the tutor's voice in coffee, yours in
+// green, the grade stamp, the tutor again (Design/42-cinta-angosta)
 const cue = ['tutor', 'you', 'grade', 'tutor'] as const;
 ---
 
@@ -20,7 +21,7 @@ const cue = ['tutor', 'you', 'grade', 'tutor'] as const;
     <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {
         i.steps.map((s, n) => (
-          <li class="reveal drop" style={`transition-delay:${n * 70}ms`}>
+          <li class="reveal" style={`transition-delay:${n * 70}ms`}>
             <div class="icard step">
               <span class="idx" style="--is:22px">
                 {n + 1}
@@ -36,12 +37,11 @@ const cue = ['tutor', 'you', 'grade', 'tutor'] as const;
                     GOOD
                   </span>
                 ) : (
-                  <span class:list={['bars still', cue[n] === 'you' && 'you']}>
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                    <i />
+                  <span class:list={['minitape', cue[n]]}>
+                    {[5, 11, 17, 9, 20, 14, 7, 16, 10, 4].map((h) => (
+                      <i style={`height:${h}px`} />
+                    ))}
+                    <b />
                   </span>
                 )}
               </div>
@@ -76,6 +76,7 @@ const cue = ['tutor', 'you', 'grade', 'tutor'] as const;
 
 <style>
   .step {
+    box-shadow: 3px 3px 0 var(--shadow);
     height: 100%;
     min-height: 250px;
     padding: 56px 22px 44px;
@@ -88,27 +89,28 @@ const cue = ['tutor', 'you', 'grade', 'tutor'] as const;
     display: flex;
     align-items: center;
   }
-  .bars.still {
-    height: 26px;
-    gap: 3px;
-  }
-  .bars.still i {
-    width: 5px;
-    animation: none;
-  }
-  .bars.still i:nth-child(1) {
-    height: 10px;
-  }
-  .bars.still i:nth-child(2) {
-    height: 22px;
-  }
-  .bars.still i:nth-child(3) {
-    height: 14px;
-  }
-  .bars.still i:nth-child(4) {
+  .minitape {
+    display: flex;
+    align-items: center;
+    gap: 1px;
     height: 26px;
   }
-  .bars.still i:nth-child(5) {
-    height: 8px;
+  .minitape i {
+    width: 2px;
+    background: var(--cafe-back);
+  }
+  .minitape.you i {
+    background: var(--cafe-material-voice);
+  }
+  .minitape b {
+    width: 9px;
+    height: 9px;
+    margin-left: 5px;
+    border-radius: 50%;
+    border: 1.6px solid var(--cafe-back);
+  }
+  .minitape.you b {
+    border: 0;
+    background: var(--cafe-material-voice);
   }
 </style>

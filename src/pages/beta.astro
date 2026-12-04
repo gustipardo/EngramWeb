@@ -31,7 +31,7 @@ const steps = [
 ---
 
 <!doctype html>
-<html lang="es" class="no-js" data-pal="stone" data-theme="gold" data-night="0">
+<html lang="es" class="no-js" data-pal="cafe" data-cafe="day" data-night="0">
   <head>
     <Head title={TITLE} description={DESCRIPTION} />
     <meta name="robots" content="noindex, nofollow" />
@@ -59,9 +59,9 @@ const steps = [
           type="button"
           class="btn btn-o btn-sm w-9 px-0"
           data-night-toggle
-          data-label-day="Cambiar a la mesa de día"
-          data-label-night="Cambiar a la mesa de noche"
-          aria-label="Cambiar a la mesa de noche"
+          data-label-day="Cambiar a modo día"
+          data-label-night="Cambiar a modo noche"
+          aria-label="Cambiar a modo noche"
         >
           <PxIcon name="moon" class="when-day" />
           <PxIcon name="sun" class="when-night" />
@@ -156,9 +156,7 @@ const steps = [
         height: 22px;
       }
       .beta-step {
-        --s: 6px;
-        --h: 3px;
-        clip-path: var(--notch);
+        border-radius: var(--cafe-radius-panel);
         display: grid;
         grid-template-columns: 2.2rem 1fr;
         gap: 0.75rem;

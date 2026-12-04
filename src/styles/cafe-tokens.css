@@ -1,0 +1,176 @@
+/* Mirror of the cafe block in Design/03-tokens/tokens.css (generated from tokens.json by gen-cafe-css.py).
+   Web is its own repo and cannot import Design/ at build time, so this file is copied
+   by hand: change tokens.json, regenerate tokens.css, then copy the block here. */
+/* BEGIN cafe (generated from tokens.json by gen-cafe-css.py) */
+[data-pal="cafe"] {
+  --cafe-paper: #f2f0eb;
+  --cafe-surface: #fffefc;
+  --cafe-ink: #332e2a;
+  --cafe-ink2: #655b51;
+  --cafe-ink3: #716559;
+  --cafe-rule: #cec5bc;
+  --cafe-rule2: #b3a699;
+  --cafe-new: #74405f;
+  --cafe-learn: #9b3d32;
+  --cafe-due: #38623f;
+  --cafe-felt: #e6d7c3;
+  --cafe-felt2: #d8c4a9;
+  --cafe-on-felt: #332e2a;
+  --cafe-on-felt2: #584a3a;
+  --cafe-back: #704f36;
+  --cafe-on-back: #ffffff;
+  --cafe-miss-felt: #9b3d32;
+}
+[data-pal="cafe-dark"] {
+  --cafe-paper: #2d2722;
+  --cafe-surface: #42382f;
+  --cafe-ink: #f8f1e7;
+  --cafe-ink2: #d0bea8;
+  --cafe-ink3: #b9a58e;
+  --cafe-rule: #806c55;
+  --cafe-rule2: #957e64;
+  --cafe-new: #dab0c9;
+  --cafe-learn: #e3a599;
+  --cafe-due: #a6c7a7;
+  --cafe-felt: #4f3d2c;
+  --cafe-felt2: #36291e;
+  --cafe-on-felt: #f8f1e7;
+  --cafe-on-felt2: #d0bea8;
+  --cafe-back: #e1be99;
+  --cafe-on-back: #2a1f17;
+  --cafe-miss-felt: #e3a599;
+}
+[data-cafe="day"] {
+  --cafe-material-screen-from: #faf8f4;
+  --cafe-material-screen-to: #e7dcd0;
+  --cafe-material-head-from: #e7d8c8;
+  --cafe-material-head-to: #f2e8dc;
+  --cafe-material-hero-from: #fffefc;
+  --cafe-material-hero-to: #e8dcce;
+  --cafe-material-list: #fffefc00;
+  --cafe-material-list-head: #f2eee7;
+  --cafe-material-button-from: #775237;
+  --cafe-material-button-to: #4a3627;
+  --cafe-material-button-border: #6b4a33;
+  --cafe-material-button-ink: #fffdf9;
+  --cafe-material-button-shine: #ffffff40;
+  --cafe-material-progress: #785739;
+  --cafe-material-progress-track: #8d725044;
+  --cafe-material-voice: #3e6e40;
+  --cafe-study-card-from: #fffefc;
+  --cafe-study-card-mid: #fffefc;
+  --cafe-study-card-to: #fffefc;
+  --cafe-study-card-border: #cfc0a9;
+  --cafe-study-card-ink: #332e2a;
+  --cafe-study-card-label: #72614e;
+  --cafe-study-card-rule: #e2d8c8;
+  --cafe-study-card-button: #f4eee4;
+  --cafe-study-card-button-border: #cebca3;
+  --cafe-study-card-button-ink: #5f4933;
+  --cafe-study-card-shadow: #27170922;
+  --cafe-objects-logo-ink: #332e2a;
+  --cafe-objects-logo-green: #3e6e40;
+  --cafe-objects-logo-light: #fffefc;
+  --cafe-objects-engram-back: #3e6e40;
+  --cafe-objects-engram-weave: #fffefc;
+  --cafe-objects-anki-back: #704f36;
+  --cafe-objects-anki-weave: #fffefc;
+  --cafe-musgo-outline: #132619;
+  --cafe-musgo-shadow: #25472c;
+  --cafe-musgo-body: #336039;
+  --cafe-musgo-light: #4d8250;
+  --cafe-musgo-shine: #7fb27c;
+  --cafe-musgo-belly: #dcd9bc;
+  --cafe-musgo-belly-shade: #b6b18f;
+  --cafe-musgo-pupil: #14170f;
+  --cafe-musgo-eye: #fffdf5;
+  --cafe-musgo-stroke: #7a5e48;
+  --cafe-musgo-leaf: #7bc27a;
+  --cafe-musgo-grey: #8a8a8a;
+  --cafe-musgo-water: #9fd0e0;
+  --cafe-musgo-red: #c2563f;
+  --cafe-musgo-cream: #cfc6a8;
+  --cafe-musgo-spark: #f4d35e;
+}
+[data-cafe="night"] {
+  --cafe-material-screen-from: #4d3c2e;
+  --cafe-material-screen-to: #27211b;
+  --cafe-material-head-from: #564231;
+  --cafe-material-head-to: #342a22;
+  --cafe-material-hero-from: #564231;
+  --cafe-material-hero-to: #342a22;
+  --cafe-material-list: #302720;
+  --cafe-material-list-head: #3b3026;
+  --cafe-material-button-from: #79583d;
+  --cafe-material-button-to: #4b3525;
+  --cafe-material-button-border: #927053;
+  --cafe-material-button-ink: #fffdf9;
+  --cafe-material-button-shine: #ffffff26;
+  --cafe-material-progress: #e1be99;
+  --cafe-material-progress-track: #e1be9933;
+  --cafe-material-voice: #a6d19b;
+  --cafe-study-card-from: #dccab4;
+  --cafe-study-card-mid: #c4aa8e;
+  --cafe-study-card-to: #a98d72;
+  --cafe-study-card-border: #6e5643;
+  --cafe-study-card-ink: #2a1f17;
+  --cafe-study-card-label: #5c4535;
+  --cafe-study-card-rule: #8a6e5566;
+  --cafe-study-card-button: #eadbc5;
+  --cafe-study-card-button-border: #8a6e55;
+  --cafe-study-card-button-ink: #2a1f17;
+  --cafe-study-card-shadow: #00000066;
+  --cafe-objects-logo-ink: #253323;
+  --cafe-objects-logo-green: #8ead79;
+  --cafe-objects-logo-light: #efe7d5;
+  --cafe-objects-engram-back: #89ab73;
+  --cafe-objects-engram-weave: #dfe5c9;
+  --cafe-objects-anki-back: #c8a179;
+  --cafe-objects-anki-weave: #e8d5b9;
+  --cafe-musgo-outline: #10231a;
+  --cafe-musgo-shadow: #2f5a38;
+  --cafe-musgo-body: #407548;
+  --cafe-musgo-light: #5e9662;
+  --cafe-musgo-shine: #97c792;
+  --cafe-musgo-belly: #e2dec4;
+  --cafe-musgo-belly-shade: #bdb794;
+  --cafe-musgo-pupil: #14170f;
+  --cafe-musgo-eye: #fffdf5;
+  --cafe-musgo-stroke: #efe6d2;
+  --cafe-musgo-leaf: #7bc27a;
+  --cafe-musgo-grey: #8a8a8a;
+  --cafe-musgo-water: #9fd0e0;
+  --cafe-musgo-red: #c2563f;
+  --cafe-musgo-cream: #cfc6a8;
+  --cafe-musgo-spark: #f4d35e;
+}
+:root {
+  --cafe-halo-from: #cfa77e70;
+  --cafe-halo-mid: #a9825e38;
+  --cafe-halo-small-from: #c9a27a59;
+  --cafe-halo-small-mid: #a9825e26;
+  --cafe-radius-control: 7px;
+  --cafe-radius-button: 10px;
+  --cafe-radius-card: 8px;
+  --cafe-radius-panel: 14px;
+}
+/* END cafe */
+
+/* Fixed colours shared by every table (the :root block at the end of the mesa section of tokens.css). */
+:root {
+  --mesa-card: #FFFFFF;
+  --mesa-card-ink: #15171A;
+  --mesa-card-ink2: #5A6066;
+  --mesa-good: #2E7D4F;
+  --mesa-again: #C62828;
+  --mesa-unseen: #3A6EA5;
+  --mesa-outline: #15171A;
+  --mesa-tongue: #E0564B;
+  --mesa-sticker: #F5F2EB;
+  --mesa-sticker-under: #E2DDD1;
+  --mesa-sticker-ink: #8C877B;
+  --mesa-streak-bronze: #B8733A;
+  --mesa-streak-silver: #8C969F;
+  --mesa-streak-gold: #D4A72C;
+}
+/* END mesa */

@@ -2,7 +2,7 @@
 /** The landing, one stack for both locales (src/pages/index.astro, en/index.astro). */
 import type { Locale } from '../i18n';
 import Layout from '../layouts/Layout.astro';
-import ArchieSection from './ArchieSection.astro';
+import MusgoSection from './MusgoSection.astro';
 import CTA from './CTA.astro';
 import Decks from './Decks.astro';
 import Details from './Details.astro';
@@ -27,7 +27,7 @@ const { locale } = Astro.props;
     <Manifesto locale={locale} />
     <Session locale={locale} />
     <Decks locale={locale} />
-    <ArchieSection locale={locale} />
+    <MusgoSection locale={locale} />
     <Details locale={locale} />
     <Pricing locale={locale} />
     <FAQ locale={locale} />

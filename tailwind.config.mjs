@@ -1,6 +1,7 @@
 /**
- * Mesa, modern pixel (Design/09-mesa-pixel/ART-STYLE.md). Colours are the --mesa-*
- * CSS variables from src/styles/mesa-tokens.css (a mirror of Design/03-tokens), so a
+ * Café continuo (Design/26-cafe-recorrido/UI-CAFE-CONTINUO.md). Colours are the --mesa-*
+ * role variables, pointed at the café tokens in src/styles/global.css (cafe-tokens.css is
+ * a mirror of Design/03-tokens), so a
  * class like `text-mesa-ink2` follows whichever table is on <html data-pal>.
  */
 const mesa = [

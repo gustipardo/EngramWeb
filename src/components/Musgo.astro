@@ -1,0 +1,32 @@
+---
+/**
+ * Musgo (Design/34-musgo/MUSGO.md), as the app draws him (Musgo.tsx): a square box,
+ * the 40 × 48 sprite drawn ×1.25 over it, a brown light behind him by night.
+ * `animation` loops (default reposo); `play` runs once when he scrolls into view and
+ * again when tapped (with `label` he is a button). Frames: src/scripts/musgo.ts.
+ */
+import { musgoSvg, type MusgoAnimation } from '../lib/musgo';
+
+interface Props {
+  /** box side in px, or any CSS length (app: 44 deck list, 58 pause, 62 recap) */
+  size: number | string;
+  animation?: MusgoAnimation;
+  play?: MusgoAnimation;
+  label?: string;
+  class?: string;
+}
+const { size, animation = 'reposo', play, label, class: cls = '' } = Astro.props;
+const Tag = label ? 'button' : 'span';
+const css = typeof size === 'number' ? `${size}px` : size;
+---
+
+<Tag
+  class:list={['musgo halo', cls]}
+  style={`width:${css};--musgo-size:${css}`}
+  data-musgo={animation}
+  data-musgo-play={play}
+  type={label ? 'button' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  set:html={musgoSvg(animation)}
+/>

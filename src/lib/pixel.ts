@@ -1,5 +1,5 @@
 /**
- * Pixel art for the landing: the speaking-card logo, Archie and the small icons.
+ * Pixel art for the landing: the speaking-card logo and the small icons (Musgo lives in musgo.ts).
  * Literal port of Design/08-visual-divergence/engram-ui-kit.html (`drawLogoN`,
  * `logoSeqN`, `A.map`, `ICON`), the same source the app's PixelLogo is checked against.
  * Card back is fixed to Graph, the approved default (ART-STYLE §8).
@@ -260,64 +260,6 @@ export function logoSvg(
 ): string {
   return `<svg class="px" viewBox="0 0 ${N} ${Math.round((26 * N) / 32)}" aria-hidden="true">${inner}</svg>`;
 }
-
-/* ---------- Archie, the filing cabinet (16 x 16) ---------- */
-
-const ARCHIE = {
-  map: [
-    ".KKKKKKKKKKKKKK.",
-    ".KLLLLLLLLLLLDK.",
-    ".KLWWLLLLLWWLDK.",
-    ".KLWKLLLLLWKLDK.",
-    ".KLLLLKKKLLLLDK.",
-    ".KBBBBBBBBBBBDK.",
-    ".KLLLLWWWLLLLDK.",
-    ".KLLLLLKLLLLLDK.",
-    ".KBBBBBBBBBBBDK.",
-    ".KLLLLWWWLLLLDK.",
-    ".KLLLLLKLLLLLDK.",
-    ".KBBBBBBBBBBBDK.",
-    ".KLLLLWWWLLLLDK.",
-    ".KLLLLLKLLLLLDK.",
-    ".KKKKKKKKKKKKKK.",
-    "..KK........KK..",
-  ],
-  blink: { 2: "...LL.....LL....", 3: "...KK.....KK...." } as Record<
-    number,
-    string
-  >,
-  mouth: { 4: ".....KKKKK......", 5: "......KRK......." } as Record<
-    number,
-    string
-  >,
-  parts: [
-    [6, 7],
-    [9, 10],
-    [12, 13],
-  ],
-};
-
-export function archieSvg(): string {
-  const h = ARCHIE.map.length;
-  const w = ARCHIE.map[0].length;
-  const sparse = (o: Record<number, string>) =>
-    Array.from({ length: h }, (_, i) => o[i] || "");
-  const parts = ARCHIE.parts
-    .map(([a, b]) => {
-      const rows = ARCHIE.map.map((r, y) => (y >= a && y <= b ? r : ""));
-      return `<g class="c-part">${toPaths(rows)}</g>`;
-    })
-    .join("");
-  return (
-    `<svg class="px" viewBox="0 0 ${w} ${h + 2}" aria-hidden="true">` +
-    `<rect class="pZ" x="2" y="${h + 0.6}" width="${w - 4}" height="1"/>` +
-    `<g class="c-all"><g>${toPaths(ARCHIE.map)}</g>${parts}` +
-    `<g class="c-blink">${toPaths(sparse(ARCHIE.blink))}</g>` +
-    `<g class="c-mouth">${toPaths(sparse(ARCHIE.mouth))}</g></g></svg>`
-  );
-}
-
-/* ---------- icons (12 x 12, drawn in currentColor) ---------- */
 
 export const ICON: Record<string, Rows> = {
   sun: [

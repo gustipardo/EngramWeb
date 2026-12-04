@@ -3,7 +3,7 @@
 Guidance for working inside the Astro landing page (engramcards.com).
 
 > For the whole-project map, see `../CLAUDE.md` at the repo root.
-> Visual system: `../Design/09-mesa-pixel/ART-STYLE.md` (Mesa, modern pixel; same style as the app).
+> Visual system: Café continuo, same look as the app since 2026-11-13: `../Design/26-cafe-recorrido/UI-CAFE-CONTINUO.md` (palette, materials, rounded controls), `../Design/34-musgo/MUSGO.md` (the mascot). The landing moved from Mesa to Café on 2026-12-04.
 > Voice: `../Design/01-identidad.md` §10.
 
 ## What this is
@@ -23,7 +23,7 @@ node_modules/.bin/tsc --noEmit -p .   # type-check src/lib + src/scripts (the bu
 ## Stack
 
 - **Astro 5.7**, **Tailwind 3.4** via `@astrojs/tailwind` with `applyBaseStyles: false` (base styles come from `src/styles/global.css`), **@astrojs/sitemap**.
-- No UI framework. Interactivity is three small TS modules in `src/scripts/`.
+- No UI framework. Interactivity is three small TS modules in `src/scripts/` (`mesa.ts`, `demo.ts`, `musgo.ts`).
 - `Design/` docs target Tailwind v4 + shadcn/ui. This codebase is not migrated; don't mix.
 
 ## Routing & i18n
@@ -32,46 +32,50 @@ Astro i18n: `defaultLocale: 'es'`, `prefixDefaultLocale: false` → Spanish at `
 
 - `src/pages/index.astro` and `src/pages/en/index.astro` are one-line wrappers around `components/LandingPage.astro` (the shared stack). Edit the components, not the pages.
 - Legal pages (`privacy`, `terms`, `delete-account`, each ES + EN) use `layouts/LegalLayout.astro`. Their long-form text lives inline in the page by design.
-- Copy: `src/i18n/en.json` and `es.json`, same key tree (`meta`, `nav`, `hero`, `demo`, `manifesto`, `session`, `decks`, `archie`, `details`, `pricing`, `faq`, `cta`, `footer`). The hero demo's cards are copy too (`demo.cards`). Spanish uses voseo. Keep both files key-for-key.
+- Copy: `src/i18n/en.json` and `es.json`, same key tree (`meta`, `nav`, `hero`, `demo`, `manifesto`, `session`, `decks`, `musgo`, `details`, `pricing`, `faq`, `cta`, `footer`). The hero demo's cards are copy too (`demo.cards`). Spanish uses voseo. Keep both files key-for-key.
 
 ## File layout
 
 ```
 Web/
 ├── astro.config.mjs        ← site, sitemap, i18n, tailwind (applyBaseStyles: false)
-├── tailwind.config.mjs     ← `mesa-*` colours = the CSS variables; fonts disp / ui / mono / wordmark
-├── public/                 ← favicon.svg (pixel card, Stone & brass), og-en.png / og-es.png, robots.txt
+├── tailwind.config.mjs     ← `mesa-*` colours = the role variables; fonts disp / ui / mono / wordmark
+├── public/                 ← favicon.svg (green pixel card, café day), og-en.png / og-es.png, robots.txt
 └── src/
     ├── styles/
-    │   ├── mesa-tokens.css ← MIRROR of the mesa block in Design/03-tokens/tokens.css (copy, don't edit)
-    │   └── global.css      ← primitives: notch, mat, buttons, chips, index card, card back, stamps,
-    │                         level bars, pixel palette classes (pK, pB…), Archie; utilities load last
+    │   ├── cafe-tokens.css ← MIRROR of the cafe block (+ mesa fixed colours) of Design/03-tokens/tokens.css
+    │   └── global.css      ← role layer (--mesa-* → --cafe-*), mat, buttons, chips, study card, card
+    │                         backs, stamps, night halo, logo + Musgo palette classes; utilities load last
     ├── lib/
-    │   ├── pixel.ts        ← literal port of the UI kit's drawLogoN / logoSeqN, Archie map, icons
-    │   └── site.ts         ← SITE_URL, SUPPORT_EMAIL, PLAY_URL, JSON-LD prices, THEMES (day/night pairs)
+    │   ├── pixel.ts        ← literal port of the UI kit's drawLogoN / logoSeqN, icons
+    │   ├── musgo.ts        ← Musgo's decoder and SVG (port of App Musgo.tsx)
+    │   ├── musgoFrames.ts  ← COPY of App/src/components/mesa/sprites/musgo.ts (generated in App)
+    │   └── site.ts         ← SITE_URL, SUPPORT_EMAIL, PLAY_URL, JSON-LD prices, MODES (day/night/system)
     ├── scripts/
-    │   ├── mesa.ts         ← day/night toggle, theme picker, logo flip loop, Archie blink + hop, reveals, menu
-    │   ├── demo.ts         ← the hero session loop (deal, answer, grade, pile / under the deck)
-    │   └── archie.ts       ← blink() and hop() with the kit's timings
+    │   ├── mesa.ts         ← day/night toggle, Day/Night/System picker, logo flip loop, reveals, menu
+    │   ├── demo.ts         ← the hero demo: replica of the app's study screen + voice tape, one timeline
+    │   └── musgo.ts        ← Musgo's frames at 8 fps (loop, one-shot on view and on tap)
     ├── layouts/
     │   ├── Layout.astro      ← landing <html>: canonical, hreflang, Open Graph, JSON-LD (FAQPage + SoftwareApplication)
     │   └── LegalLayout.astro ← legal chrome, own canonical/hreflang, no marketing JSON-LD
     ├── components/
-    │   ├── Head.astro         ← shared <head>: fonts, favicon, global.css, inline table resolver (window.engramTheme)
+    │   ├── Head.astro         ← shared <head>: fonts, favicon, global.css, inline day/night resolver (window.engramTheme)
     │   ├── LandingPage.astro  ← section order
-    │   ├── Header / Hero / SessionDemo / Manifesto / Session / Decks / ArchieSection /
+    │   ├── Header / Hero / SessionDemo / Manifesto / Session / Decks / MusgoSection /
     │   │   Details / Pricing / FAQ / CTA / Footer
-    │   └── PixelLogo / Archie / PxIcon / SectionHead   ← building blocks
+    │   └── PixelLogo / Musgo / PxIcon / SectionHead   ← building blocks
     └── i18n/ (en.json, es.json, index.ts)
 ```
 
 ## Conventions
 
-- **Tables (themes).** `<html data-pal>` picks the table; every colour is a `--mesa-*` variable, so all components follow it. Default follows the phone: Stone & brass by day, Black & gold by night (ART-STYLE §3). Visitors can flip day/night (header) and pick Gold / Sage / Sky (Archie section). Stored in `localStorage` (`engram-mode`, `engram-table`); a flip that matches the phone clears `engram-mode` so the page follows the phone again. The resolver is inline in `Head.astro` so there is no flash; it duplicates `THEMES` from `site.ts` because inline scripts cannot import.
-- **No hardcoded colours.** Use `var(--mesa-…)` or the `mesa-*` Tailwind colours. Exceptions: `public/favicon.svg` and the OG PNGs (resolved Stone & brass values, regenerated by script).
+- **Day and night.** `<html data-pal="cafe|cafe-dark" data-cafe="day|night">`; every colour is a `--cafe-*` token or a `--mesa-*` role pointed at one (global.css), so all components follow it. Like the app's Account: Day / Night / System, System (follows the phone) by default. Header toggle + three tiles in the Musgo section. Stored in `localStorage` (`engram-mode`); a flip that matches the phone clears it. The resolver is inline in `Head.astro` so there is no flash. The old Mesa tables (Gold / Sage / Sky) are gone; their stored `engram-table` key is cleared.
+- **No hardcoded colours.** Use `var(--cafe-…)` / `var(--mesa-…)` or the `mesa-*` Tailwind colours. Exceptions: `public/favicon.svg` and the OG PNGs (resolved café day values, regenerated by script), and the voice-tape colours in global.css (`--tape-*`, mirror of tokens.json `cafe.tape`, not generated into tokens.css yet).
+- **Shapes.** Café has no stepped corners: radii from tokens (`--cafe-radius-control` 7, `button` 10, `card` 8, `panel` 14). Primary buttons are the coffee gradient; outline buttons are the session's Pause button.
 - **Type.** Doto 900 for display only (headings, big numbers), never under ~16 px or for running text. Its full stop renders as a small cross, so prices use superscript cents (`priceMain` + `priceCents`), not "9.99". Geist for UI, Geist Mono for meta and stamps, Fraunces 500 for the "Engram" wordmark only.
-- **Pixel art** comes from `src/lib/pixel.ts`, never redrawn by eye. The logo port reproduces the kit frame for frame: the Graph frames at 16/24/48/96 px match `App/src/components/mesa/__tests__/fixtures/kitLogoHashes.json` (sha1 of `logoGridN` rows).
-- **Motion** respects `prefers-reduced-motion` (the demo then shows the graded first card, still). The demo pauses off screen, in hidden tabs and with its Pause button.
+- **Pixel art** comes from `src/lib/pixel.ts` (logo, icons; the logo is the café green object) and `src/lib/musgo.ts` (Musgo, frames copied from the app), never redrawn by eye. Green objects get a brown light behind them by night only (`.halo`). The logo port reproduces the kit frame for frame: the Graph frames at 16/24/48/96 px match `App/src/components/mesa/__tests__/fixtures/kitLogoHashes.json` (sha1 of `logoGridN` rows).
+- **Hero demo.** `SessionDemo.astro` + `scripts/demo.ts` replicate the app's study screen (`App/src/app/(main)/session.tsx`): header, SessionProgress, study card with the "Say your answer" sticker that peels off, GOOD / AGAIN stamp, voice tape (Design/42-cinta-angosta), phase label, Pause / End Session. Strings are the app's own (`demo.*`, copied from `App/src/i18n/{en,es}.ts`). When the app's session screen changes, change the demo with it.
+- **Motion** respects `prefers-reduced-motion` (the demo then shows the graded first card, still; Musgo shows his first frame). The demo pauses off screen, in hidden tabs and with its Pause button.
 - **Download CTA.** `PLAY_URL` in `src/lib/site.ts` is empty until the Play listing exists; until then the buttons read "Join the test group" (mailto support). Set the URL and every CTA switches to "Get it on Google Play".
 - **Copy rules.** Never "Anki" in product naming or headlines (trademark); nominative use ("works with AnkiDroid", "your Anki collection") is fine. No em dashes. Never suggest using the app while driving. Grades are only Good or Again (the app writes pass/fail).
 - **SEO.** When adding a page, add canonical/hreflang and check the sitemap. JSON-LD prices come from `site.ts`.
@@ -79,6 +83,7 @@ Web/
 
 ## Regenerating assets
 
-- **Tokens:** change `Design/03-tokens/tokens.json`, regenerate `tokens.css`, then copy its `BEGIN mesa … END mesa` block into `src/styles/mesa-tokens.css`.
+- **Tokens:** change `Design/03-tokens/tokens.json`, regenerate `tokens.css`, then copy its `BEGIN cafe … END cafe` block (and the mesa `:root` fixed colours) into `src/styles/cafe-tokens.css`.
+- **Musgo:** when the app regenerates `App/src/components/mesa/sprites/musgo.ts`, copy it to `src/lib/musgoFrames.ts` (keep the header comment).
 - **OG images:** build, `npm run preview`, then screenshot the hero at 1200 × 630 with Puppeteer, light scheme + `prefers-reduced-motion: reduce`, header / secondary button / hint hidden. Save as `public/og-en.png` and `public/og-es.png`.
-- **Favicon:** `logoGridN(32, 18, false, null, 0)` cropped to the card (no ray), colours resolved for Stone & brass (`back #B08A2E`, `lt`/`dk`/`q` mixed as in global.css), viewBox `1 1 20 24`.
+- **Favicon:** `logoGridN(32, 18, false, null, 0)` cropped to the card (no ray), colours resolved for café day (`cafe.objects`: ink #332E2A, green #3E6E40, light #FFFEFC; `lt`/`dk`/`q` mixed as in global.css), viewBox `1 1 20 24`.

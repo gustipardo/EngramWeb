@@ -8,13 +8,13 @@
     "home": "Inicio de Engram",
     "session": "Cómo funciona",
     "decks": "Mazos",
-    "archie": "Archie",
+    "musgo": "Musgo",
     "pricing": "Precio",
     "faq": "Preguntas",
     "cta": "Conseguí Engram",
     "menu": "Menú",
-    "toNight": "Cambiar a la mesa de noche",
-    "toDay": "Cambiar a la mesa de día",
+    "toNight": "Cambiar a modo noche",
+    "toDay": "Cambiar a modo día",
     "otherLang": "English",
     "otherLangShort": "EN"
   },
@@ -27,46 +27,49 @@
     "hint": "Android 7 o superior · Funciona con AnkiDroid o por su cuenta"
   },
   "demo": {
-    "label": "Un fragmento de una sesión de Engram: el tutor lee una tarjeta, respondés en voz alta, Engram la evalúa y reparte la siguiente.",
-    "pause": "Pausar",
-    "play": "Reanudar",
-    "left": "quedan",
-    "known": "sabidas",
-    "you": "Vos",
+    "label": "Un fragmento de una sesión de Engram, como se ve en la app: el tutor lee la tarjeta, respondés en voz alta, Engram evalúa, la respuesta aparece y la tarjeta se va a tu pila o vuelve al mazo.",
+    "pause": "Pausar la demo",
+    "play": "Reanudar la demo",
+    "deck": "Fisiología",
+    "grading": "Corrección: Estándar",
+    "cardsLabel": "tarjetas",
     "answer": "Respuesta",
+    "sticker": "Decí tu respuesta",
+    "pauseButton": "Pausa",
+    "endButton": "Terminar sesión",
+    "help": "Comandos de voz",
     "phase": {
-      "asking": "Archie pregunta",
-      "answer": "Tu turno",
-      "evaluating": "Evaluando",
-      "feedback": "Devolución"
+      "asking": [
+        "Haciendo la pregunta",
+        "Escuchá con atención..."
+      ],
+      "answer": [
+        "Tu turno",
+        "Decí tu respuesta ahora"
+      ],
+      "evaluating": [
+        "Evaluando",
+        "Revisando tu respuesta..."
+      ],
+      "feedback": [
+        "Devolución",
+        "Escuchá la devolución"
+      ]
     },
     "cards": [
       {
-        "deck": "Anatomía",
         "q": "¿Qué secreta el páncreas?",
-        "said": "Insulina y glucagón, y las enzimas digestivas.",
-        "a": "Insulina, glucagón y enzimas digestivas",
+        "a": "Insulina, glucagón y enzimas digestivas.",
         "good": true
       },
       {
-        "deck": "Inglés",
-        "q": "¿Cómo pedís la cuenta en inglés?",
-        "said": "The bill, please.",
-        "a": "Could I have the bill, please?",
-        "good": true
-      },
-      {
-        "deck": "Redes",
-        "q": "¿Qué paquete abre el handshake de TCP?",
-        "said": "¿El ACK?",
-        "a": "SYN",
+        "q": "¿Qué hormona baja la glucosa en sangre?",
+        "a": "La insulina.",
         "good": false
       },
       {
-        "deck": "AWS",
-        "q": "¿La clase de S3 más barata para datos que leés una vez al año?",
-        "said": "Glacier Deep Archive.",
-        "a": "S3 Glacier Deep Archive",
+        "q": "¿Dónde se produce la bilis?",
+        "a": "En el hígado.",
         "good": true
       }
     ]
@@ -81,7 +84,7 @@
     "lede": "Elegís un mazo, te ponés los auriculares y la sesión sigue por voz. No hace falta mirar la pantalla.",
     "steps": [
       {
-        "title": "Archie pregunta",
+        "title": "El tutor pregunta",
         "body": "Te lee la pregunta en voz alta, en el idioma que elegiste para ese mazo."
       },
       {
@@ -148,7 +151,7 @@
       {
         "tag": "IA",
         "title": "Mazos escritos desde tus apuntes",
-        "body": "Contá qué querés aprender o adjuntá tus apuntes: PDF, diapositivas, Word o fotos. Archie te hace unas preguntas, escribe las tarjetas y prepara al tutor. Revisás cada tarjeta antes de guardar."
+        "body": "Contá qué querés aprender o adjuntá tus apuntes: PDF, diapositivas, Word o fotos. Musgo te hace unas preguntas, escribe las tarjetas y prepara al tutor. Revisás cada tarjeta antes de guardar."
       }
     ],
     "aiPrompt": "¿Qué querés estudiar?",
@@ -191,14 +194,14 @@
       "newCard": "Tarjeta nueva"
     }
   },
-  "archie": {
-    "eyebrow": "03 · Archie",
-    "title": "Te presentamos a Archie.",
+  "musgo": {
+    "eyebrow": "03 · Musgo",
+    "title": "Te presentamos a Musgo.",
     "body": [
-      "Archie es un archivero. Reparte las tarjetas, mantiene en juego las que fallás y, cuando termina la sesión, las archiva hasta que les toque volver.",
+      "Musgo es un sapo tranquilo. Reparte las tarjetas, escribe los mazos que le pedís y, cuando termina la sesión, ordena cuándo vuelve cada una.",
       "Si querés, te avisa para estudiar: como mucho una vez por día y solo cuando hay tarjetas esperando. Si salteás un día, no se rompe nada."
     ],
-    "tap": "Saludá a Archie",
+    "tap": "Saludá a Musgo",
     "recapLabel": "Sesión completada",
     "recapKnown": "6 sabidas",
     "recapRows": [
@@ -206,24 +209,21 @@
       "3 en 4 días",
       "1 en 12 días"
     ],
-    "recapBubble": "Archivado. 2 vuelven mañana.",
-    "tablesTitle": "Elegí tu mesa.",
-    "tablesLede": "Tres temas, cada uno con un lado de día y uno de noche. Engram sigue el modo oscuro de tu teléfono. Probalos en esta página:",
-    "themes": {
-      "gold": {
-        "name": "Dorado",
-        "day": "Piedra y bronce",
-        "night": "Negro y oro"
+    "recapBubble": "Listo. 2 vuelven mañana.",
+    "modesTitle": "De día o de noche.",
+    "modesLede": "Engram sigue el modo oscuro de tu teléfono, o elegís un lado en Cuenta. Probalo en esta página:",
+    "modes": {
+      "day": {
+        "name": "Día",
+        "sub": "Café claro"
       },
-      "sage": {
-        "name": "Salvia",
-        "day": "Salvia",
-        "night": "Medianoche"
+      "night": {
+        "name": "Noche",
+        "sub": "Café oscuro"
       },
-      "sky": {
-        "name": "Cielo",
-        "day": "Cielo",
-        "night": "Azul marino"
+      "system": {
+        "name": "Sistema",
+        "sub": "Sigue al teléfono"
       }
     }
   },
@@ -286,7 +286,7 @@
     "items": [
       {
         "question": "¿Necesito AnkiDroid?",
-        "answer": "No. Podés armar mazos en Engram o pedirle a Archie que escriba uno con tus apuntes. Si ya usás AnkiDroid, Engram también estudia esos mazos."
+        "answer": "No. Podés armar mazos en Engram o pedirle a Musgo que escriba uno con tus apuntes. Si ya usás AnkiDroid, Engram también estudia esos mazos."
       },
       {
         "question": "¿Modifica mi colección de Anki?",

@@ -1,11 +1,10 @@
 ---
 /**
  * <head> basics shared by the landing and the legal pages: fonts, favicon, styles and
- * the table resolver. The resolver runs before first paint so the page never flashes
- * the wrong table. A theme is a day table and its night pair (src/lib/site.ts THEMES,
- * copied inline below because this script cannot import). Day / night follows the
- * phone unless the visitor flips it; a flip that matches the phone goes back to
- * following it.
+ * the day / night resolver. It runs before first paint so the page never flashes the
+ * wrong side. Like the app's Account (Day / Night / System): the page follows the phone
+ * until the visitor picks a side; a flip that matches the phone goes back to following it.
+ * Sets <html data-pal="cafe|cafe-dark" data-cafe="day|night" data-night="0|1">.
  */
 import '../styles/global.css';
 
@@ -24,7 +23,6 @@ const { title, description } = Astro.props;
 
 <script is:inline>
   (function () {
-    var T = { gold: ['stone', 'gold'], sage: ['sage', 'midnight'], sky: ['sky', 'navy'] };
     var d = document.documentElement;
     var mq = window.matchMedia('(prefers-color-scheme: dark)');
     d.classList.remove('no-js');
@@ -41,25 +39,25 @@ const { title, description } = Astro.props;
         else localStorage.setItem(k, v);
       } catch (e) {}
     }
-    // the old site stored 'dark' / 'light' under engram-theme
+    // older versions stored 'dark' / 'light' (engram-theme) and a Mesa table (engram-table)
     var old = get('engram-theme');
     if (old === 'dark' || old === 'light') {
       if (!get('engram-mode')) put('engram-mode', old === 'dark' ? 'night' : 'day');
       put('engram-theme', null);
     }
+    put('engram-table', null);
     function apply() {
-      var t = get('engram-table');
-      if (!T[t]) t = 'gold';
       var m = get('engram-mode');
       var night = m === 'night' || (m !== 'day' && mq.matches);
-      d.setAttribute('data-pal', T[t][night ? 1 : 0]);
-      d.setAttribute('data-theme', t);
+      d.setAttribute('data-pal', night ? 'cafe-dark' : 'cafe');
+      d.setAttribute('data-cafe', night ? 'night' : 'day');
       d.setAttribute('data-night', night ? '1' : '0');
+      d.setAttribute('data-mode', m === 'day' || m === 'night' ? m : 'system');
       document.dispatchEvent(new CustomEvent('engram:theme'));
     }
     window.engramTheme = {
-      setTheme: function (t) {
-        if (T[t]) put('engram-table', t);
+      setMode: function (m) {
+        put('engram-mode', m === 'day' || m === 'night' ? m : null);
         apply();
       },
       toggleNight: function () {

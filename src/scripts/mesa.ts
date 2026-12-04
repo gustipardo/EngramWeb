@@ -1,14 +1,14 @@
 /**
- * Page behaviour shared by the landing: day/night + theme controls (window.engramTheme
- * is defined inline in Layout.astro so the table is set before first paint), the
- * logo's flip loop, Archie's blink and greeting, scroll reveals and the mobile menu.
+ * Page behaviour shared by the landing: day / night controls (window.engramTheme is
+ * defined inline in Head.astro so the side is set before first paint), the logo's flip
+ * loop, Musgo (src/scripts/musgo.ts), scroll reveals and the mobile menu.
  */
 import { LOGO_LOOP_MS, logoSeqN } from "../lib/pixel";
-import { blink, hop, reduceMotion } from "./archie";
+import { reduceMotion } from "./musgo";
 
 type ThemeApi = {
   toggleNight(): void;
-  setTheme(id: string): void;
+  setMode(mode: string): void;
 };
 const theme = (window as unknown as { engramTheme?: ThemeApi }).engramTheme;
 const root = document.documentElement;
@@ -25,11 +25,11 @@ function syncThemeControls() {
       ),
     );
   document
-    .querySelectorAll<HTMLElement>("[data-set-theme]")
+    .querySelectorAll<HTMLElement>("[data-set-mode]")
     .forEach((b) =>
       b.setAttribute(
         "aria-pressed",
-        String(b.dataset.setTheme === root.dataset.theme),
+        String(b.dataset.setMode === root.dataset.mode),
       ),
     );
   const paper = getComputedStyle(root).getPropertyValue("--mesa-paper").trim();
@@ -45,9 +45,9 @@ document
   .querySelectorAll("[data-night-toggle]")
   .forEach((b) => b.addEventListener("click", () => theme?.toggleNight()));
 document
-  .querySelectorAll<HTMLElement>("[data-set-theme]")
+  .querySelectorAll<HTMLElement>("[data-set-mode]")
   .forEach((b) =>
-    b.addEventListener("click", () => theme?.setTheme(b.dataset.setTheme!)),
+    b.addEventListener("click", () => theme?.setMode(b.dataset.setMode!)),
   );
 document.addEventListener("engram:theme", syncThemeControls);
 syncThemeControls();
@@ -77,26 +77,6 @@ if (loops.length && !reduceMotion()) {
     }
   }, 33);
 }
-
-/* ---- Archie: blink every ~4 s, say hi once when seen, hop when pressed ---- */
-const archies = Array.from(document.querySelectorAll("[data-archie]"));
-setInterval(() => {
-  if (!document.hidden)
-    archies.forEach((a, i) => setTimeout(() => blink(a), (i % 5) * 90));
-}, 4000);
-archies.forEach((a) => {
-  if (a.tagName === "BUTTON") a.addEventListener("click", () => hop(a));
-});
-const greet = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      greet.unobserve(e.target);
-      setTimeout(() => hop(e.target), 300);
-    }),
-  { threshold: 0.6 },
-);
-document.querySelectorAll("[data-greet]").forEach((a) => greet.observe(a));
 
 /* ---- scroll reveals ---- */
 const reveal = new IntersectionObserver(

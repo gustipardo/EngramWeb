@@ -1,0 +1,156 @@
+---
+import type { Locale } from '../i18n';
+import { t } from '../i18n';
+import { MODES } from '../lib/site';
+import Musgo from './Musgo.astro';
+import SectionHead from './SectionHead.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const i = t(locale).musgo;
+const rows = i.recapRows.map((r) => {
+  const [n, ...rest] = r.split(' ');
+  return { n, label: rest.join(' ') };
+});
+---
+
+<section id="musgo" class="scroll-mt-16 py-16 sm:py-24" aria-labelledby="musgo-h">
+  <div class="wrap grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+    <div class="reveal order-2 lg:order-1">
+      <!-- the end of a session, as the app's recap shows it -->
+      <div class="mat recap nt drop-lg">
+        <p class="kicker">{i.recapLabel}</p>
+        <p class="disp mt-2 text-[clamp(40px,5.4vw,58px)]">{i.recapKnown}</p>
+        <div class="mt-7 flex items-end gap-6">
+          <ul class="grid flex-1 gap-2.5">
+            {
+              rows.map((r) => (
+                <li class="recap-row">
+                  <b class="disp text-[24px]">{r.n}</b>
+                  <span class="font-mono text-[13px]">{r.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <Musgo size="clamp(84px, 22vw, 116px)" play="festejo" label={i.tap} class="mb-2 mr-2 shrink-0" />
+        </div>
+        <p class="bubble mt-7">{i.recapBubble}</p>
+      </div>
+    </div>
+
+    <div class="order-1 lg:order-2">
+      <SectionHead id="musgo-h" eyebrow={i.eyebrow} title={i.title} />
+      <div class="reveal mt-5 grid max-w-[36rem] gap-4 text-[17px] leading-relaxed" style="color:var(--mesa-ink2)">
+        {i.body.map((p) => <p>{p}</p>)}
+      </div>
+
+      <div class="reveal mt-12" role="group" aria-labelledby="modes-h">
+        <h3 id="modes-h" class="disp text-[clamp(24px,2.6vw,30px)]">{i.modesTitle}</h3>
+        <p class="mt-2 max-w-[36rem] text-[15.5px] leading-relaxed" style="color:var(--mesa-ink2)">{i.modesLede}</p>
+        <div class="mt-5 grid grid-cols-3 gap-3">
+          {
+            MODES.map((m) => (
+              <button type="button" class="mode-tile" data-set-mode={m} aria-pressed="false">
+                <span class:list={['mini', m]} aria-hidden="true">
+                  {m === 'system' ? (
+                    <>
+                      <span class="half" data-pal="cafe" data-cafe="day">
+                        <i class="cardback" />
+                        <i class="icard" />
+                      </span>
+                      <span class="half" data-pal="cafe-dark" data-cafe="night">
+                        <i class="cardback" />
+                        <i class="icard" />
+                      </span>
+                    </>
+                  ) : (
+                    <span class="half" data-pal={m === 'day' ? 'cafe' : 'cafe-dark'} data-cafe={m}>
+                      <i class="cardback" />
+                      <i class="icard" />
+                    </span>
+                  )}
+                </span>
+                <span class="mt-2 block text-[15px] font-semibold">{i.modes[m].name}</span>
+                <span class="block font-mono text-[10.5px] leading-snug" style="color:var(--mesa-ink2)">{i.modes[m].sub}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .recap {
+    padding: clamp(22px, 4vw, 36px);
+  }
+  .recap-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--grid2);
+    color: var(--mesa-on-felt2);
+  }
+  .recap-row b {
+    color: var(--mesa-on-felt);
+    min-width: 1.2em;
+  }
+  .bubble {
+    display: inline-block;
+    border-radius: var(--cafe-radius-button);
+    background: var(--mesa-surface);
+    color: var(--mesa-ink);
+    border: 1px solid var(--cafe-study-card-button-border);
+    font: 600 15px var(--ui);
+    padding: 10px 14px;
+  }
+  .mode-tile {
+    text-align: left;
+    padding: 8px 8px 10px;
+    border-radius: var(--cafe-radius-panel);
+    background: var(--mesa-surface);
+    box-shadow: inset 0 0 0 1.5px var(--mesa-rule);
+    color: var(--mesa-ink);
+    cursor: pointer;
+    transition: box-shadow 0.15s var(--ease);
+  }
+  .mode-tile:hover {
+    box-shadow: inset 0 0 0 1.5px var(--mesa-rule2);
+  }
+  .mode-tile[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 2px var(--cafe-back);
+  }
+  .mini {
+    display: flex;
+    height: 54px;
+    border-radius: var(--cafe-radius-card);
+    overflow: hidden;
+  }
+  .half {
+    position: relative;
+    flex: 1;
+    background: linear-gradient(145deg, var(--cafe-felt), var(--cafe-felt2));
+    overflow: hidden;
+  }
+  .half i {
+    position: absolute;
+    top: 10px;
+    width: 20px;
+    height: 30px;
+  }
+  .mini .cardback {
+    left: calc(50% - 22px);
+    transform: rotate(-8deg);
+    background-size: 5px 5px, 5px 5px, auto;
+  }
+  .mini .icard {
+    left: calc(50% - 2px);
+    transform: rotate(6deg);
+    border-radius: 3px;
+  }
+</style>

@@ -13,10 +13,6 @@ export const PLAY_URL = "";
 export const PRO_MONTHLY_USD = "9.99";
 export const PRO_YEARLY_USD = "79.99";
 
-/** Themes: one day table + its night pair (App/src/theme/mesaTheme.ts, ART-STYLE §3). */
-export const THEMES = {
-  gold: { day: "stone", night: "gold" },
-  sage: { day: "sage", night: "midnight" },
-  sky: { day: "sky", night: "navy" },
-} as const;
-export type ThemeId = keyof typeof THEMES;
+/** Day / night choices, as in the app's Account (Day / Night / System). */
+export const MODES = ["day", "night", "system"] as const;
+export type Mode = (typeof MODES)[number];

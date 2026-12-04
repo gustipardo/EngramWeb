@@ -26,8 +26,8 @@ const backLabel = locale === 'es' ? 'Volver a Engram' : 'Back to Engram';
 const updatedLabel = locale === 'es' ? 'Vigente desde' : 'Effective';
 const nightLabels =
   locale === 'es'
-    ? { night: 'Cambiar a la mesa de noche', day: 'Cambiar a la mesa de día' }
-    : { night: 'Switch to the night table', day: 'Switch to the day table' };
+    ? { night: 'Cambiar a modo noche', day: 'Cambiar a modo día' }
+    : { night: 'Switch to night mode', day: 'Switch to day mode' };
 const trademark =
   locale === 'es'
     ? 'Anki y AnkiDroid son marcas de sus respectivos dueños. Engram es un producto independiente, sin relación ni aval de ellos.'
@@ -35,7 +35,7 @@ const trademark =
 ---
 
 <!doctype html>
-<html lang={locale} class="no-js" data-pal="stone" data-theme="gold" data-night="0">
+<html lang={locale} class="no-js" data-pal="cafe" data-cafe="day" data-night="0">
   <head>
     <Head title={`${title} · Engram`} description={description} />
     <meta name="robots" content="index, follow" />
@@ -148,9 +148,7 @@ const trademark =
         color: var(--mesa-ink);
       }
       .legal-prose .summary {
-        --s: 6px;
-        --h: 3px;
-        clip-path: var(--notch);
+        border-radius: var(--cafe-radius-panel);
         margin-top: 1.5rem;
         background: var(--mesa-surface);
         box-shadow: inset 0 0 0 1px var(--mesa-rule);
