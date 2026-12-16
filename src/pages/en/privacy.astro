@@ -6,7 +6,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   locale="en"
   title="Privacy Policy"
   description="How Engram (Conversational Flashcards) collects, uses, and shares your information."
-  effective="December 1, 2026"
+  effective="December 16, 2026"
   selfPath="/en/privacy"
   altPath="/privacy"
 >
@@ -20,7 +20,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   </p>
 
   <div class="summary">
-    <p><strong>The short version.</strong> We use Google Sign-In to create your account, and we store your plan and how many voice minutes you used this month. During a study session the text of each card is sent to ElevenLabs to record the tutor's voice reading it, the recording of each spoken answer goes through our server to ElevenLabs (Scribe), or to OpenAI as a fallback, to be transcribed, and the transcript, together with the card, is sent to TypeSafe (Jev) to grade it. If you build a deck with AI or ask for a hint, the request, the files you choose or the card's text are sent to DeepSeek, which processes them in China. We do not store your voice, except on closed-beta tester accounts with prior notice and automatic deletion after 30 days. Payments are handled entirely by Google Play. We do not sell your data. You can delete your account in the app.</p>
+    <p><strong>The short version.</strong> We use Google Sign-In to create your account, and we store your plan and how many voice minutes you used this month. ElevenLabs reads the card aloud. Google Gemini evaluates your spoken answer and recognizes requests. Older versions and compatibility mode may use transcription and TypeSafe instead. If you build a deck with AI or ask for a hint, the request, the files you choose or the card's text are sent to DeepSeek, which processes them in China. We do not store your voice, except on closed-beta tester accounts with prior notice and automatic deletion after 30 days. Payments are handled entirely by Google Play. We do not sell your data. You can delete your account in the app.</p>
   </div>
 
   <h2>1. Who we are</h2>
@@ -44,20 +44,15 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 
   <h3>Voice and audio</h3>
   <p>
-    The tutor speaks with recorded clips, not in a live conversation (see
-    "Recorded voice clips"). While a session is active, the app listens to your
-    microphone after the tutor finishes speaking. When it detects that you have
-    finished answering, it sends that recording of your answer through our
-    server (Google Cloud Functions) to <strong>ElevenLabs</strong> (Scribe), or
-    to <strong>OpenAI</strong> (gpt-4o-mini-transcribe) as a fallback if
-    ElevenLabs does not respond, which returns the text of what you said.
-    Microphone capture happens <strong>only during an active session</strong>
-    and stops when the session ends. <strong>On regular accounts, our server
-    passes the audio on without saving it, and we do not record or store your
-    voice.</strong> On accounts invited to the closed beta, we may temporarily
-    store that audio together with its transcript and grade to diagnose errors
-    (see "Diagnostic logs in the closed beta"). ElevenLabs or OpenAI processes
-    the audio under its own terms (see "Third-party services").
+    During an active session, the microphone can pick up your voice while the tutor
+    speaks so you can interrupt. The phone detects sound locally. A short part of
+    the audio before detection may be included, along with background sounds.
+    Our server forwards each detected response to <strong>Google Gemini</strong>
+    with the card, grading rules, languages and relevant details of the previous
+    card. Gemini returns a decision such as a grade or a request to repeat.
+    When a server lacks this feature, ElevenLabs Scribe transcribes the answer
+    and TypeSafe evaluates the text. Older versions may use OpenAI if Scribe fails.
+    We do not retain your voice on regular accounts. See the closed-beta exception below.
   </p>
 
   <h3>Flashcard content</h3>
@@ -74,6 +69,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   </p>
   <ul>
     <li><strong>ElevenLabs</strong>, to record the tutor reading the question and the answer, and the hint if you ask for one. This happens the first time the card is studied, a few cards ahead during a session, or when you download a deck's audio.</li>
+    <li><strong>Google Gemini</strong> receives the card and audio for grading and voice commands.</li>
     <li><strong>TypeSafe (Jev)</strong>, together with the transcript of your answer, to grade it or to recognize a voice command (repeat, hint, next card, end).</li>
     <li><strong>DeepSeek</strong>, only when you ask for a hint, to write it (see "Decks you create with AI" about DeepSeek).</li>
   </ul>
@@ -196,7 +192,8 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   </p>
   <ul>
     <li><strong>Google (Firebase Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Crashlytics):</strong> account sign-in, plan and usage records, backend logic, storage of recorded voice clips, temporary closed-beta diagnostic logs, and crash reports.</li>
-    <li><strong>ElevenLabs:</strong> recording the tutor's voice from the text of cards, hints and the tutor's prewritten phrases, and primary transcription of your spoken answers (Scribe).</li>
+    <li><strong>Google Gemini</strong> processes response audio and study context to evaluate each turn.</li>
+    <li><strong>ElevenLabs:</strong> recording the tutor's voice from the text of cards, hints and the tutor's prewritten phrases, and transcription in compatibility mode and older versions (Scribe).</li>
     <li><strong>OpenAI:</strong> fallback transcription of your spoken answers when ElevenLabs does not respond.</li>
     <li><strong>DeepSeek (China):</strong> writing decks you create with AI and hints when you ask for one.</li>
     <li><strong>TypeSafe (Jev):</strong> grading your transcribed answers against the card, recognizing voice commands, and choosing settings for decks you create with AI.</li>
@@ -212,11 +209,11 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <h2>5. Data retention</h2>
   <p>
     On regular accounts we do not keep your voice: each recorded answer is
-    passed to ElevenLabs (or to OpenAI as a fallback) for transcription and
+    sent to the applicable provider described above and
     discarded by our server. As the sole exception, closed-beta diagnostic logs
     and audio recordings are kept for at most 30 days and deleted automatically
     (or sooner if you ask us). Recorded voice clips are kept as described in
-    "Recorded voice clips". ElevenLabs, OpenAI, DeepSeek and TypeSafe keep what
+    "Recorded voice clips". Google, ElevenLabs, OpenAI, DeepSeek and TypeSafe keep what
     they receive according to their own terms. Your account record, plan and
     usage counts are kept while your account exists so the service can
     function. Feedback is kept until it has been handled. Analytics events and
