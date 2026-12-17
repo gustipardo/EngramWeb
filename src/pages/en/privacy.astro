@@ -165,10 +165,11 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <p>
     For participants in the closed beta (accounts enabled as beta testers), our
     server may temporarily store each study turn: the recording of your spoken
-    answer (a WAV file in Google Cloud Storage), the transcript returned by the
-    transcriber, the card text, and the grade from TypeSafe (Jev). We use these
-    logs only to find and fix speech-recognition and grading errors. We notify
-    each tester in advance, and you can ask us to turn this off at any time by
+    answer (a WAV file in Google Cloud Storage), the card text, and the
+    decision returned by Google Gemini (and, in compatibility mode or older
+    versions, the transcript and grade from TypeSafe (Jev)). We use these logs
+    only to find and fix speech-recognition and grading errors. We notify each
+    tester in advance, and you can ask us to turn this off at any time by
     writing to
     <a href="mailto:support@engramcards.com">support@engramcards.com</a>. These
     logs and audio files are deleted automatically after 30 days, and are also
