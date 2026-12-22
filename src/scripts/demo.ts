@@ -22,6 +22,8 @@
  * while it sounds.
  */
 
+import { wavBase64 } from "./tryAudio";
+
 type Phase = "asking" | "answer" | "evaluating" | "feedback";
 type Who = "t" | "u" | null;
 interface Speech {
@@ -343,6 +345,8 @@ export function runDemo(root: HTMLElement) {
   };
   /** the recording, while it is being heard; the drawing follows its clock */
   let sound: HTMLAudioElement | null = null;
+  let loading = false;
+  let recording: string | null = null;
   const tape = new Tape(q<HTMLCanvasElement>("[data-tape]"), tl, buildSignal(tl));
   document.addEventListener("engram:theme", () => {
     tape.readColours();
@@ -492,7 +496,8 @@ export function runDemo(root: HTMLElement) {
     prev = now;
     if (!stopped()) {
       // the sound leads; until it starts (loading) the picture waits
-      if (sound) clock = Math.min(sound.currentTime, tl.end - 0.01);
+      if (loading) show(clock);
+      else if (sound) clock = Math.min(sound.currentTime, tl.end - 0.01);
       else clock = (clock + dt) % tl.end;
       show(clock);
     }
@@ -516,7 +521,7 @@ export function runDemo(root: HTMLElement) {
     q("[data-pause-text]").textContent = label;
     el.listen.toggleAttribute("data-on", !!sound);
     el.listenText.textContent = sound ? el.listen.dataset.mute! : el.listen.dataset.listen!;
-    if (sound) {
+    if (sound && !loading) {
       if (stopped()) sound.pause();
       else if (sound.paused && !sound.ended) {
         const playing = sound;
@@ -531,6 +536,7 @@ export function runDemo(root: HTMLElement) {
   function silence() {
     const old = sound;
     sound = null;
+    loading = false;
     old?.pause();
     if (reduce.matches) paused = true;
     sayStep();
@@ -539,7 +545,7 @@ export function runDemo(root: HTMLElement) {
 
   function jump(t: number) {
     clock = t;
-    if (sound) sound.currentTime = t;
+    if (sound && !loading) sound.currentTime = t;
     show(clock);
   }
 
@@ -561,18 +567,41 @@ export function runDemo(root: HTMLElement) {
   el.listen.addEventListener("click", () => {
     if (sound) return silence();
     document.dispatchEvent(new CustomEvent("engram:sound", { detail: root }));
-    const track = new Audio(root.dataset.audio);
+    // The host answers no partial requests, and without them a browser cannot seek and
+    // Safari may not play at all: the whole file is fetched first and played from
+    // memory. The tap has to start this same element, hence the instant of silence.
+    const track = new Audio(`data:audio/wav;base64,${wavBase64(new Float32Array(160))}`);
+    track.play().catch(() => {});
     sound = track;
+    loading = true;
+    paused = false;
+    jump(0);
+    sync();
+    void load(track);
+  });
+  async function load(track: HTMLAudioElement) {
+    try {
+      if (!recording) {
+        const res = await fetch(root.dataset.audio!);
+        if (!res.ok) throw new Error(String(res.status));
+        recording = URL.createObjectURL(await res.blob());
+      }
+    } catch {
+      if (sound === track) silence();
+      return;
+    }
+    if (sound !== track) return;
+    track.src = recording;
+    track.currentTime = clock;
+    loading = false;
     track.addEventListener("ended", () => {
-      if (sound !== track) return;
+      if (sound !== track || !track.ended) return;
       silence();
       jump(0);
     });
     track.addEventListener("error", () => sound === track && silence());
-    paused = false;
-    jump(0);
     sync();
-  });
+  }
   document.addEventListener("engram:sound", (e) => {
     if (sound && (e as CustomEvent).detail !== root) silence();
   });
