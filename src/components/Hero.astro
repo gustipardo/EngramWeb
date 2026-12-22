@@ -16,21 +16,22 @@ const href = getEngramHref(i.cta.mailSubject);
 ---
 
 <section class="mat hero">
-  <div class="wrap grid items-center gap-x-14 gap-y-12 pb-12 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:pb-12 lg:pt-12">
+  <div class="wrap grid items-center gap-x-14 gap-y-5 pb-12 pt-7 sm:gap-y-12 sm:pt-16 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:pb-12 lg:pt-12">
     <div>
       <h1 class="disp hero-title">{i.hero.title}</h1>
-      <p class="hero-lede mt-6 max-w-[34rem] text-[18px] leading-relaxed sm:text-[19px]">{i.hero.lede}</p>
-      <div class="mt-9 flex flex-wrap gap-3">
+      <p class="hero-lede mt-3 max-w-[34rem] text-[17px] leading-normal sm:mt-6 sm:text-[19px] sm:leading-relaxed">{i.hero.lede}</p>
+      <div class="hero-ctas mt-5 flex flex-wrap gap-[10px] sm:mt-9 sm:gap-3">
         <a href={href} class="btn btn-lg">
           <PxIcon name={PLAY_URL ? 'down' : 'mail'} />
           {PLAY_URL ? i.hero.ctaPrimary : i.hero.ctaEarly}
         </a>
         {TRY[locale] && <a href="#try" class="btn btn-o btn-lg">{TRY[locale].hero}</a>}
       </div>
-      <p class="mt-5 text-[16px]" style="color:var(--mesa-on-felt2)">{i.cta.hint}</p>
+      <p class="mt-5 hidden text-[16px] sm:block" style="color:var(--mesa-on-felt2)">{i.cta.hint}</p>
     </div>
 
     <SessionDemo locale={locale} />
+    <p class="text-center text-[16px] sm:hidden" style="color:var(--mesa-on-felt2)">{i.cta.hint}</p>
   </div>
 </section>
 
@@ -40,5 +41,19 @@ const href = getEngramHref(i.cta.mailSubject);
   }
   .hero-lede {
     color: var(--mesa-on-felt2);
+  }
+  /* On a phone the live card has to be on the first screen: everything above it is tight. */
+  @media (max-width: 639px) {
+    .hero {
+      overflow-x: clip; /* a right card leaves past the edge */
+    }
+    .hero-title {
+      font-size: min(11vw, 44px);
+    }
+    .hero-ctas > a {
+      flex: 1 1 auto;
+      padding-inline: 12px;
+      font-size: 15px;
+    }
   }
 </style>

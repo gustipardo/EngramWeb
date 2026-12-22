@@ -354,9 +354,35 @@ export function runDemo(root: HTMLElement) {
     render(last);
   });
 
-  // the sticker's diagonal peel (CardFace.tsx), in the sticker's own 284 × 130 box
+  // the sticker's own box: 284 × 130 in the drawn phone, the card's width on a real one
+  const small = matchMedia("(max-width: 639px)");
+  let stickerW = 284;
+  let stickerH = 130;
+  function sizeSticker() {
+    const stage = q(".stage");
+    stickerW = small.matches ? Math.max(200, stage.clientWidth - 46) : 284;
+    stickerH = small.matches ? 118 : 130;
+    root.querySelectorAll<SVGElement>("[data-sticker]").forEach((s) => {
+      s.setAttribute("viewBox", `0 0 ${stickerW} ${stickerH}`);
+      s.querySelectorAll("rect").forEach((r) => {
+        const inset = r.classList.contains("st-dash") ? 15 : 1;
+        r.setAttribute("width", String(stickerW - inset));
+        r.setAttribute("height", String(stickerH - inset));
+      });
+      const text = s.querySelector("text")!;
+      text.setAttribute("x", String(stickerW / 2));
+      text.setAttribute("y", String(stickerH / 2 + 4));
+    });
+  }
+  sizeSticker();
+  addEventListener("resize", () => {
+    sizeSticker();
+    render(last);
+  });
+
+  // the sticker's diagonal peel (CardFace.tsx)
   function reveal(card: HTMLElement, p: number) {
-    foldSticker(card.querySelector("[data-clip]")!, card.querySelector<SVGElement>("[data-flap]")!, 284, 130, p);
+    foldSticker(card.querySelector("[data-clip]")!, card.querySelector<SVGElement>("[data-flap]")!, stickerW, stickerH, p);
     card.querySelector<HTMLElement>("[data-ans]")!.style.opacity = String(clamp(p / 0.15));
     card.querySelector<HTMLElement>("[data-q]")!.style.color =
       `color-mix(in srgb, var(--cafe-study-card-label) ${Math.round(clamp((p - 0.3) / 0.6) * 100)}%, var(--cafe-study-card-ink))`;
