@@ -1,10 +1,11 @@
 ---
 /**
  * Voice commands: what you can say during a session (the app's "?" sheet). How a card
- * goes is shown by the hero demo and its steps, not repeated here.
+ * goes is shown by the hero demo and by "try it", not repeated here.
  */
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
+import SectionHead from './SectionHead.astro';
 
 interface Props {
   locale: Locale;
@@ -15,20 +16,26 @@ const i = t(locale).session;
 
 <section id="commands" class="scroll-mt-16 py-16 sm:py-24" aria-labelledby="commands-h">
   <div class="wrap">
-    <p class="kicker reveal">{i.eyebrow}</p>
-    <h2 id="commands-h" class="disp reveal mt-3 text-[clamp(32px,4.4vw,52px)]">{i.commandsTitle}</h2>
-    <p class="reveal mt-4 text-[17px]" style="color:var(--mesa-ink2)">{i.commandsLede}</p>
-    <ul class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <SectionHead id="commands-h" title={i.title} />
+    <ul class="mt-10 flex flex-wrap gap-3 sm:gap-4">
       {
-        i.commands.map((c, n) => (
-          <li class="reveal panel px-4 py-3.5" style={`transition-delay:${(n % 4) * 50}ms`}>
-            <p class="text-[16px] font-semibold">“{c.say}”</p>
-            <p class="mt-1 text-[13.5px] leading-snug" style="color:var(--mesa-ink2)">
-              {c.does}
-            </p>
+        i.commands.map((say, n) => (
+          <li class="reveal bubble" style={`transition-delay:${n * 50}ms`}>
+            {say}
           </li>
         ))
       }
     </ul>
   </div>
 </section>
+
+<style>
+  /* the learner's side of the talk: the voice colour of the session's tape */
+  .bubble {
+    padding: 13px 20px 14px;
+    border-radius: 22px 22px 22px 5px;
+    background: color-mix(in srgb, var(--cafe-material-voice) 13%, var(--mesa-surface));
+    border: 1px solid color-mix(in srgb, var(--cafe-material-voice) 38%, transparent);
+    font: 600 clamp(18px, 2vw, 21px) / 1.3 var(--ui);
+  }
+</style>

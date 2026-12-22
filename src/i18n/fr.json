@@ -19,11 +19,9 @@
     "language": "Langue"
   },
   "hero": {
-    "kicker": "Un tuteur vocal pour tes flashcards · Android",
     "title": "Révise tes flashcards à voix haute.",
-    "lede": "Engram te lit une carte et écoute ta réponse. Dis-le à ta façon : il vérifie ce que tu voulais dire, pas les mots exacts. Ton téléphone peut rester dans ta poche.",
+    "lede": "Engram te lit une carte et écoute ta réponse. Il vérifie ce que tu voulais dire, pas les mots exacts.",
     "ctaPrimary": "Obtenir Engram",
-    "hint": "Android 7 ou plus récent · Fonctionne avec AnkiDroid, ou tout seul",
     "ctaEarly": "Rejoindre le test"
   },
   "demo": {
@@ -76,132 +74,51 @@
         "said": "Dans le foie."
       }
     ],
-    "steps": [
-      {
-        "name": "Question",
-        "say": "Il te lit la carte, dans la langue du paquet."
-      },
-      {
-        "name": "Ta réponse",
-        "say": "À voix haute, avec tes propres mots."
-      },
-      {
-        "name": "Correction",
-        "say": "Un synonyme compte. Un fait manquant, non."
-      },
-      {
-        "name": "Retour",
-        "say": "Si tu te trompes, tu entends la réponse et la carte retourne dans le paquet."
-      }
-    ],
-    "stepsLabel": "Étapes d'une carte",
     "listen": "Écouter cette session",
     "mute": "Couper le son"
   },
   "manifesto": {
-    "title": "Tu la sais, elle part. Tu la rates, elle revient.",
-    "body": "Une carte réussie va sur ta pile jusqu'à sa prochaine révision. Une carte ratée retourne dans le paquet et revient dans la même session."
+    "title": "Tu la sais, elle part. Tu la rates, elle revient."
   },
   "session": {
-    "eyebrow": "Commandes vocales",
-    "commandsTitle": "Parle-lui comme à une personne.",
-    "commandsLede": "N'importe quelle formulation marche, dans n'importe quelle langue.",
+    "title": "Parle-lui comme à une personne.",
     "commands": [
-      {
-        "say": "Tu peux répéter ?",
-        "does": "Réentendre la question."
-      },
-      {
-        "say": "Donne-moi un indice",
-        "does": "Un indice, sans la réponse."
-      },
-      {
-        "say": "Je ne sais pas",
-        "does": "Entendre la réponse et passer à la suite."
-      },
-      {
-        "say": "Passe celle-là",
-        "does": "Passer à la suite. La carte revient plus tard."
-      },
-      {
-        "say": "J'avais raison",
-        "does": "Changer la note de la carte à laquelle tu viens de répondre."
-      },
-      {
-        "say": "Archive cette carte",
-        "does": "Elle ne revient plus tant que tu ne l'as pas corrigée."
-      },
-      {
-        "say": "On s'arrête là",
-        "does": "Terminer la session avec un court résumé."
-      }
+      "Tu peux répéter ?",
+      "Donne-moi un indice",
+      "Je ne sais pas",
+      "Passe celle-là",
+      "J'avais raison",
+      "Archive cette carte",
+      "On s'arrête là"
     ]
   },
   "decks": {
-    "eyebrow": "Paquets",
     "title": "Apporte tes paquets, ou crées-en.",
-    "lede": "Engram révise n'importe quel paquet que tu lui donnes. Pas besoin d'AnkiDroid pour commencer.",
     "items": [
+      "Tes paquets AnkiDroid",
+      "Des paquets créés dans Engram",
+      "Des paquets écrits à partir de tes notes"
+    ],
+    "rows": [
       {
-        "title": "Tes paquets AnkiDroid",
-        "body": "Engram les lit via l'API officielle d'AnkiDroid et enregistre chaque note comme Good ou Again, comme si tu avais appuyé toi-même. Tes cartes, types de notes et options de paquet restent tels quels."
+        "name": "Pharmacologie",
+        "due": 31
       },
       {
-        "title": "Des paquets créés dans Engram",
-        "body": "Pas d'AnkiDroid ? Crée tes paquets directement dans l'application et ajoute des cartes à la main. Un planificateur intégré ramène chaque carte quand elle est due."
+        "name": "Japonais de base",
+        "due": 12
       },
       {
-        "title": "Des paquets écrits à partir de tes notes",
-        "body": "Dis ce que tu veux apprendre, ou joins tes notes : PDF, diapositives, fichiers Word ou photos. Musgo pose quelques questions, écrit les cartes et prépare le tuteur. Tu vérifies chaque carte avant d'enregistrer."
+        "name": "AWS SAA",
+        "due": 7
       }
     ],
-    "aiPrompt": "Qu'est-ce que tu veux étudier ?",
-    "aiExamples": [
-      "Verbes espagnols pour un voyage au Mexique",
-      "Examen AWS Solutions Architect dans 3 semaines",
-      "M'entraîner aux entretiens d'embauche en anglais"
-    ],
-    "aiAttach": "notes.pdf",
-    "list": {
-      "cols": [
-        "nouv.",
-        "appr.",
-        "révis."
-      ],
-      "rows": [
-        {
-          "name": "Pharmacologie",
-          "n": 20,
-          "l": 4,
-          "d": 31
-        },
-        {
-          "name": "Japonais de base",
-          "n": 10,
-          "l": 0,
-          "d": 12
-        },
-        {
-          "name": "AWS SAA",
-          "n": 0,
-          "l": 2,
-          "d": 7
-        }
-      ]
-    },
-    "cardSample": {
-      "front": "Mitochondrie",
-      "back": "Là où la cellule produit l'essentiel de son énergie",
-      "newCard": "Nouvelle carte"
-    }
+    "cardFront": "Mitochondrie",
+    "aiExample": "Examen AWS Solutions Architect dans 3 semaines"
   },
   "musgo": {
-    "eyebrow": "Musgo",
     "title": "Voici Musgo.",
-    "body": [
-      "Musgo est un crapaud tranquille. Il distribue les cartes, écrit les paquets que tu lui demandes et, à la fin de la session, décide quand chaque carte revient.",
-      "Si tu veux, il te rappelle d'étudier : une fois par jour au maximum, et seulement quand des cartes t'attendent. Tu sautes un jour, rien ne casse."
-    ],
+    "body": "Si tu veux, il te rappelle d'étudier : une fois par jour au maximum, et seulement quand des cartes t'attendent.",
     "tap": "Dis bonjour à Musgo",
     "recapLabel": "Session terminée",
     "recapKnown": "6 sues",
@@ -210,54 +127,34 @@
       "3 dans 4 jours",
       "1 dans 12 jours"
     ],
-    "recapBubble": "Fini. 2 reviennent demain.",
     "modesTitle": "Jour ou nuit.",
     "modes": {
-      "day": {
-        "name": "Jour"
-      },
-      "night": {
-        "name": "Nuit"
-      },
-      "system": {
-        "name": "Système",
-        "sub": "Suit ton téléphone"
-      }
+      "day": "Jour",
+      "night": "Nuit",
+      "system": "Système"
     }
   },
   "details": {
-    "eyebrow": "Détails",
-    "title": "Bon à savoir.",
     "items": [
-      {
-        "title": "Toute matière, toute langue",
-        "body": "Médecine, code, langues, droit, certifications cloud. Choisis la langue du tuteur pour chaque paquet : cartes en espagnol en espagnol, cartes en japonais en japonais."
-      },
-      {
-        "title": "Une correction que tu règles",
-        "body": "Idée générale, Standard ou Précis, pour chaque paquet. Ajoute tes propres consignes au tuteur, comme « sois strict sur les termes techniques »."
-      },
-      {
-        "title": "Écran éteint, mains libres",
-        "body": "La session continue écran éteint : en promenade, en faisant la vaisselle, à la salle de sport. Jamais en conduisant."
-      },
-      {
-        "title": "Nous ne gardons pas ta voix",
-        "body": "Chaque réponse passe par notre serveur vers ElevenLabs (Scribe), ou vers OpenAI en secours, pour être transcrite ; notre serveur ne la garde pas, sauf pendant la bêta fermée : avec un avertissement préalable, supprimée après 30 jours. La voix du tuteur est un enregistrement ElevenLabs réalisé à partir du texte de la carte."
-      }
+      "Toute matière, toute langue",
+      "Une correction que tu règles",
+      "Écran éteint, mains libres"
+    ],
+    "strictness": [
+      "Idée générale",
+      "Standard",
+      "Précis"
     ]
   },
   "pricing": {
-    "eyebrow": "Tarifs",
     "title": "Un solde de minutes par mois.",
-    "lede": "Étudier et créer des paquets avec l'IA puisent dans le même solde de minutes. Le temps en pause ne compte pas.",
+    "lede": "Étudier et créer des paquets avec l'IA puisent dans le même solde de minutes.",
     "free": {
       "label": "Gratuit",
       "amount": "300",
       "unit": "minutes par mois",
       "features": [
         "1 paquet écrit par l'IA par mois",
-        "Tous tes paquets : AnkiDroid et Engram",
         "Sans carte bancaire. Connexion avec Google"
       ]
     },
@@ -268,7 +165,6 @@
       "price": "Prix fixé au lancement sur Google Play",
       "features": [
         "30 paquets écrits par l'IA par mois",
-        "Tous tes paquets : AnkiDroid et Engram",
         "Résiliation depuis Google Play"
       ]
     },
@@ -291,12 +187,8 @@
         "answer": "Dis « J'avais raison » et la carte à laquelle tu viens de répondre est marquée correcte. « C'était faux » fait l'inverse."
       },
       {
-        "question": "Est-ce que ça dérègle mon calendrier de révisions ?",
-        "answer": "Non. Une note d'Engram est une révision ordinaire, et ton planificateur la traite comme n'importe quelle autre."
-      },
-      {
         "question": "Où va ma voix ?",
-        "answer": "Quand tu as fini de répondre, l'enregistrement de ta réponse passe par notre serveur vers ElevenLabs (Scribe), ou vers OpenAI en secours, pour être transcrit. Le texte va à TypeSafe (Jev), qui le corrige. Notre serveur ne stocke pas ton audio, sauf pendant la bêta fermée : avec un avertissement préalable, supprimé après 30 jours. La voix du tuteur n'est pas la tienne : ce sont des extraits qu'ElevenLabs enregistre à partir du texte de chaque carte."
+        "answer": "L'enregistrement de ta réponse passe par notre serveur vers Google Gemini, qui la corrige. Nous ne le gardons pas, sauf pendant le test fermé : avec un avertissement préalable, supprimé après 30 jours."
       },
       {
         "question": "Ça marche hors ligne ?",
@@ -322,13 +214,10 @@
     "button": "Disponible sur Google Play",
     "buttonEarly": "Rejoindre le groupe de test",
     "mailSubject": "Groupe de test Engram",
-    "hint": "Android 7 ou plus récent",
-    "hintEarly": "Ouvre un e-mail à support@engramcards.com · Android 7 ou plus récent"
+    "hint": "Android 7 ou plus récent"
   },
   "footer": {
-    "tagline": "Engram · Flashcards conversationnelles. Un tuteur vocal pour tes flashcards.",
     "builtBy": "Créé par Tobías Pardo · UTN Facultad Regional Delta",
-    "product": "Produit",
     "legal": "Mentions légales",
     "links": {
       "privacy": "Confidentialité",

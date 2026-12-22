@@ -15,72 +15,47 @@ const i = t(locale).decks;
 
 <section id="decks" class="mat-band scroll-mt-16 py-16 sm:py-24" aria-labelledby="decks-h">
   <div class="wrap">
-    <SectionHead id="decks-h" eyebrow={i.eyebrow} title={i.title} lede={i.lede} />
+    <SectionHead id="decks-h" title={i.title} />
 
     <div class="mt-12 grid gap-5 lg:grid-cols-3">
       {
-        i.items.map((item, n) => (
+        i.items.map((title, n) => (
           <article class="reveal" style={`transition-delay:${n * 80}ms`}>
             <div class="panel deck-panel">
               <div class="mat deck-visual" aria-hidden="true">
                 {n === 0 && (
                   <div class="decklist">
-                    <div class="decklist-head">
-                      <span />
-                      {i.list.cols.map((c) => (
-                        <span>{c}</span>
-                      ))}
-                    </div>
-                    {i.list.rows.map((r) => (
+                    {i.rows.map((r) => (
                       <div class="decklist-row">
-                        <span class="flex min-w-0 items-center gap-2">
-                          <i class="cardback anki chipback" />
-                          <span class="truncate">{r.name}</span>
-                        </span>
-                        <span style="color:var(--mesa-new)">{r.n}</span>
-                        <span style="color:var(--mesa-learn)">{r.l}</span>
-                        <span style="color:var(--mesa-due)">{r.d}</span>
+                        <i class="cardback anki chipback" />
+                        <span class="truncate">{r.name}</span>
+                        <b>{r.due}</b>
                       </div>
                     ))}
                   </div>
                 )}
                 {n === 1 && (
                   <div class="flex items-center gap-4">
-                    <div class="drop">
-                      <div class="icard minicard">
-                        <span class="idx" style="--is:14px;top:7px;left:8px">
-                          1<i />
-                        </span>
-                        <b class="block text-[15px] font-semibold">{i.cardSample.front}</b>
-                        <span class="mt-1.5 block text-[12px] leading-snug" style="color:var(--mesa-card-ink2)">
-                          {i.cardSample.back}
-                        </span>
-                      </div>
-                    </div>
+                    <div class="icard minicard">{i.cardFront}</div>
                     <div class="slot">
-                      <PxIcon name="plus" size={14} />
-                      <span>{i.cardSample.newCard}</span>
+                      <PxIcon name="plus" size={26} />
                     </div>
                   </div>
                 )}
                 {n === 2 && (
                   <div class="ai">
-                    <span class="font-mono text-[10.5px] uppercase tracking-[0.08em]" style="color:var(--mesa-on-felt2)">
-                      {i.aiPrompt}
-                    </span>
-                    <div class="ai-input">{i.aiExamples[1]}</div>
-                    <div class="mt-2 flex items-center justify-between">
-                      <span class="chip chip-back">{i.aiAttach}</span>
-                      <Musgo size={34} />
+                    <div class="files">
+                      {['PDF', 'Word', 'JPG'].map((f) => (
+                        <span>{f}</span>
+                      ))}
+                      <Musgo size={48} class="ml-auto" />
                     </div>
+                    <div class="ai-input">{i.aiExample}</div>
                   </div>
                 )}
               </div>
-              <div class="p-6">
-                <h3 class=" text-[21px] font-semibold leading-snug">{item.title}</h3>
-                <p class="mt-2 text-[15.5px] leading-relaxed" style="color:var(--mesa-ink2)">
-                  {item.body}
-                </p>
+              <div class="px-4 pb-5 pt-5">
+                <h3 class="text-[21px] font-semibold leading-snug">{title}</h3>
               </div>
             </div>
           </article>
@@ -104,77 +79,85 @@ const i = t(locale).decks;
   }
   .deck-visual {
     border-radius: var(--cafe-radius-card);
-    height: 176px;
+    height: 208px;
     display: grid;
     place-items: center;
     padding: 16px;
   }
   .decklist {
     width: 100%;
-    max-width: 290px;
-    font: 500 13px var(--ui);
   }
-  .decklist-head,
   .decklist-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 46px 52px 40px;
+    display: flex;
     align-items: center;
-    text-align: right;
+    gap: 12px;
+    padding: 13px 2px;
+    font: 500 17px/1.3 var(--ui);
   }
-  .decklist-head {
-    font: 400 10px var(--mono);
-    color: var(--mesa-on-felt2);
-    padding-bottom: 5px;
-    border-bottom: 2px solid var(--mesa-on-felt);
+  .decklist-row + .decklist-row {
+    border-top: 1px solid var(--grid2);
   }
-  .decklist-row {
-    padding: 8px 0;
-    border-bottom: 1px solid var(--grid2);
-    font-family: var(--mono);
-  }
-  .decklist-row > span:first-child {
-    text-align: left;
-    font-family: var(--ui);
+  .decklist-row b {
+    margin-left: auto;
+    font-weight: 700;
+    color: var(--mesa-due);
   }
   .chipback {
-    border-radius: 2px;
-    width: 11px;
-    height: 15px;
+    border-radius: 3px;
+    width: 18px;
+    height: 25px;
     flex: none;
-    background-size: 4px 4px, 4px 4px, auto;
+    background-size: 5px 5px, 5px 5px, auto;
   }
   .minicard {
-    width: 150px;
-    min-height: 118px;
-    padding: 30px 12px 12px;
+    width: 142px;
+    height: 150px;
+    display: grid;
+    place-items: center;
+    padding: 10px;
     transform: rotate(-3deg);
+    box-shadow: 3px 3px 0 var(--shadow);
+    font: 600 18px/1.25 var(--ui);
+    text-align: center;
   }
   .slot {
-    width: 92px;
-    height: 118px;
+    width: 112px;
+    height: 150px;
     border: 2px dashed color-mix(in srgb, var(--mesa-on-felt) 40%, transparent);
-    border-radius: 6px;
+    border-radius: var(--cafe-radius-card);
     display: grid;
     place-content: center;
-    justify-items: center;
-    gap: 6px;
-    font: 500 12px var(--ui);
     color: var(--mesa-on-felt2);
-    text-align: center;
-    padding: 6px;
   }
   .ai {
     width: 100%;
-    max-width: 290px;
+  }
+  .files {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  /* a sheet of paper with its corner folded */
+  .files span {
+    display: grid;
+    place-items: center;
+    min-width: 50px;
+    height: 58px;
+    padding: 10px 6px 0;
+    border-radius: 4px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    background: linear-gradient(225deg, var(--cafe-study-card-button-border) 10px, var(--mesa-card) 10.5px);
+    color: var(--mesa-card-ink);
+    font: 600 15px var(--ui);
   }
   .ai-input {
-    margin-top: 6px;
+    margin-top: 12px;
     border-radius: var(--cafe-radius-control);
     border: 1px solid var(--cafe-study-card-border);
     background: var(--mesa-surface);
     color: var(--mesa-ink);
-    font: 500 14px/1.35 var(--ui);
-    padding: 11px 12px;
+    font: 500 16px/1.4 var(--ui);
+    padding: 12px 14px;
   }
   .ai-input::after {
     content: '';

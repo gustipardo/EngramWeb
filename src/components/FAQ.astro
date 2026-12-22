@@ -11,28 +11,30 @@ interface Props {
 const { locale } = Astro.props;
 const i = t(locale).faq;
 const privacy = `${legalBase(locale)}/privacy`;
+/** "Where does my voice go?": its answer ends with the policy */
+const VOICE = 3;
 const inEn = t(locale).footer.legalInEnglish;
 ---
 
 <section id="faq" class="scroll-mt-16 rule-t py-16 sm:py-24" aria-labelledby="faq-h">
   <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)]">
-    <div>
-      <SectionHead id="faq-h" title={i.title} />
-      <a href={privacy} class="reveal mt-6 inline-flex items-center gap-2 text-[15px] font-medium underline underline-offset-4">
-        {i.privacyLink}{inEn ? ` ${inEn}` : ''}
-        <PxIcon name="arrow" size={13} />
-      </a>
-    </div>
+    <SectionHead id="faq-h" title={i.title} />
     <div class="reveal faq-list">
       {
-        i.items.map((item) => (
+        i.items.map((item, n) => (
           <details class="faq-item group">
             <summary>
               <span>{item.question}</span>
               <PxIcon name="plus" size={14} class="faq-plus" />
             </summary>
-            <p class="max-w-[40rem] pb-6 text-[16px] leading-relaxed" style="color:var(--mesa-ink2)">
+            <p class="max-w-[40rem] pb-6 text-[17px] leading-relaxed" style="color:var(--mesa-ink2)">
               {item.answer}
+              {n === VOICE && (
+                <a href={privacy} class="mt-2 block font-medium underline underline-offset-4" style="color:var(--mesa-ink)">
+                  {i.privacyLink}
+                  {inEn}
+                </a>
+              )}
             </p>
           </details>
         ))

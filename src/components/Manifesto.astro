@@ -8,11 +8,14 @@ interface Props {
 
 const { locale } = Astro.props;
 const i = t(locale);
+/** the two halves, one under the other */
+const halves = i.manifesto.title.match(/[^.。]+[.。]/g) ?? [i.manifesto.title];
 ---
 
 <section class="rule-b">
-  <div class="wrap grid gap-5 py-14 sm:py-16 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-center md:gap-12">
-    <h2 class="disp reveal text-[clamp(30px,4vw,46px)] leading-[1.02]">{i.manifesto.title}</h2>
-    <p class="reveal max-w-md text-[17px] leading-relaxed" style="color:var(--mesa-ink2)">{i.manifesto.body}</p>
+  <div class="wrap py-14 text-center sm:py-20">
+    <h2 class="disp reveal mx-auto max-w-[24ch] text-[clamp(32px,4.8vw,56px)] leading-[1.02]">
+      {halves.map((h) => <span class="block">{h.trim()}</span>)}
+    </h2>
   </div>
 </section>

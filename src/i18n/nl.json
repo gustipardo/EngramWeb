@@ -19,11 +19,9 @@
     "language": "Taal"
   },
   "hero": {
-    "kicker": "Een spraaktutor voor je flashcards · Android",
     "title": "Leer je flashcards hardop.",
-    "lede": "Engram leest je een kaart voor en luistert naar je antwoord. Zeg het op jouw manier: het controleert wat je bedoelt, niet de precieze woorden. Je telefoon kan in je zak blijven.",
+    "lede": "Engram leest je een kaart voor en luistert naar je antwoord. Het controleert wat je bedoelt, niet de precieze woorden.",
     "ctaPrimary": "Download Engram",
-    "hint": "Android 7 of nieuwer · Werkt met AnkiDroid, of op zichzelf",
     "ctaEarly": "Doe mee aan de test"
   },
   "demo": {
@@ -76,132 +74,51 @@
         "said": "In de lever."
       }
     ],
-    "steps": [
-      {
-        "name": "Vraag",
-        "say": "Het leest je de kaart voor, in de taal van de stapel."
-      },
-      {
-        "name": "Jij antwoordt",
-        "say": "Hardop, in je eigen woorden."
-      },
-      {
-        "name": "Beoordeling",
-        "say": "Een synoniem telt. Een ontbrekend feit niet."
-      },
-      {
-        "name": "Feedback",
-        "say": "Fout? Dan hoor je het antwoord en gaat de kaart terug in de stapel."
-      }
-    ],
-    "stepsLabel": "Stappen van een kaart",
     "listen": "Luister naar deze sessie",
     "mute": "Geluid uit"
   },
   "manifesto": {
-    "title": "Ken je hem, dan gaat hij weg. Mis je hem, dan komt hij terug.",
-    "body": "Een kaart die je goed hebt, gaat naar je stapel tot de volgende herhaling. Een kaart die je mist, gaat terug in het spel en komt in dezelfde sessie opnieuw langs."
+    "title": "Ken je hem, dan gaat hij weg. Mis je hem, dan komt hij terug."
   },
   "session": {
-    "eyebrow": "Spraakopdrachten",
-    "commandsTitle": "Praat ertegen als tegen een mens.",
-    "commandsLede": "Elke manier van zeggen werkt, in elke taal.",
+    "title": "Praat ertegen als tegen een mens.",
     "commands": [
-      {
-        "say": "Kun je dat herhalen?",
-        "does": "Hoor de vraag nog een keer."
-      },
-      {
-        "say": "Geef me een hint",
-        "does": "Een aanwijzing, zonder het antwoord."
-      },
-      {
-        "say": "Ik weet het niet",
-        "does": "Hoor het antwoord en ga verder."
-      },
-      {
-        "say": "Sla deze over",
-        "does": "Ga verder. De kaart komt later terug."
-      },
-      {
-        "say": "Ik had het goed",
-        "does": "Verander de beoordeling van de kaart die je net beantwoordde."
-      },
-      {
-        "say": "Archiveer deze kaart",
-        "does": "Hij komt niet meer langs tot je hem aanpast."
-      },
-      {
-        "say": "Laten we stoppen",
-        "does": "Beëindig de sessie met een korte samenvatting."
-      }
+      "Kun je dat herhalen?",
+      "Geef me een hint",
+      "Ik weet het niet",
+      "Sla deze over",
+      "Ik had het goed",
+      "Archiveer deze kaart",
+      "Laten we stoppen"
     ]
   },
   "decks": {
-    "eyebrow": "Stapels",
     "title": "Neem je stapels mee, of maak nieuwe.",
-    "lede": "Engram overhoort elke stapel die je kiest. Je hebt geen AnkiDroid nodig om te beginnen.",
     "items": [
+      "Je AnkiDroid-stapels",
+      "Stapels die je in Engram maakt",
+      "Stapels uit je aantekeningen"
+    ],
+    "rows": [
       {
-        "title": "Je AnkiDroid-stapels",
-        "body": "Engram leest ze via de officiële API van AnkiDroid en schrijft elke beoordeling terug als Good of Again, alsof je zelf had getikt. Je kaarten, notitietypes en stapelopties blijven zoals ze zijn."
+        "name": "Farmacologie",
+        "due": 31
       },
       {
-        "title": "Stapels die je in Engram maakt",
-        "body": "Geen AnkiDroid? Maak stapels direct in de app en voeg kaarten met de hand toe. Een ingebouwde planner brengt elke kaart terug wanneer hij aan de beurt is."
+        "name": "Japans basis",
+        "due": 12
       },
       {
-        "title": "Stapels uit je aantekeningen",
-        "body": "Zeg wat je wilt leren, of voeg aantekeningen toe: PDF, slides, Word-bestanden of foto's. Musgo stelt een paar vragen, schrijft de kaarten en stelt de tutor in. Je controleert elke kaart voordat je opslaat."
+        "name": "AWS SAA",
+        "due": 7
       }
     ],
-    "aiPrompt": "Wat wil je leren?",
-    "aiExamples": [
-      "Spaanse werkwoorden voor een reis naar Mexico",
-      "AWS Solutions Architect-examen over 3 weken",
-      "Sollicitatieantwoorden in het Engels oefenen"
-    ],
-    "aiAttach": "aantekeningen.pdf",
-    "list": {
-      "cols": [
-        "nieuw",
-        "leren",
-        "herh."
-      ],
-      "rows": [
-        {
-          "name": "Farmacologie",
-          "n": 20,
-          "l": 4,
-          "d": 31
-        },
-        {
-          "name": "Japans basis",
-          "n": 10,
-          "l": 0,
-          "d": 12
-        },
-        {
-          "name": "AWS SAA",
-          "n": 0,
-          "l": 2,
-          "d": 7
-        }
-      ]
-    },
-    "cardSample": {
-      "front": "Mitochondriën",
-      "back": "Waar de cel het grootste deel van haar energie maakt",
-      "newCard": "Nieuwe kaart"
-    }
+    "cardFront": "Mitochondriën",
+    "aiExample": "AWS Solutions Architect-examen over 3 weken"
   },
   "musgo": {
-    "eyebrow": "Musgo",
     "title": "Maak kennis met Musgo.",
-    "body": [
-      "Musgo is een rustige pad. Hij deelt de kaarten, schrijft de stapels die je vraagt en regelt aan het eind van de sessie wanneer elke kaart terugkomt.",
-      "Als je wilt, herinnert hij je eraan om te leren: hooguit één keer per dag, en alleen als er kaarten klaarliggen. Sla je een dag over, dan gaat er niets stuk."
-    ],
+    "body": "Als je wilt, herinnert hij je eraan om te leren: hooguit één keer per dag, en alleen als er kaarten klaarliggen.",
     "tap": "Zeg hallo tegen Musgo",
     "recapLabel": "Sessie voltooid",
     "recapKnown": "6 gekend",
@@ -210,54 +127,34 @@
       "3 over 4 dagen",
       "1 over 12 dagen"
     ],
-    "recapBubble": "Klaar. Er komen er morgen 2 terug.",
     "modesTitle": "Dag of nacht.",
     "modes": {
-      "day": {
-        "name": "Dag"
-      },
-      "night": {
-        "name": "Nacht"
-      },
-      "system": {
-        "name": "Systeem",
-        "sub": "Volgt je telefoon"
-      }
+      "day": "Dag",
+      "night": "Nacht",
+      "system": "Systeem"
     }
   },
   "details": {
-    "eyebrow": "Details",
-    "title": "Goed om te weten.",
     "items": [
-      {
-        "title": "Elk vak, elke taal",
-        "body": "Geneeskunde, code, talen, recht, cloudcertificeringen. Stel per stapel de taal van de tutor in: Spaanse kaarten in het Spaans, Japanse kaarten in het Japans."
-      },
-      {
-        "title": "Beoordeling in jouw handen",
-        "body": "Kern, Standaard of Precies, per stapel. Voeg je eigen instructies voor de tutor toe, zoals \"wees streng met vaktermen\"."
-      },
-      {
-        "title": "Scherm uit, handen vrij",
-        "body": "De sessie loopt door met het scherm uit: tijdens een wandeling, de afwas of in de sportschool. Nooit tijdens het rijden."
-      },
-      {
-        "title": "We bewaren je stem niet",
-        "body": "Elk antwoord gaat via onze server naar ElevenLabs (Scribe), of als terugval naar OpenAI, om het uit te schrijven; onze server bewaart het niet, behalve in de gesloten bèta: met voorafgaande melding, verwijderd na 30 dagen. De stem van de tutor is een ElevenLabs-opname gemaakt van de tekst van de kaart."
-      }
+      "Elk vak, elke taal",
+      "Beoordeling in jouw handen",
+      "Scherm uit, handen vrij"
+    ],
+    "strictness": [
+      "Kern",
+      "Standaard",
+      "Precies"
     ]
   },
   "pricing": {
-    "eyebrow": "Prijzen",
     "title": "Eén tegoed aan minuten per maand.",
-    "lede": "Leren en stapels maken met AI gebruiken hetzelfde tegoed aan minuten. Gepauzeerde tijd telt niet mee.",
+    "lede": "Leren en stapels maken met AI gebruiken hetzelfde tegoed aan minuten.",
     "free": {
       "label": "Gratis",
       "amount": "300",
       "unit": "minuten per maand",
       "features": [
         "1 door AI geschreven stapel per maand",
-        "Al je stapels: AnkiDroid en Engram",
         "Geen creditcard. Inloggen met Google"
       ]
     },
@@ -268,7 +165,6 @@
       "price": "Prijs volgt bij de lancering op Google Play",
       "features": [
         "30 door AI geschreven stapels per maand",
-        "Al je stapels: AnkiDroid en Engram",
         "Opzeggen via Google Play"
       ]
     },
@@ -291,12 +187,8 @@
         "answer": "Zeg \"Ik had het goed\" en de kaart die je net beantwoordde wordt als juist gemarkeerd. \"Dat was fout\" werkt andersom."
       },
       {
-        "question": "Verstoort het mijn herhaalschema?",
-        "answer": "Nee. Een beoordeling van Engram is een gewone herhaling, en je planner verwerkt die zoals elke andere."
-      },
-      {
         "question": "Waar gaat mijn stem heen?",
-        "answer": "Als je klaar bent met antwoorden, gaat de opname van je antwoord via onze server naar ElevenLabs (Scribe), of als terugval naar OpenAI, om het uit te schrijven. De tekst gaat naar TypeSafe (Jev), dat het beoordeelt. Onze server slaat je audio niet op, behalve in de gesloten bèta: met voorafgaande melding, verwijderd na 30 dagen. De stem van de tutor is niet de jouwe: het zijn fragmenten die ElevenLabs opneemt van de tekst van elke kaart."
+        "answer": "De opname van je antwoord gaat via onze server naar Google Gemini, dat het beoordeelt. We bewaren de opname niet, behalve in de gesloten test: met voorafgaande melding, verwijderd na 30 dagen."
       },
       {
         "question": "Werkt het offline?",
@@ -322,13 +214,10 @@
     "button": "Download via Google Play",
     "buttonEarly": "Doe mee aan de testgroep",
     "mailSubject": "Engram-testgroep",
-    "hint": "Android 7 of nieuwer",
-    "hintEarly": "Opent een e-mail aan support@engramcards.com · Android 7 of nieuwer"
+    "hint": "Android 7 of nieuwer"
   },
   "footer": {
-    "tagline": "Engram · Flashcards als gesprek. Een spraaktutor voor je flashcards.",
     "builtBy": "Gemaakt door Tobías Pardo · UTN Facultad Regional Delta",
-    "product": "Product",
     "legal": "Juridisch",
     "links": {
       "privacy": "Privacy",

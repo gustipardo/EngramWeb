@@ -19,38 +19,23 @@ const enAttrs = f.legalInEnglish ? { hreflang: 'en' } : {};
 ---
 
 <footer class="rule-t py-14">
-  <div class="wrap grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
-    <div>
+  <div class="wrap">
+    <div class="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
       <div class="flex items-center gap-2.5">
         <PixelLogo n={24} width={26} />
         <span class="wordmark text-[21px] leading-none">Engram</span>
       </div>
-      <p class="mt-4 max-w-sm text-[14.5px] leading-relaxed" style="color:var(--mesa-ink2)">{f.tagline}</p>
-      <p class="mt-3 font-mono text-[12px]" style="color:var(--mesa-ink3)">{f.builtBy}</p>
+      <nav aria-label={f.legal}>
+        <ul class="flex flex-wrap gap-x-7 gap-y-3 text-[16px]">
+          <li><a class="foot-link" href={`${base}/privacy`} {...enAttrs}>{f.links.privacy}{inEn}</a></li>
+          <li><a class="foot-link" href={`${base}/terms`} {...enAttrs}>{f.links.terms}{inEn}</a></li>
+          <li><a class="foot-link" href={`${base}/delete-account`} {...enAttrs}>{f.links.deleteAccount}{inEn}</a></li>
+          <li><a class="foot-link" href={`mailto:${SUPPORT_EMAIL}`}>{f.links.contact}</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav aria-labelledby="foot-product">
-      <h2 id="foot-product" class="kicker">{f.product}</h2>
-      <ul class="mt-4 grid gap-2 text-[14.5px]">
-        <li><a class="foot-link" href="#demo">{i.nav.session}</a></li>
-        <li><a class="foot-link" href="#decks">{i.nav.decks}</a></li>
-        <li><a class="foot-link" href="#musgo">{i.nav.musgo}</a></li>
-        <li><a class="foot-link" href="#pricing">{i.nav.pricing}</a></li>
-        <li><a class="foot-link" href="#faq">{i.nav.faq}</a></li>
-      </ul>
-    </nav>
-    <nav aria-labelledby="foot-legal">
-      <h2 id="foot-legal" class="kicker">{f.legal}</h2>
-      <ul class="mt-4 grid gap-2 text-[14.5px]">
-        <li><a class="foot-link" href={`${base}/privacy`} {...enAttrs}>{f.links.privacy}{inEn}</a></li>
-        <li><a class="foot-link" href={`${base}/terms`} {...enAttrs}>{f.links.terms}{inEn}</a></li>
-        <li><a class="foot-link" href={`${base}/delete-account`} {...enAttrs}>{f.links.deleteAccount}{inEn}</a></li>
-        <li><a class="foot-link" href={`mailto:${SUPPORT_EMAIL}`}>{f.links.contact}</a></li>
-      </ul>
-    </nav>
-  </div>
-  <div class="wrap mt-12">
-    <div class="rule-t grid gap-2 pt-6 font-mono text-[11.5px] leading-relaxed" style="color:var(--mesa-ink3)">
-      <p>&copy; {year} {f.copyright}</p>
+    <div class="mt-8 grid gap-1 text-[15px] leading-relaxed" style="color:var(--mesa-ink2)">
+      <p>&copy; {year} {f.copyright}. {f.builtBy}</p>
       <p>{f.trademark}</p>
     </div>
   </div>

@@ -23,6 +23,6 @@ const href = getEngramHref(i.mailSubject);
       <PxIcon name={PLAY_URL ? 'down' : 'mail'} />
       {PLAY_URL ? i.button : i.buttonEarly}
     </a>
-    <p class="reveal mt-5 font-mono text-[12px]" style="color:var(--mesa-on-felt2)">{PLAY_URL ? i.hint : i.hintEarly}</p>
+    {PLAY_URL && <p class="reveal mt-5 text-[16px]" style="color:var(--mesa-on-felt2)">{i.hint}</p>}
   </div>
 </section>

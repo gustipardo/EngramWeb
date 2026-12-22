@@ -18,21 +18,21 @@ const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
 
 <section id="pricing" class="scroll-mt-16 rule-t py-16 sm:py-24" aria-labelledby="pricing-h">
   <div class="wrap">
-    <SectionHead id="pricing-h" eyebrow={p.eyebrow} title={p.title} lede={p.lede} />
+    <SectionHead id="pricing-h" title={p.title} lede={p.lede} />
 
     <div class="mt-12 grid gap-5 md:grid-cols-2">
       <article class="reveal drop">
         <div class="panel plan">
-          <p class="kicker">{p.free.label}</p>
-          <p class="mt-5 flex items-baseline gap-3">
+          <p class="text-[21px] font-semibold">{p.free.label}</p>
+          <p class="mt-5 flex flex-wrap items-baseline gap-x-3">
             <span class="disp amount">{p.free.amount}</span>
-            <span class="text-[16px] font-medium" style="color:var(--mesa-ink2)">{p.free.unit}</span>
+            <span class="text-[18px] font-medium" style="color:var(--mesa-ink2)">{p.free.unit}</span>
           </p>
           <ul class="mt-7 grid gap-3">
             {
               p.free.features.map((f) => (
-                <li class="flex items-start gap-3 text-[15.5px]">
-                  <PxIcon name="check" size={14} class="mt-1.5 text-[color:var(--mesa-due)]" />
+                <li class="flex items-start gap-3 text-[17px]">
+                  <PxIcon name="check" size={14} class="mt-[7px] text-[color:var(--mesa-due)]" />
                   <span>{f}</span>
                 </li>
               ))
@@ -45,16 +45,16 @@ const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
 
       <article class="reveal" style="transition-delay:80ms">
         <div class="mat plan nt drop-lg">
-          <p class="kicker">{p.pro.label}</p>
-          <p class="mt-5 flex items-baseline gap-3">
+          <p class="text-[21px] font-semibold">{p.pro.label}</p>
+          <p class="mt-5 flex flex-wrap items-baseline gap-x-3">
             <span class="disp amount">{p.pro.amount}</span>
-            <span class="text-[16px] font-medium" style="color:var(--mesa-on-felt2)">{p.pro.unit}</span>
+            <span class="text-[18px] font-medium" style="color:var(--mesa-on-felt2)">{p.pro.unit}</span>
           </p>
           <ul class="mt-7 grid gap-3">
             {
               p.pro.features.map((f) => (
-                <li class="flex items-start gap-3 text-[15.5px]">
-                  <PxIcon name="check" size={14} class="mt-1.5 text-[color:var(--mesa-back)]" />
+                <li class="flex items-start gap-3 text-[17px]">
+                  <PxIcon name="check" size={14} class="mt-[7px] text-[color:var(--mesa-back)]" />
                   <span>{f}</span>
                 </li>
               ))
@@ -66,7 +66,7 @@ const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
       </article>
     </div>
 
-    {!PLAY_URL && <p class="reveal mx-auto mt-10 max-w-2xl text-center font-mono text-[12.5px] leading-relaxed" style="color:var(--mesa-ink3)">{p.note}</p>}
+    {!PLAY_URL && <p class="reveal mx-auto mt-10 max-w-2xl text-center text-[18px] font-medium">{p.note}</p>}
   </div>
 </section>
 
@@ -91,7 +91,7 @@ const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
     min-height: 46px;
     border-radius: var(--cafe-radius-button);
     border: 1px dashed var(--mesa-on-felt2);
-    font: 500 14px var(--ui);
+    font: 500 16px var(--ui);
     color: var(--mesa-on-felt2);
     text-align: center;
     padding: 8px 12px;

@@ -3,7 +3,7 @@
  * browser. The tutor reads the card; the visitor answers out loud or types; the cloud
  * function `webDemo` grades it with the app's rules; the sticker peels off, the card is
  * stamped GOOD / AGAIN and a miss is read back. A hint, a repeat and "I don't know" work
- * by voice, like in the app.
+ * by voice, like in the app, or with their buttons (no call to the grader).
  *
  * The first answer needs a tap on the microphone. After one spoken answer the next cards
  * open it on their own, so the rest is hands-free. `turn` numbers every change of card:
@@ -145,7 +145,7 @@ export function runTry(root: HTMLElement) {
     score: $("[data-score]"),
   };
   const segs = Array.from($("[data-segs]").children);
-  const topics = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-try-topics] [data-topic]"));
+  const topics = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-topic]"));
 
   const audio = new TryAudio();
   const tape = new LiveTape($<HTMLCanvasElement>("[data-tape]"), () => audio.level());
@@ -292,9 +292,15 @@ export function runTry(root: HTMLElement) {
     if (mine !== turn) return;
     busy(false);
     tape.frozen = false;
-    el.input.value = "";
+    return act(ruling.verdict, ruling.issue);
+  }
+
+  /** What follows a verdict, whether the grader gave it or one of the three buttons did. */
+  async function act(verdict: Verdict, issue = "") {
+    const mine = turn;
     const c = card();
-    switch (ruling.verdict) {
+    el.input.value = "";
+    switch (verdict) {
       case "repeat":
         say("asking");
         await speak(`${c.id}-q`);
@@ -318,7 +324,7 @@ export function runTry(root: HTMLElement) {
         await speak(line("skip", 1));
         return mine === turn ? advance() : undefined;
       default:
-        return feedback(ruling.verdict, ruling.issue);
+        return feedback(verdict, issue);
     }
   }
 
@@ -383,20 +389,38 @@ export function runTry(root: HTMLElement) {
   }
 
   /* ---- controls ---- */
-  $("[data-start]").addEventListener("click", start);
-  $("[data-again]").addEventListener("click", start);
+  topics.forEach((b) =>
+    b.addEventListener("click", () => {
+      topic = b.dataset.topic!;
+      start();
+      el.mic.focus({ preventScroll: true });
+    }),
+  );
+  /** Back to the three decks. */
+  function choose() {
+    hush();
+    busy(false);
+    setState("intro");
+    topics.find((b) => b.dataset.topic === topic)!.focus({ preventScroll: true });
+  }
+  $("[data-back]").addEventListener("click", choose);
+  $("[data-again]").addEventListener("click", choose);
+  root.querySelectorAll<HTMLButtonElement>("[data-ask]").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (root.hasAttribute("data-busy")) return;
+      const talking = handsFree;
+      hush();
+      handsFree = talking; // asking by hand doesn't end a spoken session
+      claimSound();
+      audio.unlock();
+      void act(b.dataset.ask as Verdict);
+    }),
+  );
   el.next.addEventListener("click", () => {
     claimSound();
     audio.unlock();
     advance();
   });
-  topics.forEach((b) =>
-    b.addEventListener("click", () => {
-      topic = b.dataset.topic!;
-      topics.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      if (state !== "intro") start();
-    }),
-  );
   el.mic.addEventListener("click", () => {
     if (root.hasAttribute("data-busy")) return;
     if (root.hasAttribute("data-listening")) return audio.finishAnswer();
@@ -411,21 +435,13 @@ export function runTry(root: HTMLElement) {
     e.preventDefault();
     const text = el.input.value.trim();
     if (!text || root.hasAttribute("data-busy")) return;
-    turn++;
-    audio.stop();
-    listening(false);
-    tape.who = null;
-    handsFree = false;
+    hush();
     void check({ text });
   });
   // someone who starts typing is not talking: close the microphone
   el.input.addEventListener("input", () => {
     if (!root.hasAttribute("data-listening")) return;
-    turn++;
-    audio.stop();
-    listening(false);
-    tape.who = null;
-    handsFree = false;
+    hush();
     say("ready");
   });
   el.sound.addEventListener("click", () => {
@@ -436,15 +452,20 @@ export function runTry(root: HTMLElement) {
     el.sound.title = label;
     if (audio.muted && tape.who === "t") audio.stop();
   });
-  /** Closes the microphone and hushes the tutor; the card waits. */
-  function quiet() {
-    if (state === "intro" || state === "end") return;
-    handsFree = false;
-    if (root.hasAttribute("data-busy")) return;
+  /** Closes the microphone, cuts the tutor and drops whatever was under way. */
+  function hush() {
     turn++;
     audio.stop();
     listening(false);
     tape.who = null;
+    handsFree = false;
+  }
+  /** Leaving the page or another demo sounding: the card waits. */
+  function quiet() {
+    if (state === "intro" || state === "end") return;
+    handsFree = false;
+    if (root.hasAttribute("data-busy")) return;
+    hush();
     if (state === "answer") say("ready");
     else peel(1);
   }

@@ -19,11 +19,9 @@
     "language": "Language"
   },
   "hero": {
-    "kicker": "A voice tutor for your flashcards · Android",
     "title": "Study your flashcards out loud.",
-    "lede": "Engram reads you a card and listens to your answer. Say it your way: it checks what you meant, not the exact words. Your phone can stay in your pocket.",
+    "lede": "Engram reads you a card and listens to your answer. It checks what you meant, not the exact words.",
     "ctaPrimary": "Get Engram",
-    "hint": "Android 7 or newer · Works with AnkiDroid, or on its own",
     "ctaEarly": "Join the test"
   },
   "demo": {
@@ -76,132 +74,51 @@
         "said": "In the liver."
       }
     ],
-    "steps": [
-      {
-        "name": "Question",
-        "say": "It reads you the card, in the deck's language."
-      },
-      {
-        "name": "You answer",
-        "say": "Out loud, in your own words."
-      },
-      {
-        "name": "Grading",
-        "say": "A synonym counts. A missing fact doesn't."
-      },
-      {
-        "name": "Feedback",
-        "say": "Miss it and you hear the answer; the card goes back into the deck."
-      }
-    ],
-    "stepsLabel": "Steps of a card",
     "listen": "Hear this session",
     "mute": "Mute"
   },
   "manifesto": {
-    "title": "Know it and it goes. Miss it and it comes back.",
-    "body": "A card you get right goes to your pile until its next review. A card you miss goes back into the deck and comes up again in the same session."
+    "title": "Know it and it goes. Miss it and it comes back."
   },
   "session": {
-    "eyebrow": "Voice commands",
-    "commandsTitle": "Talk to it like a person.",
-    "commandsLede": "Any way of saying it works, in any language.",
+    "title": "Talk to it like a person.",
     "commands": [
-      {
-        "say": "Can you repeat that?",
-        "does": "Hear the question again."
-      },
-      {
-        "say": "Give me a hint",
-        "does": "A clue, without the answer."
-      },
-      {
-        "say": "I don't know",
-        "does": "Hear the answer and move on."
-      },
-      {
-        "say": "Skip this one",
-        "does": "Move on. The card comes back later."
-      },
-      {
-        "say": "I was right",
-        "does": "Change the grade of the card you just answered."
-      },
-      {
-        "say": "Archive this card",
-        "does": "It stops coming up until you fix it."
-      },
-      {
-        "say": "Let's stop here",
-        "does": "End the session with a short summary."
-      }
+      "Can you repeat that?",
+      "Give me a hint",
+      "I don't know",
+      "Skip this one",
+      "I was right",
+      "Archive this card",
+      "Let's stop here"
     ]
   },
   "decks": {
-    "eyebrow": "Decks",
     "title": "Bring your decks, or make new ones.",
-    "lede": "Engram studies any deck you point it at. You don't need AnkiDroid to start.",
     "items": [
+      "Your AnkiDroid decks",
+      "Decks you make in Engram",
+      "Decks written from your notes"
+    ],
+    "rows": [
       {
-        "title": "Your AnkiDroid decks",
-        "body": "Engram reads them through AnkiDroid's official API and writes each grade back as Good or Again, as if you had tapped it. Your cards, note types and deck options stay as they are."
+        "name": "Pharmacology",
+        "due": 31
       },
       {
-        "title": "Decks you make in Engram",
-        "body": "No AnkiDroid? Make decks right in the app and add cards by hand. A built-in scheduler brings each card back when it's due."
+        "name": "Japanese core",
+        "due": 12
       },
       {
-        "title": "Decks written from your notes",
-        "body": "Say what you want to learn, or attach notes: PDF, slides, Word files or photos. Musgo asks a few questions, writes the cards and sets up the tutor. You check every card before saving."
+        "name": "AWS SAA",
+        "due": 7
       }
     ],
-    "aiPrompt": "What do you want to study?",
-    "aiExamples": [
-      "Spanish verbs for a trip to Mexico",
-      "AWS Solutions Architect exam in 3 weeks",
-      "Practise job interview answers in English"
-    ],
-    "aiAttach": "notes.pdf",
-    "list": {
-      "cols": [
-        "new",
-        "learn",
-        "due"
-      ],
-      "rows": [
-        {
-          "name": "Pharmacology",
-          "n": 20,
-          "l": 4,
-          "d": 31
-        },
-        {
-          "name": "Japanese core",
-          "n": 10,
-          "l": 0,
-          "d": 12
-        },
-        {
-          "name": "AWS SAA",
-          "n": 0,
-          "l": 2,
-          "d": 7
-        }
-      ]
-    },
-    "cardSample": {
-      "front": "Mitochondria",
-      "back": "Where the cell makes most of its energy",
-      "newCard": "New card"
-    }
+    "cardFront": "Mitochondria",
+    "aiExample": "AWS Solutions Architect exam in 3 weeks"
   },
   "musgo": {
-    "eyebrow": "Musgo",
     "title": "Meet Musgo.",
-    "body": [
-      "Musgo is a calm toad. He deals the cards, writes the decks you ask for, and when the session ends he sorts out when each card comes back.",
-      "If you want, he reminds you to study: once a day at most, and only when cards are waiting. Skip a day and nothing breaks."
-    ],
+    "body": "If you want, he reminds you to study: once a day at most, and only when cards are waiting.",
     "tap": "Say hi to Musgo",
     "recapLabel": "Session complete",
     "recapKnown": "6 known",
@@ -210,54 +127,34 @@
       "3 in 4 days",
       "1 in 12 days"
     ],
-    "recapBubble": "Done. 2 come back tomorrow.",
     "modesTitle": "Day or night.",
     "modes": {
-      "day": {
-        "name": "Day"
-      },
-      "night": {
-        "name": "Night"
-      },
-      "system": {
-        "name": "System",
-        "sub": "Follows your phone"
-      }
+      "day": "Day",
+      "night": "Night",
+      "system": "System"
     }
   },
   "details": {
-    "eyebrow": "Details",
-    "title": "Good to know.",
     "items": [
-      {
-        "title": "Any subject, any language",
-        "body": "Medicine, code, languages, law, cloud certifications. Set the tutor's language per deck: Spanish cards in Spanish, Japanese cards in Japanese."
-      },
-      {
-        "title": "Grading you control",
-        "body": "Gist, Standard or Precise, per deck. Add your own instructions for the tutor, like \"be strict with technical terms\"."
-      },
-      {
-        "title": "Screen off, hands free",
-        "body": "The session keeps going with the screen off: on a walk, doing the dishes, at the gym. Never while driving."
-      },
-      {
-        "title": "We don't keep your voice",
-        "body": "Each answer goes through our server to ElevenLabs (Scribe), or to OpenAI as a fallback, to transcribe it; our server does not keep it, except in the closed beta: with notice first, deleted after 30 days. The tutor's voice is an ElevenLabs recording made from the card's text."
-      }
+      "Any subject, any language",
+      "Grading you control",
+      "Screen off, hands free"
+    ],
+    "strictness": [
+      "Gist",
+      "Standard",
+      "Precise"
     ]
   },
   "pricing": {
-    "eyebrow": "Pricing",
     "title": "One balance of minutes a month.",
-    "lede": "Studying and creating decks with AI draw on the same balance of minutes. Paused time doesn't count.",
+    "lede": "Studying and creating decks with AI draw on the same balance of minutes.",
     "free": {
       "label": "Free",
       "amount": "300",
       "unit": "minutes a month",
       "features": [
         "1 AI-written deck a month",
-        "All your decks: AnkiDroid and Engram",
         "No credit card. Sign in with Google"
       ]
     },
@@ -268,7 +165,6 @@
       "price": "Price set at the Google Play launch",
       "features": [
         "30 AI-written decks a month",
-        "All your decks: AnkiDroid and Engram",
         "Cancel from Google Play"
       ]
     },
@@ -291,12 +187,8 @@
         "answer": "Say \"I was right\" and the card you just answered is marked correct. \"That was wrong\" works the other way."
       },
       {
-        "question": "Does it mess up my review schedule?",
-        "answer": "No. A grade from Engram is an ordinary review, and your scheduler handles it like any other."
-      },
-      {
         "question": "Where does my voice go?",
-        "answer": "When you finish answering, the recording of your answer goes through our server to ElevenLabs (Scribe), or to OpenAI as a fallback, to transcribe it. The text goes to TypeSafe (Jev), which grades it. Our server does not store your audio, except in the closed beta: with notice first, deleted after 30 days. The tutor's voice is not yours: it is clips ElevenLabs records from the text of each card."
+        "answer": "The recording of your answer goes through our server to Google Gemini, which grades it. We don't keep it, except in the closed test: with notice first, deleted after 30 days."
       },
       {
         "question": "Does it work offline?",
@@ -322,13 +214,10 @@
     "button": "Get it on Google Play",
     "buttonEarly": "Join the test group",
     "mailSubject": "Engram test group",
-    "hint": "Android 7 or newer",
-    "hintEarly": "Opens an email to support@engramcards.com · Android 7 or newer"
+    "hint": "Android 7 or newer"
   },
   "footer": {
-    "tagline": "Engram · Conversational Flashcards. A voice tutor for your flashcards.",
     "builtBy": "Built by Tobías Pardo · UTN Facultad Regional Delta",
-    "product": "Product",
     "legal": "Legal",
     "links": {
       "privacy": "Privacy",

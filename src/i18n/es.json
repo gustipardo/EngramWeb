@@ -19,11 +19,9 @@
     "language": "Idioma"
   },
   "hero": {
-    "kicker": "Tutor de voz para tus flashcards · Android",
     "title": "Estudiá tus tarjetas en voz alta.",
-    "lede": "Engram te lee una tarjeta y escucha tu respuesta. Decila a tu manera: evalúa lo que quisiste decir, no las palabras exactas. El teléfono puede quedarse en el bolsillo.",
+    "lede": "Engram te lee una tarjeta y escucha tu respuesta. Evalúa lo que quisiste decir, no las palabras exactas.",
     "ctaPrimary": "Conseguí Engram",
-    "hint": "Android 7 o superior · Funciona con AnkiDroid o por su cuenta",
     "ctaEarly": "Sumate a la prueba"
   },
   "demo": {
@@ -76,132 +74,51 @@
         "said": "En el hígado."
       }
     ],
-    "steps": [
-      {
-        "name": "Pregunta",
-        "say": "Te lee la tarjeta, en el idioma del mazo."
-      },
-      {
-        "name": "Respondés",
-        "say": "En voz alta, con tus palabras."
-      },
-      {
-        "name": "Evalúa",
-        "say": "Un sinónimo vale. Que falte un dato, no."
-      },
-      {
-        "name": "Devolución",
-        "say": "Si fallaste, escuchás la respuesta y la tarjeta vuelve al mazo."
-      }
-    ],
-    "stepsLabel": "Pasos de una tarjeta",
     "listen": "Escuchar esta sesión",
     "mute": "Silenciar"
   },
   "manifesto": {
-    "title": "Las que sabés se van. Las que fallás vuelven.",
-    "body": "Una tarjeta bien respondida va a tu pila hasta su próximo repaso. Una errada vuelve al mazo y te toca de nuevo en la misma sesión."
+    "title": "Las que sabés se van. Las que fallás vuelven."
   },
   "session": {
-    "eyebrow": "Comandos de voz",
-    "commandsTitle": "Hablale como a una persona.",
-    "commandsLede": "Sirve cualquier forma de decirlo, en cualquier idioma.",
+    "title": "Hablale como a una persona.",
     "commands": [
-      {
-        "say": "¿Podés repetir?",
-        "does": "Escuchás la pregunta otra vez."
-      },
-      {
-        "say": "Dame una pista",
-        "does": "Una pista, sin la respuesta."
-      },
-      {
-        "say": "No sé",
-        "does": "Escuchás la respuesta y seguís."
-      },
-      {
-        "say": "Saltá esta",
-        "does": "Seguís. La tarjeta vuelve más tarde."
-      },
-      {
-        "say": "Estaba bien",
-        "does": "Cambia la nota de la tarjeta que acabás de responder."
-      },
-      {
-        "say": "Archivá esta tarjeta",
-        "does": "Deja de aparecer hasta que la corrijas."
-      },
-      {
-        "say": "Terminemos acá",
-        "does": "Termina la sesión con un resumen corto."
-      }
+      "¿Podés repetir?",
+      "Dame una pista",
+      "No sé",
+      "Saltá esta",
+      "Estaba bien",
+      "Archivá esta tarjeta",
+      "Terminemos acá"
     ]
   },
   "decks": {
-    "eyebrow": "Mazos",
     "title": "Traé tus mazos, o armá nuevos.",
-    "lede": "Engram estudia el mazo que le des. No necesitás AnkiDroid para empezar.",
     "items": [
+      "Tus mazos de AnkiDroid",
+      "Mazos que armás en Engram",
+      "Mazos escritos desde tus apuntes"
+    ],
+    "rows": [
       {
-        "title": "Tus mazos de AnkiDroid",
-        "body": "Engram los lee con la API oficial de AnkiDroid y guarda cada nota como Good o Again, igual que si la hubieras tocado vos. Tus tarjetas, tipos de nota y opciones de mazo quedan como están."
+        "name": "Farmacología",
+        "due": 31
       },
       {
-        "title": "Mazos que armás en Engram",
-        "body": "¿No usás AnkiDroid? Armá mazos en la app y cargá las tarjetas a mano. Un programador de repasos propio te trae cada tarjeta cuando le toca."
+        "name": "Japonés básico",
+        "due": 12
       },
       {
-        "title": "Mazos escritos desde tus apuntes",
-        "body": "Contá qué querés aprender o adjuntá tus apuntes: PDF, diapositivas, Word o fotos. Musgo te hace unas preguntas, escribe las tarjetas y prepara al tutor. Revisás cada tarjeta antes de guardar."
+        "name": "AWS SAA",
+        "due": 7
       }
     ],
-    "aiPrompt": "¿Qué querés estudiar?",
-    "aiExamples": [
-      "Verbos en español para un viaje a México",
-      "Examen AWS Solutions Architect en 3 semanas",
-      "Practicar respuestas de entrevista en inglés"
-    ],
-    "aiAttach": "apuntes.pdf",
-    "list": {
-      "cols": [
-        "nuevas",
-        "aprender",
-        "repaso"
-      ],
-      "rows": [
-        {
-          "name": "Farmacología",
-          "n": 20,
-          "l": 4,
-          "d": 31
-        },
-        {
-          "name": "Japonés básico",
-          "n": 10,
-          "l": 0,
-          "d": 12
-        },
-        {
-          "name": "AWS SAA",
-          "n": 0,
-          "l": 2,
-          "d": 7
-        }
-      ]
-    },
-    "cardSample": {
-      "front": "Mitocondria",
-      "back": "Donde la célula produce casi toda su energía",
-      "newCard": "Tarjeta nueva"
-    }
+    "cardFront": "Mitocondria",
+    "aiExample": "Examen AWS Solutions Architect en 3 semanas"
   },
   "musgo": {
-    "eyebrow": "Musgo",
     "title": "Te presentamos a Musgo.",
-    "body": [
-      "Musgo es un sapo tranquilo. Reparte las tarjetas, escribe los mazos que le pedís y, cuando termina la sesión, ordena cuándo vuelve cada una.",
-      "Si querés, te avisa para estudiar: como mucho una vez por día y solo cuando hay tarjetas esperando. Si salteás un día, no se rompe nada."
-    ],
+    "body": "Si querés, te avisa para estudiar: como mucho una vez por día y solo cuando hay tarjetas esperando.",
     "tap": "Saludá a Musgo",
     "recapLabel": "Sesión completada",
     "recapKnown": "6 sabidas",
@@ -210,54 +127,34 @@
       "3 en 4 días",
       "1 en 12 días"
     ],
-    "recapBubble": "Listo. 2 vuelven mañana.",
     "modesTitle": "De día o de noche.",
     "modes": {
-      "day": {
-        "name": "Día"
-      },
-      "night": {
-        "name": "Noche"
-      },
-      "system": {
-        "name": "Sistema",
-        "sub": "Sigue al teléfono"
-      }
+      "day": "Día",
+      "night": "Noche",
+      "system": "Sistema"
     }
   },
   "details": {
-    "eyebrow": "Detalles",
-    "title": "Lo que conviene saber.",
     "items": [
-      {
-        "title": "Cualquier tema, cualquier idioma",
-        "body": "Medicina, programación, idiomas, derecho, certificaciones cloud. Elegís el idioma del tutor por mazo: tarjetas en japonés, tutor en japonés."
-      },
-      {
-        "title": "Vos decidís qué tan estricto es",
-        "body": "Idea general, estándar o preciso, por mazo. Y le podés dar instrucciones propias al tutor, como \"sé estricto con los términos técnicos\"."
-      },
-      {
-        "title": "Pantalla apagada, manos libres",
-        "body": "La sesión sigue con la pantalla apagada: caminando, lavando los platos, en el gimnasio. Nunca manejando."
-      },
-      {
-        "title": "No guardamos tu voz",
-        "body": "Cada respuesta pasa por nuestro servidor a ElevenLabs (Scribe), o a OpenAI como respaldo, para transcribirla; nuestro servidor no la guarda, salvo en la prueba beta cerrada: con aviso previo, se borra a los 30 días. La voz del tutor es una grabación de ElevenLabs hecha a partir del texto de la tarjeta."
-      }
+      "Cualquier tema, cualquier idioma",
+      "Vos decidís qué tan estricto es",
+      "Pantalla apagada, manos libres"
+    ],
+    "strictness": [
+      "La idea",
+      "Estándar",
+      "Preciso"
     ]
   },
   "pricing": {
-    "eyebrow": "Precio",
     "title": "Un saldo de minutos por mes.",
-    "lede": "Estudiar y crear mazos con IA gastan del mismo saldo de minutos. El tiempo en pausa no cuenta.",
+    "lede": "Estudiar y crear mazos con IA gastan del mismo saldo de minutos.",
     "free": {
       "label": "Gratis",
       "amount": "300",
       "unit": "minutos por mes",
       "features": [
         "1 mazo escrito con IA por mes",
-        "Todos tus mazos: AnkiDroid y Engram",
         "Sin tarjeta de crédito. Entrás con Google"
       ]
     },
@@ -268,7 +165,6 @@
       "price": "Precio al lanzar en Google Play",
       "features": [
         "30 mazos escritos con IA por mes",
-        "Todos tus mazos: AnkiDroid y Engram",
         "Se cancela desde Google Play"
       ]
     },
@@ -291,12 +187,8 @@
         "answer": "Decí \"Estaba bien\" y la tarjeta que acabás de responder queda como correcta. \"Estaba mal\" hace lo contrario."
       },
       {
-        "question": "¿Se rompe la programación de mis repasos?",
-        "answer": "No. Una nota de Engram es un repaso común, y tu programador lo procesa como cualquier otro."
-      },
-      {
         "question": "¿Adónde va mi voz?",
-        "answer": "Cuando terminás de responder, la grabación de tu respuesta pasa por nuestro servidor a ElevenLabs (Scribe), o a OpenAI como respaldo, para transcribirla. El texto va a TypeSafe (Jev), que la evalúa. Nuestro servidor no guarda tu audio, salvo en la prueba beta cerrada: con aviso previo y borrado a los 30 días. La voz del tutor no es la tuya: son clips que ElevenLabs graba a partir del texto de cada tarjeta."
+        "answer": "La grabación de tu respuesta pasa por nuestro servidor a Google Gemini, que la evalúa. No la guardamos, salvo en la prueba cerrada: con aviso previo y borrado a los 30 días."
       },
       {
         "question": "¿Funciona sin internet?",
@@ -322,13 +214,10 @@
     "button": "Descargalo en Google Play",
     "buttonEarly": "Sumate al grupo de prueba",
     "mailSubject": "Grupo de prueba de Engram",
-    "hint": "Android 7 o superior",
-    "hintEarly": "Abre un mail a support@engramcards.com · Android 7 o superior"
+    "hint": "Android 7 o superior"
   },
   "footer": {
-    "tagline": "Engram · Flashcards Conversacionales. Un tutor de voz para tus tarjetas.",
     "builtBy": "Hecho por Tobías Pardo · UTN Facultad Regional Delta",
-    "product": "Producto",
     "legal": "Legal",
     "links": {
       "privacy": "Privacidad",

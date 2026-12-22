@@ -9,10 +9,7 @@ import type { Locale } from './index';
 const es = {
   hero: 'Probar con tu voz',
   title: 'Probalo con tu voz.',
-  lede: 'Tres tarjetas, acá mismo. Respondé como te salga.',
-  topicsLabel: 'Tema',
   topics: { medicine: 'Medicina', languages: 'Inglés', world: 'Cultura general' },
-  start: 'Empezar',
   answer: 'Respuesta',
   sticker: 'Decí tu respuesta',
   hint: 'Pista',
@@ -39,21 +36,17 @@ const es = {
     rate_limited: 'Muchas respuestas seguidas. Esperá unos minutos.',
     daily_limit: 'La demo llegó a su límite de hoy. Mañana vuelve.',
   },
-  commands: 'También entiende «una pista», «repetí» y «no sé».',
   end: 'Ahora con tus tarjetas.',
+  back: 'Elegir otro mazo',
+  ask: { hint: 'Una pista', repeat: 'Repetí', no_answer: 'No sé' },
   again: 'Otra vez',
   scoreLabel: 'Respuestas correctas',
-  privacy: 'Google Gemini corrige tu voz y TypeSafe lo que escribas. No guardamos tus respuestas.',
-  privacyLink: 'Privacidad',
 };
 
 const en: typeof es = {
   hero: 'Try it with your voice',
   title: 'Try it with your voice.',
-  lede: 'Three cards, right here. Answer in your own words.',
-  topicsLabel: 'Topic',
   topics: { medicine: 'Medicine', languages: 'Spanish', world: 'General knowledge' },
-  start: 'Start',
   answer: 'Answer',
   sticker: 'Say your answer',
   hint: 'Hint',
@@ -80,12 +73,11 @@ const en: typeof es = {
     rate_limited: 'Too many answers in a row. Wait a few minutes.',
     daily_limit: "The demo has reached today's limit. It's back tomorrow.",
   },
-  commands: 'It also understands “a hint”, “repeat” and “I don\'t know”.',
   end: 'Now with your own cards.',
+  back: 'Choose another deck',
+  ask: { hint: 'A hint', repeat: 'Repeat', no_answer: "I don't know" },
   again: 'Again',
   scoreLabel: 'Right answers',
-  privacy: "Google Gemini checks your voice, TypeSafe what you type. We don't keep your answers.",
-  privacyLink: 'Privacy',
 };
 
 export type TryCopy = typeof es;

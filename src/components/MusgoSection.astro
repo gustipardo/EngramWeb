@@ -22,7 +22,7 @@ const rows = i.recapRows.map((r) => {
     <div class="reveal order-2 lg:order-1">
       <!-- the end of a session, as the app's recap shows it -->
       <div class="mat recap nt drop-lg">
-        <p class="kicker">{i.recapLabel}</p>
+        <p class="text-[17px] font-medium" style="color:var(--mesa-on-felt2)">{i.recapLabel}</p>
         <p class="disp mt-2 text-[clamp(40px,5.4vw,58px)]">{i.recapKnown}</p>
         <div class="mt-7 flex items-end gap-6">
           <ul class="grid flex-1 gap-2.5">
@@ -30,22 +30,19 @@ const rows = i.recapRows.map((r) => {
               rows.map((r) => (
                 <li class="recap-row">
                   <b class="disp text-[24px]">{r.n}</b>
-                  <span class="font-mono text-[13px]">{r.label}</span>
+                  <span class="text-[17px]">{r.label}</span>
                 </li>
               ))
             }
           </ul>
           <Musgo size="clamp(84px, 22vw, 116px)" play="festejo" label={i.tap} class="mb-2 mr-2 shrink-0" />
         </div>
-        <p class="bubble mt-7">{i.recapBubble}</p>
       </div>
     </div>
 
     <div class="order-1 lg:order-2">
-      <SectionHead id="musgo-h" eyebrow={i.eyebrow} title={i.title} />
-      <div class="reveal mt-5 grid max-w-[36rem] gap-4 text-[17px] leading-relaxed" style="color:var(--mesa-ink2)">
-        {i.body.map((p) => <p>{p}</p>)}
-      </div>
+      <SectionHead id="musgo-h" title={i.title} />
+      <p class="reveal mt-5 max-w-[34rem] text-[18px] leading-relaxed" style="color:var(--mesa-ink2)">{i.body}</p>
 
       <div class="reveal mt-12" role="group" aria-labelledby="modes-h">
         <h3 id="modes-h" class="disp text-[clamp(24px,2.6vw,30px)]">{i.modesTitle}</h3>
@@ -72,12 +69,7 @@ const rows = i.recapRows.map((r) => {
                     </span>
                   )}
                 </span>
-                <span class="mt-2 block text-[15px] font-semibold">{i.modes[m].name}</span>
-                {m === 'system' && (
-                  <span class="block font-mono text-[10.5px] leading-snug" style="color:var(--mesa-ink2)">
-                    {i.modes.system.sub}
-                  </span>
-                )}
+                <span class="mt-2 block text-[16px] font-semibold">{i.modes[m]}</span>
               </button>
             ))
           }
@@ -102,15 +94,6 @@ const rows = i.recapRows.map((r) => {
   .recap-row b {
     color: var(--mesa-on-felt);
     min-width: 1.2em;
-  }
-  .bubble {
-    display: inline-block;
-    border-radius: var(--cafe-radius-button);
-    background: var(--mesa-surface);
-    color: var(--mesa-ink);
-    border: 1px solid var(--cafe-study-card-button-border);
-    font: 600 15px var(--ui);
-    padding: 10px 14px;
   }
   .mode-tile {
     text-align: left;
