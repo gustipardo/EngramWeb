@@ -19,8 +19,8 @@ const tape = [6, 14, 26, 40, 30, 46, 22, 34, 50, 28, 38, 18, 30, 12, 20, 8];
       {
         i.items.map((title, n) => (
           <li class="reveal" style={`transition-delay:${n * 80}ms`}>
-            <div class="pic" aria-hidden="true">
-              {n === 0 && ['Я', 'β', '{ }'].map((s) => <span class="icard subject">{s}</span>)}
+            <div class="pic" aria-hidden="true" data-film={['subjects', 'levels', 'dark'][n]}>
+              {n === 0 && ['Я', 'β', '{ }'].map((s) => <span class="tilt"><span class="icard subject" data-subject><span>{s}</span></span></span>)}
               {n === 1 && (
                 <div class="levels">
                   {i.strictness.map((name, k) => (
@@ -28,7 +28,7 @@ const tape = [6, 14, 26, 40, 30, 46, 22, 34, 50, 28, 38, 18, 30, 12, 20, 8];
                       <span>{name}</span>
                       <span class="bars">
                         {[0, 1, 2].map((b) => (
-                          <i class:list={[b <= k && 'on']} />
+                          <i>{b <= k && <u data-on />}</i>
                         ))}
                       </span>
                     </p>
@@ -37,8 +37,8 @@ const tape = [6, 14, 26, 40, 30, 46, 22, 34, 50, 28, 38, 18, 30, 12, 20, 8];
               )}
               {n === 2 && (
                 <>
-                  <span class="off" />
-                  <span class="voice">
+                  <span class="off"><span class="lit mat" data-lit><i class="icard" /></span></span>
+                  <span class="voice" data-voice>
                     {tape.map((h) => (
                       <i style={`height:${h}px`} />
                     ))}
@@ -65,19 +65,21 @@ const tape = [6, 14, 26, 40, 30, 46, 22, 34, 50, 28, 38, 18, 30, 12, 20, 8];
     place-items: center;
     width: 88px;
     height: 120px;
-    margin-right: -12px;
     box-shadow: 3px 3px 0 var(--shadow);
     font: 600 34px/1 var(--ui);
   }
-  .subject:nth-child(1) {
+  .tilt {
+    margin-right: -12px;
+    perspective: 600px;
+  }
+  .tilt:nth-child(1) {
     transform: rotate(-7deg);
   }
-  .subject:nth-child(2) {
+  .tilt:nth-child(2) {
     transform: translateY(-6px);
   }
-  .subject:nth-child(3) {
+  .tilt:nth-child(3) {
     transform: rotate(7deg);
-    font-family: var(--mono);
   }
   .levels {
     width: 100%;
@@ -102,10 +104,16 @@ const tape = [6, 14, 26, 40, 30, 46, 22, 34, 50, 28, 38, 18, 30, 12, 20, 8];
     border-radius: 3px;
     background: var(--cafe-material-progress-track);
   }
-  .bars i.on {
+  .bars u {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    transform-origin: 0 50%;
     background: var(--cafe-material-progress);
   }
   .off {
+    display: grid;
+    overflow: hidden;
     width: 76px;
     height: 148px;
     border-radius: 15px;
@@ -115,6 +123,16 @@ const tape = [6, 14, 26, 40, 30, 46, 22, 34, 50, 28, 38, 18, 30, 12, 20, 8];
   :global([data-cafe='night']) .off {
     background: color-mix(in srgb, var(--cafe-paper) 30%, #000);
     border-color: var(--cafe-rule);
+  }
+  .lit {
+    display: grid;
+    place-items: center;
+    opacity: 0;
+  }
+  .lit i {
+    width: 46px;
+    height: 62px;
+    border-radius: 5px;
   }
   .voice {
     display: flex;

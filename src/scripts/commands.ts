@@ -9,22 +9,9 @@
  * sparks and dust in front. It runs only on screen, stops with its Pause button, and
  * under reduced motion each phrase is a still picture of its result.
  */
+import { bump, clamp, Ink, lerp, ramp, seeded, spring } from "./motion";
 import { reduceMotion } from "./musgo";
 import { foldSticker } from "./peel";
-
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-/** 0 → 1 between a and b seconds, eased at both ends */
-const ramp = (u: number, a: number, b: number) => {
-  const t = clamp((u - a) / (b - a));
-  return t * t * t * (t * (t * 6 - 15) + 10);
-};
-/** same, arriving with a little overshoot */
-const spring = (u: number, a: number, len = 0.7) => {
-  const t = clamp((u - a) / len);
-  return t <= 0 ? 0 : 1 - Math.exp(-6 * t) * Math.cos(9 * t) * (1 - t);
-};
-const bump = (u: number, a: number, b: number) => Math.sin(Math.PI * clamp((u - a) / (b - a)));
 
 /** the learner speaks from SAY to SAID; the voice reaches the card at HIT */
 const SAY = 0.45;
@@ -200,23 +187,6 @@ class Glide {
   }
 }
 
-class Ink {
-  readonly g: CanvasRenderingContext2D;
-  w = 0;
-  h = 0;
-  constructor(private cv: HTMLCanvasElement) {
-    this.g = cv.getContext("2d")!;
-  }
-  fit() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    this.w = this.cv.clientWidth;
-    this.h = this.cv.clientHeight;
-    this.cv.width = this.w * dpr;
-    this.cv.height = this.h * dpr;
-    this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-}
-
 export function runCommands(root: HTMLElement) {
   const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const rows = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cmd]")).map((b) => ({
@@ -356,8 +326,7 @@ export function runCommands(root: HTMLElement) {
       const t = since / life;
       g.fillStyle = ink;
       for (let i = 0; i < n; i++) {
-        const seed = Math.sin(i * 127.1) * 43758.5;
-        const rnd = seed - Math.floor(seed);
+        const rnd = seeded(i);
         const a = (i / n) * Math.PI * 2 + rnd;
         const far = speed * (0.5 + rnd * 0.6) * (1 - (1 - t) ** 3) * scale;
         const px = Math.round((3 + rnd * 5) * (1 - t * 0.6));

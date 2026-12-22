@@ -48,8 +48,8 @@ const topics = Object.keys(c.topics) as (keyof typeof c.topics)[];
         <!-- before starting: the three decks, face down; a tap on one deals it -->
         <div class="decks when-intro">
           {
-            topics.map((k) => (
-              <button type="button" class="deck" data-topic={k}>
+            topics.map((k, n) => (
+              <button type="button" class="deck reveal" style={`--wait:${n * 110}ms`} data-topic={k}>
                 <span class="pile" aria-hidden="true">
                   <i class="cardback" />
                   <i class="cardback" />
@@ -244,6 +244,16 @@ const topics = Object.keys(c.topics) as (keyof typeof c.topics)[];
     width: 82px;
     height: 110px;
     transition: transform 0.2s var(--ease);
+  }
+  /* the decks arrive closed and fan out */
+  .pile .cardback {
+    transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) calc(0.35s + var(--wait));
+  }
+  .deck:not(:global(.in)) .cardback {
+    transform: none !important;
+  }
+  .deck.reveal {
+    transition-delay: var(--wait);
   }
   .deck:hover .pile {
     transform: translateY(-4px) rotate(-2deg);

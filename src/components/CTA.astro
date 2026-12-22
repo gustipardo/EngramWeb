@@ -1,8 +1,9 @@
 ---
+/** The last call, over the walk it talks about (pixel scene: src/scripts/walk.ts). */
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
 import { getEngramHref, PLAY_URL } from '../lib/site';
-import PixelLogo from './PixelLogo.astro';
+import Hold from './Hold.astro';
 import PxIcon from './PxIcon.astro';
 
 interface Props {
@@ -11,13 +12,14 @@ interface Props {
 
 const { locale } = Astro.props;
 const i = t(locale).cta;
+const d = t(locale).demo;
 const href = getEngramHref(i.mailSubject);
 ---
 
-<section id="download" class="mat scroll-mt-16" aria-labelledby="cta-h">
-  <div class="wrap grid justify-items-center py-20 text-center sm:py-28">
-    <PixelLogo n={96} width={132} animate class="reveal" />
-    <h2 id="cta-h" class="disp reveal mt-8 max-w-[18ch] text-[clamp(36px,5.4vw,66px)]">{i.title}</h2>
+<section id="download" class="mat walk scroll-mt-16" aria-labelledby="cta-h" data-walk>
+  <canvas data-land aria-hidden="true"></canvas>
+  <div class="wrap relative grid justify-items-center pt-20 text-center sm:pt-28">
+    <h2 id="cta-h" class="disp reveal max-w-[18ch] text-[clamp(36px,5.4vw,66px)]">{i.title}</h2>
     {!PLAY_URL && <p class="reveal mt-5 max-w-[34rem] text-[18px] leading-relaxed" style="color:var(--mesa-on-felt2)">{i.body}</p>}
     <a href={href} class="btn btn-lg reveal mt-9">
       <PxIcon name={PLAY_URL ? 'down' : 'mail'} />
@@ -25,4 +27,25 @@ const href = getEngramHref(i.mailSubject);
     </a>
     {PLAY_URL && <p class="reveal mt-5 text-[16px]" style="color:var(--mesa-on-felt2)">{i.hint}</p>}
   </div>
+  <Hold play={d.play} pause={d.pause} />
 </section>
+
+<script>
+  import { runWalk } from '../scripts/walk';
+  document.querySelectorAll<HTMLElement>('[data-walk]').forEach(runWalk);
+</script>
+
+<style>
+  .walk {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 380px;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+</style>

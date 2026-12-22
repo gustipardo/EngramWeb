@@ -63,6 +63,25 @@ const inEn = t(locale).footer.legalInEnglish;
   .faq-item summary::-webkit-details-marker {
     display: none;
   }
+  /* opens and closes smoothly where the browser can (the rest just opens) */
+  @supports (interpolate-size: allow-keywords) {
+    .faq-item {
+      interpolate-size: allow-keywords;
+    }
+    .faq-item::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        height 0.38s var(--ease),
+        opacity 0.38s var(--ease),
+        content-visibility 0.38s allow-discrete;
+    }
+    .faq-item[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
   .faq-item :global(.faq-plus) {
     transition: transform 0.25s var(--ease);
   }

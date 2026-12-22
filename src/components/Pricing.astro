@@ -22,12 +22,13 @@ const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
 
     <div class="mt-12 grid gap-5 md:grid-cols-2">
       <article class="reveal drop">
-        <div class="panel plan">
+        <div class="panel plan" data-film="minutes">
           <p class="text-[21px] font-semibold">{p.free.label}</p>
           <p class="mt-5 flex flex-wrap items-baseline gap-x-3">
-            <span class="disp amount">{p.free.amount}</span>
+            <span class="disp amount" data-amount>{p.free.amount}</span>
             <span class="text-[18px] font-medium" style="color:var(--mesa-ink2)">{p.free.unit}</span>
           </p>
+          <canvas class="blocks" aria-hidden="true"></canvas>
           <ul class="mt-7 grid gap-3">
             {
               p.free.features.map((f) => (
@@ -44,12 +45,13 @@ const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
       </article>
 
       <article class="reveal" style="transition-delay:80ms">
-        <div class="mat plan nt drop-lg">
+        <div class="mat plan nt drop-lg" data-film="minutes">
           <p class="text-[21px] font-semibold">{p.pro.label}</p>
           <p class="mt-5 flex flex-wrap items-baseline gap-x-3">
-            <span class="disp amount">{p.pro.amount}</span>
+            <span class="disp amount" data-amount>{p.pro.amount}</span>
             <span class="text-[18px] font-medium" style="color:var(--mesa-on-felt2)">{p.pro.unit}</span>
           </p>
+          <canvas class="blocks" aria-hidden="true"></canvas>
           <ul class="mt-7 grid gap-3">
             {
               p.pro.features.map((f) => (
@@ -81,6 +83,19 @@ const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
   .amount {
     font-size: clamp(52px, 14vw, 72px);
     line-height: 1;
+  }
+  /* the count goes up in place: as wide as its last figure */
+  .panel .amount {
+    min-width: 3ch;
+  }
+  .mat .amount {
+    min-width: 4ch;
+  }
+  .blocks {
+    display: block;
+    width: 100%;
+    aspect-ratio: 40 / 4;
+    margin-top: 22px;
   }
   .plan p:has(> .amount) > span:last-child {
     white-space: nowrap;

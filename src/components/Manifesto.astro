@@ -1,6 +1,12 @@
 ---
+/**
+ * What happens to a card, moved by the scroll: the one you know is stamped and leaves;
+ * the one you miss swings round, back under the deck, comes up again and then leaves.
+ * Choreography: src/scripts/flow.ts. Without scripts or motion it is a still picture.
+ */
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
+import PixelLogo from './PixelLogo.astro';
 
 interface Props {
   locale: Locale;
@@ -10,12 +16,135 @@ const { locale } = Astro.props;
 const i = t(locale);
 /** the two halves, one under the other */
 const halves = i.manifesto.title.match(/[^.。]+[.。]/g) ?? [i.manifesto.title];
+const [known, missed] = i.demo.cards;
 ---
 
-<section class="rule-b">
-  <div class="wrap py-14 text-center sm:py-20">
-    <h2 class="disp reveal mx-auto max-w-[24ch] text-[clamp(32px,4.8vw,56px)] leading-[1.02]">
-      {halves.map((h) => <span class="block">{h.trim()}</span>)}
+<section class="flow rule-b" data-flow>
+  <div class="pin" data-pin>
+    <canvas data-trail aria-hidden="true"></canvas>
+    <h2 class="disp title">
+      {halves.map((h) => <span class="block" data-half>{h.trim()}</span>)}
     </h2>
+    <div class="table" data-table aria-hidden="true">
+      <span class="cardback pile" style="transform:rotate(-5deg) translate(-5px,4px)"></span>
+      <span class="cardback pile" style="transform:rotate(4deg) translate(5px,2px)"></span>
+      {
+        [missed, known].map((c, n) => (
+          <div class="c" data-c={n ? 'known' : 'missed'}>
+            <div class="face icard">
+              <p>{c.q}</p>
+              <span class="vstamp again" data-again-stamp>AGAIN</span>
+              <span class="vstamp good" data-good-stamp>GOOD</span>
+            </div>
+            <div class="face back cardback"><PixelLogo n={24} width={44} /></div>
+          </div>
+        ))
+      }
+    </div>
   </div>
 </section>
+
+<script>
+  import { runFlow } from '../scripts/flow';
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach(runFlow);
+</script>
+
+<style>
+  .pin {
+    position: relative;
+    height: 620px;
+    overflow: hidden;
+  }
+  /* set by the script when there is motion: the scene stays while the page scrolls */
+  .flow:global([data-live]) {
+    height: 280vh;
+  }
+  .flow:global([data-live]) .pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .title {
+    position: absolute;
+    z-index: 2;
+    left: 16px;
+    right: 16px;
+    top: max(88px, 14%);
+    text-align: center;
+    text-wrap: balance;
+    font-size: clamp(32px, 5.2vw, 68px);
+  }
+  .table {
+    position: absolute;
+    left: 50%;
+    top: 68%;
+    width: 0;
+    height: 0;
+    perspective: 1200px;
+  }
+  .pile,
+  .c {
+    position: absolute;
+    left: -84px;
+    top: -110px;
+    width: 168px;
+    height: 220px;
+  }
+  .pile {
+    border: 5px solid var(--mesa-surface);
+    border-radius: 10px;
+    box-shadow: 1px 3px 0 var(--shadow), 0 0 0 1px var(--mesa-rule);
+  }
+  .c {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .face {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 20px 34px -20px var(--shadow), 1px 3px 0 var(--shadow);
+  }
+  .face.back {
+    display: grid;
+    place-items: center;
+    border: 5px solid var(--mesa-surface);
+    transform: rotateY(180deg);
+  }
+  .face p {
+    display: grid;
+    place-content: center;
+    height: 142px;
+    padding: 14px 12px 0;
+    font: 600 17px/1.3 var(--ui);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .vstamp {
+    position: absolute;
+    left: 50%;
+    bottom: 20px;
+    padding: 5px 7px 4px 9px;
+    border: 3px solid;
+    border-radius: var(--cafe-radius-control);
+    font: 700 21px/1 var(--mono);
+    letter-spacing: 2px;
+    opacity: 0;
+  }
+  .again {
+    color: var(--mesa-again);
+  }
+  .good {
+    color: var(--mesa-good);
+  }
+</style>

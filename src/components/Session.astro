@@ -6,6 +6,7 @@
  */
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
+import Hold from './Hold.astro';
 import Musgo from './Musgo.astro';
 import PixelLogo from './PixelLogo.astro';
 import SectionHead from './SectionHead.astro';
@@ -79,10 +80,7 @@ const split = (s: string) => (cjk ? Array.from(s) : s.split(' ').map((w, n, all)
     </div>
 
     <canvas class="fx" data-fx aria-hidden="true"></canvas>
-    <button type="button" class="hold" data-pause data-play-label={d.play} data-pause-label={d.pause} hidden>
-      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon-pause><rect x="4" y="3" width="3" height="10" fill="currentColor"></rect><rect x="9" y="3" width="3" height="10" fill="currentColor"></rect></svg>
-      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon-play hidden><path d="M5 3l8 5-8 5z" fill="currentColor"></path></svg>
-    </button>
+    <Hold play={d.play} pause={d.pause} />
   </div>
 </section>
 
@@ -369,28 +367,5 @@ const split = (s: string) => (cjk ? Array.from(s) : s.split(' ').map((w, n, all)
     text-align: center;
     font-size: 58px;
     opacity: 0;
-  }
-
-  .hold {
-    position: absolute;
-    z-index: 4;
-    right: 24px;
-    bottom: 24px;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--cafe-study-card-button-border);
-    border-radius: 50%;
-    background: var(--mesa-surface);
-    color: var(--mesa-ink);
-    cursor: pointer;
-  }
-  .hold[hidden] {
-    display: none;
-  }
-  .hold svg {
-    width: 15px;
-    height: 15px;
   }
 </style>

@@ -11,6 +11,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const i = t(locale).decks;
+const FILES = ['PDF', 'Word', 'JPG'];
+/** where a line may break: at spaces, and between any two characters in Japanese and Chinese */
+const words = (s: string) => (locale === 'ja' || locale === 'zh' ? s.match(/[\w-]+|\s|./gu)! : s.split(/(\s)/));
 ---
 
 <section id="decks" class="mat-band scroll-mt-16 py-16 sm:py-24" aria-labelledby="decks-h">
@@ -22,11 +25,11 @@ const i = t(locale).decks;
         i.items.map((title, n) => (
           <article class="reveal" style={`transition-delay:${n * 80}ms`}>
             <div class="panel deck-panel">
-              <div class="mat deck-visual" aria-hidden="true">
+              <div class="mat deck-visual" aria-hidden="true" data-film={['due', 'make', 'write'][n]}>
                 {n === 0 && (
                   <div class="decklist">
                     {i.rows.map((r) => (
-                      <div class="decklist-row">
+                      <div class="decklist-row" data-row>
                         <i class="cardback anki chipback" />
                         <span class="truncate">{r.name}</span>
                         <b>{r.due}</b>
@@ -36,8 +39,8 @@ const i = t(locale).decks;
                 )}
                 {n === 1 && (
                   <div class="flex items-center gap-4">
-                    <div class="icard minicard">{i.cardFront}</div>
-                    <div class="slot">
+                    <div class="icard minicard" data-new><p>{Array.from(i.cardFront).map((l) => <span>{l}</span>)}</p></div>
+                    <div class="slot" data-slot>
                       <PxIcon name="plus" size={26} />
                     </div>
                   </div>
@@ -45,12 +48,18 @@ const i = t(locale).decks;
                 {n === 2 && (
                   <div class="ai">
                     <div class="files">
-                      {['PDF', 'Word', 'JPG'].map((f) => (
-                        <span>{f}</span>
+                      {FILES.map((f) => (
+                        <span class="sheet" data-file>
+                          {f}
+                          <i class="sheet" data-flying>{f}</i>
+                        </span>
                       ))}
-                      <Musgo size={48} class="ml-auto" />
+                      <span class="toad" data-toad><Musgo size={48} /></span>
+                      <span class="out">
+                        {[0, 1, 2, 3].map((k) => <i class="icard" data-card style={`transform:rotate(${(k - 1.5) * 7}deg)`} />)}
+                      </span>
                     </div>
-                    <div class="ai-input">{i.aiExample}</div>
+                    <div class="ai-input" data-ask>{words(i.aiExample).map((w) => (/^\s$/.test(w) ? ' ' : <b>{Array.from(w).map((l) => <span>{l}</span>)}</b>))}</div>
                   </div>
                 )}
               </div>
@@ -64,6 +73,10 @@ const i = t(locale).decks;
     </div>
   </div>
 </section>
+
+<script>
+  import '../scripts/films';
+</script>
 
 <style>
   .mat-band {
@@ -110,6 +123,8 @@ const i = t(locale).decks;
     background-size: 5px 5px, 5px 5px, auto;
   }
   .minicard {
+    position: relative;
+    z-index: 1;
     width: 142px;
     height: 150px;
     display: grid;
@@ -135,20 +150,61 @@ const i = t(locale).decks;
   .files {
     display: flex;
     align-items: flex-end;
-    gap: 8px;
+    justify-content: space-between;
   }
-  /* a sheet of paper with its corner folded */
-  .files span {
+  .sheet {
+    position: relative;
     display: grid;
     place-items: center;
-    min-width: 50px;
+    min-width: 46px;
     height: 58px;
-    padding: 10px 6px 0;
+    padding: 10px 3px 0;
+    color: var(--mesa-card-ink);
+    font: 600 15px var(--ui);
+  }
+  /* a sheet of paper with its corner folded */
+  .sheet::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     border-radius: 4px;
     clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
     background: linear-gradient(225deg, var(--cafe-study-card-button-border) 10px, var(--mesa-card) 10.5px);
-    color: var(--mesa-card-ink);
-    font: 600 15px var(--ui);
+  }
+  span.sheet {
+    z-index: 1;
+  }
+  i.sheet {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    font-style: normal;
+    opacity: 0;
+  }
+  .toad {
+    position: relative;
+    z-index: 4;
+    transform-origin: 50% 90%;
+  }
+  .out {
+    position: relative;
+    width: 58px;
+    height: 58px;
+  }
+  .out i {
+    position: absolute;
+    inset: 4px 9px;
+    border-radius: 4px;
+    box-shadow: 1px 2px 0 var(--shadow);
+    background:
+      linear-gradient(var(--cafe-study-card-rule), var(--cafe-study-card-rule)) 50% 40% / 60% 2px no-repeat,
+      linear-gradient(var(--cafe-study-card-rule), var(--cafe-study-card-rule)) 50% 62% / 44% 2px no-repeat,
+      var(--mesa-card);
+  }
+  .ai-input b {
+    font-weight: inherit;
+    white-space: nowrap;
   }
   .ai-input {
     margin-top: 12px;
@@ -158,6 +214,9 @@ const i = t(locale).decks;
     color: var(--mesa-ink);
     font: 500 16px/1.4 var(--ui);
     padding: 12px 14px;
+  }
+  [data-typing] .ai-input::after {
+    visibility: hidden;
   }
   .ai-input::after {
     content: '';
