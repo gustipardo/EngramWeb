@@ -1,0 +1,126 @@
+{
+  "es": {
+    "medicine": [
+      {
+        "id": "es-medicine-1",
+        "q": "¿Qué vitamina falta en el escorbuto?",
+        "a": "La vitamina C.",
+        "h": "Está en los cítricos."
+      },
+      {
+        "id": "es-medicine-2",
+        "q": "¿Qué parte del corazón marca el ritmo de los latidos?",
+        "a": "El nodo sinusal.",
+        "h": "Está en la aurícula derecha."
+      },
+      {
+        "id": "es-medicine-3",
+        "q": "¿Por qué la aspirina aumenta el riesgo de sangrado?",
+        "a": "Porque impide que las plaquetas se agrupen.",
+        "h": "Pensá en las células que forman el tapón de una herida."
+      }
+    ],
+    "languages": [
+      {
+        "id": "es-languages-1",
+        "q": "¿Qué significa «although» en español?",
+        "a": "Aunque.",
+        "h": "Une dos ideas que se oponen."
+      },
+      {
+        "id": "es-languages-2",
+        "q": "¿Cómo se dice «madrugar» en inglés?",
+        "a": "To get up early.",
+        "h": "Son varias palabras y la última es «early»."
+      },
+      {
+        "id": "es-languages-3",
+        "q": "Decí en inglés: «Hace tres años que vivo acá».",
+        "a": "I've lived here for three years.",
+        "h": "Usá «have» y «for»."
+      }
+    ],
+    "world": [
+      {
+        "id": "es-world-1",
+        "q": "¿Cuál es el océano más grande?",
+        "a": "El Pacífico.",
+        "h": "Baña la costa de Chile."
+      },
+      {
+        "id": "es-world-2",
+        "q": "¿Qué muro cayó en 1989?",
+        "a": "El Muro de Berlín.",
+        "h": "Dividía una capital europea."
+      },
+      {
+        "id": "es-world-3",
+        "q": "¿Por qué el cielo se ve azul?",
+        "a": "Porque el aire dispersa más la luz azul que la roja.",
+        "h": "Pensá en lo que el aire le hace a la luz del sol."
+      }
+    ]
+  },
+  "en": {
+    "medicine": [
+      {
+        "id": "en-medicine-1",
+        "q": "Which vitamin is missing in scurvy?",
+        "a": "Vitamin C.",
+        "h": "It's in citrus fruit."
+      },
+      {
+        "id": "en-medicine-2",
+        "q": "Which part of the heart sets the pace of the heartbeat?",
+        "a": "The sinus node.",
+        "h": "It sits in the right atrium."
+      },
+      {
+        "id": "en-medicine-3",
+        "q": "Why does aspirin raise the risk of bleeding?",
+        "a": "It stops platelets from clumping together.",
+        "h": "Think of the cells that plug a wound."
+      }
+    ],
+    "languages": [
+      {
+        "id": "en-languages-1",
+        "q": "What does “aunque” mean in English?",
+        "a": "Although.",
+        "h": "It joins two ideas that pull apart."
+      },
+      {
+        "id": "en-languages-2",
+        "q": "Which Spanish verb means “to get up early”?",
+        "a": "Madrugar.",
+        "h": "It starts with M."
+      },
+      {
+        "id": "en-languages-3",
+        "q": "Say in Spanish: “I've lived here for three years.”",
+        "a": "Hace tres años que vivo acá.",
+        "h": "Start with “hace” or “llevo”."
+      }
+    ],
+    "world": [
+      {
+        "id": "en-world-1",
+        "q": "What is the largest ocean?",
+        "a": "The Pacific.",
+        "h": "It washes the coast of Chile."
+      },
+      {
+        "id": "en-world-2",
+        "q": "Which wall came down in 1989?",
+        "a": "The Berlin Wall.",
+        "h": "It split a European capital."
+      },
+      {
+        "id": "en-world-3",
+        "q": "Why does the sky look blue?",
+        "a": "Because air scatters blue light more than red.",
+        "h": "Think about what air does to sunlight."
+      }
+    ]
+  }
+}

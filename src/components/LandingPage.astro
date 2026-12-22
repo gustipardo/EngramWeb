@@ -13,6 +13,8 @@ import Hero from './Hero.astro';
 import Manifesto from './Manifesto.astro';
 import Pricing from './Pricing.astro';
 import Session from './Session.astro';
+import TryDemo from './TryDemo.astro';
+import { TRY } from '../i18n/try';
 
 interface Props {
   locale: Locale;
@@ -24,6 +26,7 @@ const { locale } = Astro.props;
   <Header locale={locale} />
   <main id="main">
     <Hero locale={locale} />
+    {TRY[locale] && <TryDemo locale={locale} />}
     <Manifesto locale={locale} />
     <Session locale={locale} />
     <Decks locale={locale} />

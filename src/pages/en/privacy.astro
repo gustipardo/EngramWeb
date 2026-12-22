@@ -6,7 +6,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   locale="en"
   title="Privacy Policy"
   description="How Engram (Conversational Flashcards) collects, uses, and shares your information."
-  effective="December 16, 2026"
+  effective="December 22, 2026"
   selfPath="/en/privacy"
   altPath="/privacy"
 >
@@ -53,6 +53,18 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
     When a server lacks this feature, ElevenLabs Scribe transcribes the answer
     and TypeSafe evaluates the text. Older versions may use OpenAI if Scribe fails.
     We do not retain your voice on regular accounts. See the closed-beta exception below.
+  </p>
+
+  <h3 id="demo">Website demo</h3>
+  <p>
+    In the demo on engramcards.com you answer sample cards without an account.
+    The microphone opens when you tap it. After your first spoken answer it
+    opens again on the next cards, and it closes at the end of each answer. Our
+    server forwards the recording to <strong>Google Gemini</strong>, or the text
+    if you type to <strong>TypeSafe (Jev)</strong>, to grade it. We don't keep
+    the recording or the text, only how many answers there were each day. We use
+    your IP address to limit abuse; it stays in Google Cloud's technical logs
+    for a limited period.
   </p>
 
   <h3>Flashcard content</h3>

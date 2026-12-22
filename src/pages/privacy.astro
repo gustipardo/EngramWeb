@@ -6,7 +6,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   locale="es"
   title="Política de Privacidad"
   description="Cómo Engram (Flashcards Conversacionales) recopila, usa y comparte tu información."
-  effective="16 de diciembre de 2026"
+  effective="22 de diciembre de 2026"
   selfPath="/privacy"
   altPath="/en/privacy"
 >
@@ -56,6 +56,19 @@ import LegalLayout from '../layouts/LegalLayout.astro';
     la respuesta y TypeSafe evalúa el texto. Las versiones anteriores pueden
     usar OpenAI si falla Scribe. En cuentas regulares no conservamos tu voz.
     Más abajo explicamos la excepción de la prueba beta cerrada.
+  </p>
+
+  <h3 id="demo">Demo de la página web</h3>
+  <p>
+    En la demo de engramcards.com respondés tarjetas de ejemplo sin cuenta. El
+    micrófono se abre cuando lo tocás. Después de tu primera respuesta hablada
+    se vuelve a abrir en las tarjetas siguientes, y se cierra al terminar cada
+    respuesta. Nuestro servidor reenvía la grabación a
+    <strong>Google Gemini</strong>, o el texto si escribís a
+    <strong>TypeSafe (Jev)</strong>, para corregirla. No guardamos la grabación
+    ni el texto, solo cuántas respuestas hubo por día. Usamos tu dirección IP
+    para limitar abusos; queda en los registros técnicos de Google Cloud por un
+    período limitado.
   </p>
 
   <h3>Contenido de las tarjetas</h3>
