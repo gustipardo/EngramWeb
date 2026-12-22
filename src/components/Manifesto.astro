@@ -125,8 +125,10 @@ const [known, missed] = i.demo.cards;
     display: grid;
     place-content: center;
     height: 142px;
-    padding: 14px 12px 0;
-    font: 600 17px/1.3 var(--ui);
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 6px 0;
+    font: 600 16px/1.3 var(--ui); /* the longest German word fits in one line */
+    overflow-wrap: anywhere;
     text-align: center;
     text-wrap: balance;
   }

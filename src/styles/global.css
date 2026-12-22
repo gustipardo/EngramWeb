@@ -51,7 +51,9 @@
 :root:lang(ko) .disp,
 :root:lang(zh-Hans) .disp,
 :root:lang(ru) .disp {
+  -webkit-text-stroke: 0; /* these are drawn by other, already heavy fonts */
   letter-spacing: 0;
+  word-spacing: 0;
   line-height: 1.15;
 }
 
@@ -165,8 +167,13 @@
 .disp {
   font-family: var(--disp);
   font-weight: 900;
-  letter-spacing: 0.01em;
-  line-height: 0.98;
+  /* Doto at its heaviest is still one pixel thick, with gaps between pixels, and spaced like
+     a typewriter: words fall apart. The stroke joins the pixels and thickens the letter;
+     the spacing brings the word together. In em, so it holds at every size. */
+  -webkit-text-stroke: 0.046em currentColor;
+  letter-spacing: 0.026em;
+  word-spacing: -0.24em;
+  line-height: 1.02;
 }
 .kicker {
   font: 500 11.5px/1.4 var(--mono);
