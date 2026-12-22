@@ -60,17 +60,20 @@
       {
         "q": "O que o pâncreas secreta?",
         "a": "Insulina, glucagon e enzimas digestivas.",
-        "good": true
+        "good": true,
+        "said": "Insulina, glucagon... e enzimas digestivas."
       },
       {
         "q": "Qual hormônio reduz o açúcar no sangue?",
         "a": "A insulina.",
-        "good": false
+        "good": false,
+        "said": "Hum... o glucagon?"
       },
       {
         "q": "Onde a bile é produzida?",
         "a": "No fígado.",
-        "good": true
+        "good": true,
+        "said": "No fígado."
       }
     ],
     "steps": [
@@ -91,7 +94,9 @@
         "say": "Se errar, você ouve a resposta e o cartão volta para o baralho."
       }
     ],
-    "stepsLabel": "Etapas de um cartão"
+    "stepsLabel": "Etapas de um cartão",
+    "listen": "Ouvir esta sessão",
+    "mute": "Silenciar"
   },
   "manifesto": {
     "title": "Acertou, ele sai. Errou, ele volta.",

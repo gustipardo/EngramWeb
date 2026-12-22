@@ -60,17 +60,20 @@
       {
         "q": "Was sezerniert die Bauchspeicheldrüse?",
         "a": "Insulin, Glukagon und Verdauungsenzyme.",
-        "good": true
+        "good": true,
+        "said": "Insulin, Glukagon... und Verdauungsenzyme."
       },
       {
         "q": "Welches Hormon senkt den Blutzucker?",
         "a": "Insulin.",
-        "good": false
+        "good": false,
+        "said": "Ähm... Glukagon?"
       },
       {
         "q": "Wo wird Galle gebildet?",
         "a": "In der Leber.",
-        "good": true
+        "good": true,
+        "said": "In der Leber."
       }
     ],
     "steps": [
@@ -91,7 +94,9 @@
         "say": "Liegst du daneben, hörst du die Antwort; die Karte geht zurück in den Stapel."
       }
     ],
-    "stepsLabel": "Schritte einer Karte"
+    "stepsLabel": "Schritte einer Karte",
+    "listen": "Diese Sitzung anhören",
+    "mute": "Stumm schalten"
   },
   "manifesto": {
     "title": "Gewusst, und sie geht. Verpasst, und sie kommt wieder.",

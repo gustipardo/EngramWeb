@@ -60,17 +60,20 @@
       {
         "q": "Wat scheidt de alvleesklier af?",
         "a": "Insuline, glucagon en spijsverteringsenzymen.",
-        "good": true
+        "good": true,
+        "said": "Insuline, glucagon... en spijsverteringsenzymen."
       },
       {
         "q": "Welk hormoon verlaagt de bloedsuikerspiegel?",
         "a": "Insuline.",
-        "good": false
+        "good": false,
+        "said": "Eh... glucagon?"
       },
       {
         "q": "Waar wordt gal aangemaakt?",
         "a": "In de lever.",
-        "good": true
+        "good": true,
+        "said": "In de lever."
       }
     ],
     "steps": [
@@ -91,7 +94,9 @@
         "say": "Fout? Dan hoor je het antwoord en gaat de kaart terug in de stapel."
       }
     ],
-    "stepsLabel": "Stappen van een kaart"
+    "stepsLabel": "Stappen van een kaart",
+    "listen": "Luister naar deze sessie",
+    "mute": "Geluid uit"
   },
   "manifesto": {
     "title": "Ken je hem, dan gaat hij weg. Mis je hem, dan komt hij terug.",

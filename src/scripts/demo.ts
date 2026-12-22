@@ -11,23 +11,24 @@
  *   cafe.tape: pitch 3, column 2, 40 dp/s, spring ω 32 up / 10 down, frozen while
  *   evaluating, the answer recoloured by the verdict with a flash and a ✓ / ✗).
  *
- * The voices are synthetic envelopes (no audio on the page), shaped like speech.
- * The loop pauses off screen, in hidden tabs and with the Pause button. Reduced motion:
- * the first card graded, still.
+ * The session is a recording (public/session/<lang>.mp3 and its timeline,
+ * lib/sessions.json, both written by App/scripts/web-session.sh): the tutor's clips, a
+ * learner's voice and the time the real grader took on each answer. It loops in silence;
+ * "Hear this session" plays it from the start, the drawing follows the sound and what is
+ * being said is written under the phone. After the last card it goes back to silence.
+ *
+ * It pauses off screen, in hidden tabs, with the Pause button and when the "try it" demo
+ * speaks (event "engram:sound"). Reduced motion: still pictures, one per moment, also
+ * while it sounds.
  */
 
 type Phase = "asking" | "answer" | "evaluating" | "feedback";
-interface DemoCard {
-  q: string;
-  a: string;
-  good: boolean;
-}
 type Who = "t" | "u" | null;
 interface Speech {
   from: number;
   to: number;
   who: "t" | "u";
-  seed: number;
+  text: string;
 }
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -50,62 +51,21 @@ const quadIn = (t: number) => t * t;
 
 /* ------------------------------------------------------------------ timeline */
 
+/** One language of lib/sessions.json. */
 interface Timeline {
   end: number;
   phases: [number, Phase][];
   deals: { at: number; to: number }[];
   grades: { at: number; card: number; good: boolean }[];
   speech: Speech[];
+  /** loudness of the recording, 30 per second, one base-36 digit each */
+  env: string;
 }
 
-function buildTimeline(cards: DemoCard[]): Timeline {
-  const phases: [number, Phase][] = [];
-  const deals: Timeline["deals"] = [];
-  const grades: Timeline["grades"] = [];
-  const speech: Speech[] = [];
-  let t = 0.2;
-  cards.forEach((c, i) => {
-    if (i > 0) deals.push({ at: t, to: i });
-    // the tutor reads the question (its clip), then the mic opens
-    phases.push([t, "asking"]);
-    const ask = clamp(0.9 + c.q.length * 0.035, 1.5, 2.6);
-    speech.push({ from: t + 0.25, to: t + 0.25 + ask, who: "t", seed: i * 7 + 1 });
-    t += 0.25 + ask + 0.3;
-    phases.push([t, "answer"]);
-    const say = clamp(0.8 + c.a.length * 0.03, 1.1, 2.2);
-    speech.push({ from: t + 0.7, to: t + 0.7 + say, who: "u", seed: i * 7 + 3 });
-    t += 0.7 + say + 1.2; // silence cut
-    phases.push([t, "evaluating"]);
-    t += 1.5;
-    grades.push({ at: t, card: i, good: c.good });
-    phases.push([t, "feedback"]);
-    // a right answer gets a short line; a miss gets the answer read back
-    const fb = c.good ? 0.9 : 1.2 + c.a.length * 0.03;
-    speech.push({ from: t + 0.35, to: t + 0.35 + fb, who: "t", seed: i * 7 + 5 });
-    t += 0.35 + fb + 0.6;
-  });
-  return { end: t + 1.2, phases, deals, grades, speech };
-}
-
-/* -------------------------------------------------- voice envelopes and tape */
+/* -------------------------------------------------- the recording's loudness and tape */
 
 const HZ = 240;
-
-function hash(n: number) {
-  const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
-  return s - Math.floor(s);
-}
-/** a speech-like loudness 0..1: syllables (~5 per s) with short word gaps */
-function envelope(sp: Speech, t: number) {
-  const u = t - sp.from;
-  const syl = Math.floor(u * 5.2 + hash(sp.seed) * 3);
-  const f = u * 5.2 + hash(sp.seed) * 3 - syl;
-  const gap = hash(syl * 3.1 + sp.seed) < 0.16;
-  const loud = 0.55 + 0.3 * hash(syl + sp.seed * 13);
-  const shape = Math.sin(Math.PI * f) ** 0.6;
-  const edge = clamp(u / 0.08) * clamp((sp.to - t) / 0.12);
-  return gap ? 0.1 * edge : loud * (0.45 + 0.55 * shape) * edge;
-}
+const ENV_HZ = 30;
 
 interface Signal {
   lvl: Float32Array;
@@ -118,13 +78,13 @@ function buildSignal(tl: Timeline): Signal {
   let x = 0;
   let v = 0;
   const dt = 1 / HZ;
+  const env = Array.from(tl.env, (c) => parseInt(c, 36) / 35);
   for (let i = 0; i < n; i++) {
     const t = i * dt;
     const sp = tl.speech.find((s) => t >= s.from && t < s.to);
-    const e = sp ? envelope(sp, t) : 0;
     who[i] = sp ? sp.who : null;
-    // voiceTapeModel: target = (env − 0.3) / 0.45, critically damped spring
-    const target = clamp((e - 0.3) / 0.45);
+    // voiceTapeModel: critically damped spring over the loudness
+    const target = sp ? (env[Math.floor(t * ENV_HZ)] ?? 0) : 0;
     const w = target > x ? 32 : 10;
     v += (w * w * (target - x) - 2 * w * v) * dt;
     x += v * dt;
@@ -361,7 +321,7 @@ class Tape {
 /* ------------------------------------------------------------------ the demo */
 
 export function runDemo(root: HTMLElement) {
-  const cards: DemoCard[] = JSON.parse(root.dataset.cards || "[]");
+  const tl: Timeline = JSON.parse(root.dataset.session!);
   const labels: Record<Phase, [string, string]> = JSON.parse(root.dataset.phases || "{}");
   const stepSays: string[] = JSON.parse(root.dataset.steps || "[]");
   const STEP_OF: Record<Phase, number> = { asking: 0, answer: 1, evaluating: 2, feedback: 3 };
@@ -378,8 +338,11 @@ export function runDemo(root: HTMLElement) {
     label: q("[data-phase-label]"),
     hint: q("[data-phase-hint]"),
     pause: q<HTMLButtonElement>("[data-pause]"),
+    listen: q<HTMLButtonElement>("[data-listen]"),
+    listenText: q("[data-listen-text]"),
   };
-  const tl = buildTimeline(cards);
+  /** the recording, while it is being heard; the drawing follows its clock */
+  let sound: HTMLAudioElement | null = null;
   const tape = new Tape(q<HTMLCanvasElement>("[data-tape]"), tl, buildSignal(tl));
   document.addEventListener("engram:theme", () => {
     tape.readColours();
@@ -414,6 +377,13 @@ export function runDemo(root: HTMLElement) {
     const k = since == null ? 1 : easeOut(clamp(since / 0.3));
     s.style.opacity = String(0.95 * k);
     s.style.transform = `scale(${lerp(1.6, 1, k)})`;
+  }
+
+  /** under the phone: what the current step is about (in silence) */
+  function sayStep() {
+    if (!stepSay) return;
+    delete stepSay.dataset.who;
+    stepSay.textContent = stepSays[shownStep] ?? "";
   }
 
   let last = 0;
@@ -476,7 +446,14 @@ export function runDemo(root: HTMLElement) {
     if (step !== shownStep) {
       shownStep = step;
       stepBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === step)));
-      if (stepSay) stepSay.textContent = stepSays[step] ?? "";
+      if (!sound) sayStep();
+    }
+    if (sound) {
+      const sp = tl.speech.filter((x) => t >= x.from).pop();
+      if (stepSay && sp && stepSay.textContent !== sp.text) {
+        stepSay.textContent = sp.text;
+        stepSay.dataset.who = sp.who;
+      }
     }
 
     const [label, hint] = labels[phase];
@@ -493,32 +470,31 @@ export function runDemo(root: HTMLElement) {
   }
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const still = () => render(tl.grades[0].at + 1.6);
-  if (reduce.matches) {
-    // no motion: each step shows its moment of the first card, still
-    still();
-    stepBtns.forEach((b) =>
-      b.addEventListener("click", () => {
-        const s = Number(b.dataset.step);
-        render(s === 3 ? tl.grades[0].at + 1.6 : stepStart(0, s) + (s === 1 ? 1.6 : 0.8));
-      }),
-    );
-    return;
+  /** Without motion: the moment t belongs to, once its animations are over. */
+  function settled(t: number) {
+    const i = tl.phases.findLastIndex(([at]) => t >= at);
+    const [at, phase] = tl.phases[Math.max(0, i)];
+    return at + { asking: 0.7, answer: 0.8, evaluating: 0.4, feedback: 1.5 }[phase];
   }
+  const show = (t: number) => render(reduce.matches ? settled(t) : t);
 
   // play loop: the timeline repeats; time stops while paused, off screen or hidden
-  let clock = 0;
+  let clock = reduce.matches ? tl.grades[0].at + 0.01 : 0;
   let prev = 0;
-  let paused = false;
+  let paused = reduce.matches;
   let visible = true;
   let running = false;
+  const stopped = () => paused || !visible || document.hidden;
+
   function frame(now: number) {
     if (!running) return;
     const dt = Math.min(0.1, (now - prev) / 1000);
     prev = now;
-    if (!paused && visible && !document.hidden) {
-      clock = (clock + dt) % tl.end;
-      render(clock);
+    if (!stopped()) {
+      // the sound leads; until it starts (loading) the picture waits
+      if (sound) clock = Math.min(sound.currentTime, tl.end - 0.01);
+      else clock = (clock + dt) % tl.end;
+      show(clock);
     }
     requestAnimationFrame(frame);
   }
@@ -528,15 +504,9 @@ export function runDemo(root: HTMLElement) {
     prev = performance.now();
     requestAnimationFrame(frame);
   }
-  new IntersectionObserver((e) => {
-    visible = e[0].isIntersecting;
-    if (visible) start();
-    else running = false;
-  }).observe(root);
-  render(0);
 
   el.pause.hidden = false;
-  const sync = () => {
+  function sync() {
     const label = paused ? el.pause.dataset.playLabel! : el.pause.dataset.pauseLabel!;
     el.pause.setAttribute("aria-label", label);
     el.pause.title = label;
@@ -544,23 +514,71 @@ export function runDemo(root: HTMLElement) {
     q("[data-icon-pause]").toggleAttribute("hidden", paused);
     q("[data-icon-play]").toggleAttribute("hidden", !paused);
     q("[data-pause-text]").textContent = label;
-  };
+    el.listen.toggleAttribute("data-on", !!sound);
+    el.listenText.textContent = sound ? el.listen.dataset.mute! : el.listen.dataset.listen!;
+    if (sound) {
+      if (stopped()) sound.pause();
+      else if (sound.paused && !sound.ended) {
+        const playing = sound;
+        playing.play().catch((e) => {
+          // pause() before it began is not a failure; no file or no permission is
+          if (e?.name !== "AbortError" && sound === playing) silence();
+        });
+      }
+    }
+  }
+  /** Back to the silent loop, from wherever it is. */
+  function silence() {
+    const old = sound;
+    sound = null;
+    old?.pause();
+    if (reduce.matches) paused = true;
+    sayStep();
+    sync();
+  }
+
+  function jump(t: number) {
+    clock = t;
+    if (sound) sound.currentTime = t;
+    show(clock);
+  }
+
+  new IntersectionObserver((e) => {
+    visible = e[0].isIntersecting;
+    if (visible) start();
+    else running = false;
+    sync();
+  }).observe(root);
+  document.addEventListener("visibilitychange", sync);
+  show(clock);
   sync();
-  stepBtns.forEach((b) =>
-    b.addEventListener("click", () => {
-      clock = stepStart(clock, Number(b.dataset.step));
-      render(clock);
-    }),
-  );
+
+  stepBtns.forEach((b) => b.addEventListener("click", () => jump(stepStart(clock, Number(b.dataset.step)))));
   el.pause.addEventListener("click", () => {
     paused = !paused;
     sync();
   });
+  el.listen.addEventListener("click", () => {
+    if (sound) return silence();
+    document.dispatchEvent(new CustomEvent("engram:sound", { detail: root }));
+    const track = new Audio(root.dataset.audio);
+    sound = track;
+    track.addEventListener("ended", () => {
+      if (sound !== track) return;
+      silence();
+      jump(0);
+    });
+    track.addEventListener("error", () => sound === track && silence());
+    paused = false;
+    jump(0);
+    sync();
+  });
+  document.addEventListener("engram:sound", (e) => {
+    if (sound && (e as CustomEvent).detail !== root) silence();
+  });
   reduce.addEventListener?.("change", () => {
-    if (reduce.matches) {
-      paused = true;
-      sync();
-      still();
-    }
+    paused = reduce.matches;
+    show(clock);
+    sync();
   });
 }

@@ -60,17 +60,20 @@
       {
         "q": "Che cosa secerne il pancreas?",
         "a": "Insulina, glucagone ed enzimi digestivi.",
-        "good": true
+        "good": true,
+        "said": "Insulina, glucagone... ed enzimi digestivi."
       },
       {
         "q": "Quale ormone abbassa la glicemia?",
         "a": "L'insulina.",
-        "good": false
+        "good": false,
+        "said": "Ehm... il glucagone?"
       },
       {
         "q": "Dove viene prodotta la bile?",
         "a": "Nel fegato.",
-        "good": true
+        "good": true,
+        "said": "Nel fegato."
       }
     ],
     "steps": [
@@ -91,7 +94,9 @@
         "say": "Se sbagli, senti la risposta e la carta torna nel mazzo."
       }
     ],
-    "stepsLabel": "Passaggi di una carta"
+    "stepsLabel": "Passaggi di una carta",
+    "listen": "Ascolta questa sessione",
+    "mute": "Disattiva audio"
   },
   "manifesto": {
     "title": "La sai e se ne va. La sbagli e torna.",

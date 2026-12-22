@@ -60,17 +60,20 @@
       {
         "q": "What does the pancreas secrete?",
         "a": "Insulin, glucagon and digestive enzymes.",
-        "good": true
+        "good": true,
+        "said": "Insulin, glucagon... and enzymes for digestion."
       },
       {
         "q": "Which hormone lowers blood sugar?",
         "a": "Insulin.",
-        "good": false
+        "good": false,
+        "said": "Um... glucagon?"
       },
       {
         "q": "Where is bile made?",
         "a": "In the liver.",
-        "good": true
+        "good": true,
+        "said": "In the liver."
       }
     ],
     "steps": [
@@ -91,7 +94,9 @@
         "say": "Miss it and you hear the answer; the card goes back into the deck."
       }
     ],
-    "stepsLabel": "Steps of a card"
+    "stepsLabel": "Steps of a card",
+    "listen": "Hear this session",
+    "mute": "Mute"
   },
   "manifesto": {
     "title": "Know it and it goes. Miss it and it comes back.",

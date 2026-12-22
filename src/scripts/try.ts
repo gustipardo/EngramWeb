@@ -364,7 +364,14 @@ export function runTry(root: HTMLElement) {
     setState("end");
   }
 
+  /** One demo sounds at a time (the hero's session is the other one). */
+  const claimSound = () => document.dispatchEvent(new CustomEvent("engram:sound", { detail: root }));
+  document.addEventListener("engram:sound", (e) => {
+    if ((e as CustomEvent).detail !== root) quiet();
+  });
+
   function start() {
+    claimSound();
     audio.unlock();
     at = 0;
     score = 0;
@@ -379,6 +386,7 @@ export function runTry(root: HTMLElement) {
   $("[data-start]").addEventListener("click", start);
   $("[data-again]").addEventListener("click", start);
   el.next.addEventListener("click", () => {
+    claimSound();
     audio.unlock();
     advance();
   });
@@ -392,6 +400,7 @@ export function runTry(root: HTMLElement) {
   el.mic.addEventListener("click", () => {
     if (root.hasAttribute("data-busy")) return;
     if (root.hasAttribute("data-listening")) return audio.finishAnswer();
+    claimSound();
     audio.unlock();
     turn++; // cuts the tutor short if still reading
     audio.stop();
@@ -427,9 +436,9 @@ export function runTry(root: HTMLElement) {
     el.sound.title = label;
     if (audio.muted && tape.who === "t") audio.stop();
   });
-  // leaving the tab closes the microphone and the tutor; the card waits
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden || state === "intro" || state === "end") return;
+  /** Closes the microphone and hushes the tutor; the card waits. */
+  function quiet() {
+    if (state === "intro" || state === "end") return;
     handsFree = false;
     if (root.hasAttribute("data-busy")) return;
     turn++;
@@ -438,6 +447,9 @@ export function runTry(root: HTMLElement) {
     tape.who = null;
     if (state === "answer") say("ready");
     else peel(1);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) quiet();
   });
   document.addEventListener("engram:theme", () => tape.readColours());
 

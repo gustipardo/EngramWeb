@@ -60,17 +60,20 @@
       {
         "q": "¿Qué secreta el páncreas?",
         "a": "Insulina, glucagón y enzimas digestivas.",
-        "good": true
+        "good": true,
+        "said": "Insulina, glucagón... y enzimas digestivas."
       },
       {
         "q": "¿Qué hormona baja la glucosa en sangre?",
         "a": "La insulina.",
-        "good": false
+        "good": false,
+        "said": "Eh... ¿el glucagón?"
       },
       {
         "q": "¿Dónde se produce la bilis?",
         "a": "En el hígado.",
-        "good": true
+        "good": true,
+        "said": "En el hígado."
       }
     ],
     "steps": [
@@ -91,7 +94,9 @@
         "say": "Si fallaste, escuchás la respuesta y la tarjeta vuelve al mazo."
       }
     ],
-    "stepsLabel": "Pasos de una tarjeta"
+    "stepsLabel": "Pasos de una tarjeta",
+    "listen": "Escuchar esta sesión",
+    "mute": "Silenciar"
   },
   "manifesto": {
     "title": "Las que sabés se van. Las que fallás vuelven.",

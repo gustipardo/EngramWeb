@@ -60,17 +60,20 @@
       {
         "q": "Què secreta el pàncrees?",
         "a": "Insulina, glucagó i enzims digestius.",
-        "good": true
+        "good": true,
+        "said": "Insulina, glucagó... i enzims digestius."
       },
       {
         "q": "Quina hormona fa baixar el sucre en sang?",
         "a": "La insulina.",
-        "good": false
+        "good": false,
+        "said": "Eh... el glucagó?"
       },
       {
         "q": "On es produeix la bilis?",
         "a": "Al fetge.",
-        "good": true
+        "good": true,
+        "said": "Al fetge."
       }
     ],
     "steps": [
@@ -91,7 +94,9 @@
         "say": "Si falles, sents la resposta i la targeta torna al paquet."
       }
     ],
-    "stepsLabel": "Passos d'una targeta"
+    "stepsLabel": "Passos d'una targeta",
+    "listen": "Escolta aquesta sessió",
+    "mute": "Silencia"
   },
   "manifesto": {
     "title": "Si la saps, se'n va. Si falles, torna.",

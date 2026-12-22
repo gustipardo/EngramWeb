@@ -60,17 +60,20 @@
       {
         "q": "Que sécrète le pancréas ?",
         "a": "De l'insuline, du glucagon et des enzymes digestives.",
-        "good": true
+        "good": true,
+        "said": "De l'insuline, du glucagon... et des enzymes digestives."
       },
       {
         "q": "Quelle hormone fait baisser la glycémie ?",
         "a": "L'insuline.",
-        "good": false
+        "good": false,
+        "said": "Euh... le glucagon ?"
       },
       {
         "q": "Où la bile est-elle produite ?",
         "a": "Dans le foie.",
-        "good": true
+        "good": true,
+        "said": "Dans le foie."
       }
     ],
     "steps": [
@@ -91,7 +94,9 @@
         "say": "Si tu te trompes, tu entends la réponse et la carte retourne dans le paquet."
       }
     ],
-    "stepsLabel": "Étapes d'une carte"
+    "stepsLabel": "Étapes d'une carte",
+    "listen": "Écouter cette session",
+    "mute": "Couper le son"
   },
   "manifesto": {
     "title": "Tu la sais, elle part. Tu la rates, elle revient.",
