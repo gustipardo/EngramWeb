@@ -79,6 +79,8 @@ export class TryAudio {
   private meter: { node: AnalyserNode; buf: Float32Array<ArrayBuffer> } | null = null;
   private stopClip: (() => void) | null = null;
   private stopRecording: ((keep: boolean) => void) | null = null;
+  /** counts stop() calls: a clip still loading when one comes must not sound after it */
+  private stops = 0;
   muted = false;
 
   /** Inside a tap: browsers only let a page make sound from one. */
@@ -106,8 +108,9 @@ export class TryAudio {
   /** Plays to the end, or until stop(). Muted or missing clips are skipped. */
   async play(name: string) {
     if (this.muted || !this.ctx) return;
+    const stops = this.stops;
     const buffer = await this.load(name);
-    if (!buffer || this.muted) return;
+    if (!buffer || this.muted || stops !== this.stops) return;
     const ctx = this.ctx;
     await new Promise<void>((done) => {
       const src = ctx.createBufferSource();
@@ -216,6 +219,7 @@ export class TryAudio {
 
   /** Silence everything: another card, another topic, the tab went away. */
   stop() {
+    this.stops++;
     this.stopClip?.();
     this.stopRecording?.(false);
   }

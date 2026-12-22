@@ -8,6 +8,9 @@
  * The first answer needs a tap on the microphone. After one spoken answer the next cards
  * open it on their own, so the rest is hands-free. `turn` numbers every change of card:
  * whatever finishes late for an older one is dropped.
+ *
+ * Scrolled away, in a hidden tab or with the hero sounding, the session rests: no voice, no
+ * microphone, no next card. It stays on the card and goes on when the visitor taps.
  */
 import { reduceMotion } from "./musgo";
 import { foldSticker } from "./peel";
@@ -156,6 +159,8 @@ export function runTry(root: HTMLElement) {
   let turn = 0;
   let handsFree = false;
   let misheard = 0;
+  /** nobody is here: nothing sounds until the visitor touches a control */
+  let resting = false;
   let state: "intro" | "answer" | "feedback" | "end" = "intro";
   const pick: Record<string, number> = {};
 
@@ -179,7 +184,7 @@ export function runTry(root: HTMLElement) {
     const mine = turn;
     for (const [i, name] of names.entries()) {
       if (i) await wait(350);
-      if (mine !== turn) return;
+      if (mine !== turn || resting) return;
       tape.who = "t";
       await audio.play(name);
       if (mine === turn) tape.who = null;
@@ -367,7 +372,10 @@ export function runTry(root: HTMLElement) {
   }
 
   /** One demo sounds at a time (the hero's session is the other one). */
-  const claimSound = () => document.dispatchEvent(new CustomEvent("engram:sound", { detail: root }));
+  const claimSound = () => {
+    resting = false;
+    document.dispatchEvent(new CustomEvent("engram:sound", { detail: root }));
+  };
   document.addEventListener("engram:sound", (e) => {
     if ((e as CustomEvent).detail !== root) quiet();
   });
@@ -432,6 +440,7 @@ export function runTry(root: HTMLElement) {
     const text = el.input.value.trim();
     if (!text || root.hasAttribute("data-busy")) return;
     hush();
+    claimSound();
     void check({ text });
   });
   // someone who starts typing is not talking: close the microphone
@@ -456,10 +465,12 @@ export function runTry(root: HTMLElement) {
     tape.who = null;
     handsFree = false;
   }
-  /** Leaving the page or another demo sounding: the card waits. */
+  /** Out of sight, leaving the page or another demo sounding: the card waits. */
   function quiet() {
     if (state === "intro" || state === "end") return;
+    resting = true;
     handsFree = false;
+    // an answer being graded still gets its stamp, in silence
     if (root.hasAttribute("data-busy")) return;
     hush();
     if (state === "answer") say("ready");
@@ -469,6 +480,14 @@ export function runTry(root: HTMLElement) {
     if (document.hidden) quiet();
   });
   document.addEventListener("engram:theme", () => tape.readColours());
+
+  /* ---- scrolled away: less than a quarter of the panel left under the header ---- */
+  new IntersectionObserver(
+    (e) => {
+      if (e[e.length - 1].intersectionRatio < 0.25) quiet();
+    },
+    { rootMargin: "-64px 0px 0px 0px", threshold: [0, 0.25] },
+  ).observe(root);
 
   /* ---- tape: only while a card is up and on screen ---- */
   let visible = false;
