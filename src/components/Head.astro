@@ -65,10 +65,6 @@ const cjkFamily = cjk[lang.slice(0, 2)];
       document.dispatchEvent(new CustomEvent('engram:theme'));
     }
     window.engramTheme = {
-      setMode: function (m) {
-        put('engram-mode', m === 'day' || m === 'night' ? m : null);
-        apply();
-      },
       toggleNight: function () {
         var want = d.getAttribute('data-night') === '1' ? 'day' : 'night';
         put('engram-mode', want === (mq.matches ? 'night' : 'day') ? null : want);

@@ -8,7 +8,6 @@
     "home": "Engram home",
     "session": "How it works",
     "decks": "Decks",
-    "musgo": "Musgo",
     "pricing": "Pricing",
     "faq": "FAQ",
     "cta": "Get Engram",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "Hear this session",
-    "mute": "Mute"
+    "mute": "Mute",
+    "steps": [
+      {
+        "name": "Question",
+        "say": "It reads you the card, in the deck's language."
+      },
+      {
+        "name": "You answer",
+        "say": "Out loud, in your own words."
+      },
+      {
+        "name": "Grading",
+        "say": "A synonym counts. A missing fact doesn't."
+      },
+      {
+        "name": "Feedback",
+        "say": "Miss it and you hear the answer; the card goes back into the deck."
+      }
+    ],
+    "stepsLabel": "Steps of a card"
   },
   "manifesto": {
     "title": "Know it and it goes. Miss it and it comes back."
@@ -90,7 +108,9 @@
       "I was right",
       "Archive this card",
       "Let's stop here"
-    ]
+    ],
+    "hint": "One of them lowers blood sugar.",
+    "recap": "6 known"
   },
   "decks": {
     "title": "Bring your decks, or make new ones.",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "Mitochondria",
     "aiExample": "AWS Solutions Architect exam in 3 weeks"
-  },
-  "musgo": {
-    "title": "Meet Musgo.",
-    "body": "If you want, he reminds you to study: once a day at most, and only when cards are waiting.",
-    "tap": "Say hi to Musgo",
-    "recapLabel": "Session complete",
-    "recapKnown": "6 known",
-    "recapRows": [
-      "2 tomorrow",
-      "3 in 4 days",
-      "1 in 12 days"
-    ],
-    "modesTitle": "Day or night.",
-    "modes": {
-      "day": "Day",
-      "night": "Night",
-      "system": "System"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "Do I need AnkiDroid?",
-        "answer": "No. You can make decks in Engram, or have Musgo write one from your notes. If you already use AnkiDroid, Engram can study those decks too."
+        "answer": "No. You can make decks in Engram, or have AI write one from your notes. If you already use AnkiDroid, Engram can study those decks too."
       },
       {
         "question": "Does it change my Anki collection?",

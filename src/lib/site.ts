@@ -15,10 +15,6 @@ export const PLAY_URL = "";
  * Layout.astro when the Play Console price exists.
  */
 
-/** Day / night choices, as in the app's Account (Day / Night / System). */
-export const MODES = ["day", "night", "system"] as const;
-export type Mode = (typeof MODES)[number];
-
 /**
  * Where every download button goes: the Play listing once it exists; until then a mail
  * to support asking to join the closed test (the button says so: nav.ctaEarly).

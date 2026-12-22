@@ -8,7 +8,6 @@
     "home": "Início do Engram",
     "session": "Como funciona",
     "decks": "Baralhos",
-    "musgo": "Musgo",
     "pricing": "Preços",
     "faq": "Perguntas",
     "cta": "Baixar o Engram",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "Ouvir esta sessão",
-    "mute": "Silenciar"
+    "mute": "Silenciar",
+    "steps": [
+      {
+        "name": "Pergunta",
+        "say": "Ele lê o cartão para você, no idioma do baralho."
+      },
+      {
+        "name": "Você responde",
+        "say": "Em voz alta, com suas palavras."
+      },
+      {
+        "name": "Correção",
+        "say": "Um sinônimo vale. Um dado faltando, não."
+      },
+      {
+        "name": "Retorno",
+        "say": "Se errar, você ouve a resposta e o cartão volta para o baralho."
+      }
+    ],
+    "stepsLabel": "Etapas de um cartão"
   },
   "manifesto": {
     "title": "Acertou, ele sai. Errou, ele volta."
@@ -90,7 +108,9 @@
       "Eu acertei",
       "Arquiva esse cartão",
       "Vamos parar por aqui"
-    ]
+    ],
+    "hint": "Uma delas reduz o açúcar no sangue.",
+    "recap": "6 sabidos"
   },
   "decks": {
     "title": "Traga seus baralhos ou crie novos.",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "Mitocôndria",
     "aiExample": "Prova de AWS Solutions Architect em 3 semanas"
-  },
-  "musgo": {
-    "title": "Este é o Musgo.",
-    "body": "Se você quiser, ele lembra você de estudar: no máximo uma vez por dia, e só quando há cartões esperando.",
-    "tap": "Diga oi para o Musgo",
-    "recapLabel": "Sessão concluída",
-    "recapKnown": "6 sabidos",
-    "recapRows": [
-      "2 amanhã",
-      "3 em 4 dias",
-      "1 em 12 dias"
-    ],
-    "modesTitle": "Dia ou noite.",
-    "modes": {
-      "day": "Dia",
-      "night": "Noite",
-      "system": "Sistema"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "Preciso do AnkiDroid?",
-        "answer": "Não. Você pode criar baralhos no Engram ou pedir ao Musgo que escreva um a partir das suas anotações. Se você já usa o AnkiDroid, o Engram também pode estudar esses baralhos."
+        "answer": "Não. Você pode criar baralhos no Engram ou pedir à IA que escreva um a partir das suas anotações. Se você já usa o AnkiDroid, o Engram também pode estudar esses baralhos."
       },
       {
         "question": "Ele altera minha coleção do Anki?",

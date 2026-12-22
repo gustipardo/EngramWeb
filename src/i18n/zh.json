@@ -8,7 +8,6 @@
     "home": "Engram 首页",
     "session": "怎么用",
     "decks": "牌组",
-    "musgo": "Musgo",
     "pricing": "价格",
     "faq": "常见问题",
     "cta": "获取 Engram",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "听听这次学习",
-    "mute": "静音"
+    "mute": "静音",
+    "steps": [
+      {
+        "name": "提问",
+        "say": "用牌组的语言给你读卡片。"
+      },
+      {
+        "name": "你回答",
+        "say": "开口说，用你自己的话。"
+      },
+      {
+        "name": "评分",
+        "say": "同义词算对。漏掉要点不算。"
+      },
+      {
+        "name": "反馈",
+        "say": "答错就会听到答案，卡片放回牌组。"
+      }
+    ],
+    "stepsLabel": "一张卡片的步骤"
   },
   "manifesto": {
     "title": "会了就过，错了再来。"
@@ -90,7 +108,9 @@
       "我答对了",
       "把这张归档",
       "就到这儿吧"
-    ]
+    ],
+    "hint": "其中一种能降低血糖。",
+    "recap": "6 张已掌握"
   },
   "decks": {
     "title": "带上你的牌组，或者做新的。",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "线粒体",
     "aiExample": "3 周后的 AWS 解决方案架构师考试"
-  },
-  "musgo": {
-    "title": "认识一下 Musgo。",
-    "body": "如果你愿意，他会提醒你学习：每天最多一次，而且只在有卡片等着你时。",
-    "tap": "跟 Musgo 打个招呼",
-    "recapLabel": "学习完成",
-    "recapKnown": "6 张已掌握",
-    "recapRows": [
-      "2 张明天",
-      "3 张 4 天后",
-      "1 张 12 天后"
-    ],
-    "modesTitle": "日间或夜间。",
-    "modes": {
-      "day": "日间",
-      "night": "夜间",
-      "system": "跟随系统"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "我需要 AnkiDroid 吗？",
-        "answer": "不需要。你可以在 Engram 里做牌组，或者让 Musgo 根据你的笔记写一个。如果你已经在用 AnkiDroid，Engram 也能学那些牌组。"
+        "answer": "不需要。你可以在 Engram 里做牌组，或者让 AI 根据你的笔记写一个。如果你已经在用 AnkiDroid，Engram 也能学那些牌组。"
       },
       {
         "question": "它会改动我的 Anki 收藏吗？",

@@ -8,7 +8,6 @@
     "home": "Inicio de Engram",
     "session": "Cómo funciona",
     "decks": "Mazos",
-    "musgo": "Musgo",
     "pricing": "Precio",
     "faq": "Preguntas",
     "cta": "Conseguí Engram",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "Escuchar esta sesión",
-    "mute": "Silenciar"
+    "mute": "Silenciar",
+    "steps": [
+      {
+        "name": "Pregunta",
+        "say": "Te lee la tarjeta, en el idioma del mazo."
+      },
+      {
+        "name": "Respondés",
+        "say": "En voz alta, con tus palabras."
+      },
+      {
+        "name": "Evalúa",
+        "say": "Un sinónimo vale. Que falte un dato, no."
+      },
+      {
+        "name": "Devolución",
+        "say": "Si fallaste, escuchás la respuesta y la tarjeta vuelve al mazo."
+      }
+    ],
+    "stepsLabel": "Pasos de una tarjeta"
   },
   "manifesto": {
     "title": "Las que sabés se van. Las que fallás vuelven."
@@ -90,7 +108,9 @@
       "Estaba bien",
       "Archivá esta tarjeta",
       "Terminemos acá"
-    ]
+    ],
+    "hint": "Una de ellas baja el azúcar en sangre.",
+    "recap": "6 sabidas"
   },
   "decks": {
     "title": "Traé tus mazos, o armá nuevos.",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "Mitocondria",
     "aiExample": "Examen AWS Solutions Architect en 3 semanas"
-  },
-  "musgo": {
-    "title": "Te presentamos a Musgo.",
-    "body": "Si querés, te avisa para estudiar: como mucho una vez por día y solo cuando hay tarjetas esperando.",
-    "tap": "Saludá a Musgo",
-    "recapLabel": "Sesión completada",
-    "recapKnown": "6 sabidas",
-    "recapRows": [
-      "2 mañana",
-      "3 en 4 días",
-      "1 en 12 días"
-    ],
-    "modesTitle": "De día o de noche.",
-    "modes": {
-      "day": "Día",
-      "night": "Noche",
-      "system": "Sistema"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "¿Necesito AnkiDroid?",
-        "answer": "No. Podés armar mazos en Engram o pedirle a Musgo que escriba uno con tus apuntes. Si ya usás AnkiDroid, Engram también estudia esos mazos."
+        "answer": "No. Podés armar mazos en Engram o pedirle a la IA que escriba uno con tus apuntes. Si ya usás AnkiDroid, Engram también estudia esos mazos."
       },
       {
         "question": "¿Modifica mi colección de Anki?",

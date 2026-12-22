@@ -8,7 +8,6 @@
     "home": "Inici d'Engram",
     "session": "Com funciona",
     "decks": "Paquets",
-    "musgo": "Musgo",
     "pricing": "Preus",
     "faq": "Preguntes",
     "cta": "Aconsegueix Engram",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "Escolta aquesta sessió",
-    "mute": "Silencia"
+    "mute": "Silencia",
+    "steps": [
+      {
+        "name": "Pregunta",
+        "say": "Et llegeix la targeta, en l'idioma del paquet."
+      },
+      {
+        "name": "Respons",
+        "say": "En veu alta, amb les teves paraules."
+      },
+      {
+        "name": "Correcció",
+        "say": "Un sinònim compta. Una dada que falta, no."
+      },
+      {
+        "name": "Valoració",
+        "say": "Si falles, sents la resposta i la targeta torna al paquet."
+      }
+    ],
+    "stepsLabel": "Passos d'una targeta"
   },
   "manifesto": {
     "title": "Si la saps, se'n va. Si falles, torna."
@@ -90,7 +108,9 @@
       "Estava bé",
       "Arxiva aquesta targeta",
       "Ho deixem aquí"
-    ]
+    ],
+    "hint": "Una d'elles fa baixar el sucre en sang.",
+    "recap": "6 sabudes"
   },
   "decks": {
     "title": "Porta els teus paquets, o fes-ne de nous.",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "Mitocondris",
     "aiExample": "Examen d'AWS Solutions Architect d'aquí a 3 setmanes"
-  },
-  "musgo": {
-    "title": "Et presentem en Musgo.",
-    "body": "Si vols, et recorda que estudiïs: com a màxim un cop al dia, i només quan hi ha targetes esperant.",
-    "tap": "Saluda en Musgo",
-    "recapLabel": "Sessió completada",
-    "recapKnown": "6 sabudes",
-    "recapRows": [
-      "2 demà",
-      "3 d'aquí a 4 dies",
-      "1 d'aquí a 12 dies"
-    ],
-    "modesTitle": "Dia o nit.",
-    "modes": {
-      "day": "Dia",
-      "night": "Nit",
-      "system": "Sistema"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "Em cal AnkiDroid?",
-        "answer": "No. Pots fer paquets a Engram, o demanar a en Musgo que n'escrigui un a partir dels teus apunts. Si ja fas servir AnkiDroid, Engram també pot estudiar aquells paquets."
+        "answer": "No. Pots fer paquets a Engram, o demanar a la IA que n'escrigui un a partir dels teus apunts. Si ja fas servir AnkiDroid, Engram també pot estudiar aquells paquets."
       },
       {
         "question": "Canvia la meva col·lecció d'Anki?",

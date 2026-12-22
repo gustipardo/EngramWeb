@@ -8,7 +8,6 @@
     "home": "Accueil Engram",
     "session": "Comment ça marche",
     "decks": "Paquets",
-    "musgo": "Musgo",
     "pricing": "Tarifs",
     "faq": "FAQ",
     "cta": "Obtenir Engram",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "Écouter cette session",
-    "mute": "Couper le son"
+    "mute": "Couper le son",
+    "steps": [
+      {
+        "name": "Question",
+        "say": "Il te lit la carte, dans la langue du paquet."
+      },
+      {
+        "name": "Ta réponse",
+        "say": "À voix haute, avec tes propres mots."
+      },
+      {
+        "name": "Correction",
+        "say": "Un synonyme compte. Un fait manquant, non."
+      },
+      {
+        "name": "Retour",
+        "say": "Si tu te trompes, tu entends la réponse et la carte retourne dans le paquet."
+      }
+    ],
+    "stepsLabel": "Étapes d'une carte"
   },
   "manifesto": {
     "title": "Tu la sais, elle part. Tu la rates, elle revient."
@@ -90,7 +108,9 @@
       "J'avais raison",
       "Archive cette carte",
       "On s'arrête là"
-    ]
+    ],
+    "hint": "L'une d'elles fait baisser la glycémie.",
+    "recap": "6 sues"
   },
   "decks": {
     "title": "Apporte tes paquets, ou crées-en.",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "Mitochondrie",
     "aiExample": "Examen AWS Solutions Architect dans 3 semaines"
-  },
-  "musgo": {
-    "title": "Voici Musgo.",
-    "body": "Si tu veux, il te rappelle d'étudier : une fois par jour au maximum, et seulement quand des cartes t'attendent.",
-    "tap": "Dis bonjour à Musgo",
-    "recapLabel": "Session terminée",
-    "recapKnown": "6 sues",
-    "recapRows": [
-      "2 demain",
-      "3 dans 4 jours",
-      "1 dans 12 jours"
-    ],
-    "modesTitle": "Jour ou nuit.",
-    "modes": {
-      "day": "Jour",
-      "night": "Nuit",
-      "system": "Système"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "Ai-je besoin d'AnkiDroid ?",
-        "answer": "Non. Tu peux créer des paquets dans Engram, ou demander à Musgo d'en écrire un à partir de tes notes. Si tu utilises déjà AnkiDroid, Engram peut aussi réviser ces paquets."
+        "answer": "Non. Tu peux créer des paquets dans Engram, ou demander à l'IA d'en écrire un à partir de tes notes. Si tu utilises déjà AnkiDroid, Engram peut aussi réviser ces paquets."
       },
       {
         "question": "Est-ce que ça modifie ma collection Anki ?",

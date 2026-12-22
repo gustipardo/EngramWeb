@@ -8,7 +8,6 @@
     "home": "Engram 홈",
     "session": "사용 방법",
     "decks": "덱",
-    "musgo": "Musgo",
     "pricing": "요금",
     "faq": "자주 묻는 질문",
     "cta": "Engram 받기",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "이 세션 듣기",
-    "mute": "음소거"
+    "mute": "음소거",
+    "steps": [
+      {
+        "name": "질문",
+        "say": "덱의 언어로 카드를 읽어 줘요."
+      },
+      {
+        "name": "답변",
+        "say": "소리 내어, 내 말로."
+      },
+      {
+        "name": "채점",
+        "say": "동의어는 인정돼요. 빠진 사실은 인정되지 않아요."
+      },
+      {
+        "name": "피드백",
+        "say": "틀리면 답을 들려주고, 카드는 덱으로 돌아가요."
+      }
+    ],
+    "stepsLabel": "카드 한 장의 단계"
   },
   "manifesto": {
     "title": "알면 넘어가고, 틀리면 다시 와요."
@@ -90,7 +108,9 @@
       "내가 맞았어",
       "이 카드 보관해",
       "여기까지 하자"
-    ]
+    ],
+    "hint": "그중 하나는 혈당을 낮춰요.",
+    "recap": "6개 알고 있음"
   },
   "decks": {
     "title": "가진 덱을 쓰거나, 새로 만드세요.",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "미토콘드리아",
     "aiExample": "3주 뒤 AWS Solutions Architect 시험"
-  },
-  "musgo": {
-    "title": "Musgo를 소개해요.",
-    "body": "원하면 공부하라고 알려 줘요. 하루에 한 번까지만, 그리고 기다리는 카드가 있을 때만요.",
-    "tap": "Musgo에게 인사하기",
-    "recapLabel": "세션 완료",
-    "recapKnown": "6개 알고 있음",
-    "recapRows": [
-      "2개 내일",
-      "3개 4일 뒤",
-      "1개 12일 뒤"
-    ],
-    "modesTitle": "낮 또는 밤.",
-    "modes": {
-      "day": "낮",
-      "night": "밤",
-      "system": "시스템"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "AnkiDroid가 필요한가요?",
-        "answer": "아니요. Engram에서 덱을 만들거나, Musgo에게 노트로 덱을 쓰게 할 수 있어요. 이미 AnkiDroid를 쓰고 있다면 그 덱도 Engram으로 공부할 수 있어요."
+        "answer": "아니요. Engram에서 덱을 만들거나, AI에게 노트로 덱을 쓰게 할 수 있어요. 이미 AnkiDroid를 쓰고 있다면 그 덱도 Engram으로 공부할 수 있어요."
       },
       {
         "question": "내 Anki 컬렉션이 바뀌나요?",

@@ -8,7 +8,6 @@
     "home": "Home di Engram",
     "session": "Come funziona",
     "decks": "Mazzi",
-    "musgo": "Musgo",
     "pricing": "Prezzi",
     "faq": "Domande",
     "cta": "Scarica Engram",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "Ascolta questa sessione",
-    "mute": "Disattiva audio"
+    "mute": "Disattiva audio",
+    "steps": [
+      {
+        "name": "Domanda",
+        "say": "Ti legge la carta, nella lingua del mazzo."
+      },
+      {
+        "name": "Rispondi",
+        "say": "Ad alta voce, con parole tue."
+      },
+      {
+        "name": "Valutazione",
+        "say": "Un sinonimo vale. Un dato mancante no."
+      },
+      {
+        "name": "Feedback",
+        "say": "Se sbagli, senti la risposta e la carta torna nel mazzo."
+      }
+    ],
+    "stepsLabel": "Passaggi di una carta"
   },
   "manifesto": {
     "title": "La sai e se ne va. La sbagli e torna."
@@ -90,7 +108,9 @@
       "Avevo ragione",
       "Archivia questa carta",
       "Fermiamoci qui"
-    ]
+    ],
+    "hint": "Una di queste abbassa la glicemia.",
+    "recap": "6 sapute"
   },
   "decks": {
     "title": "Porta i tuoi mazzi, o creane di nuovi.",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "Mitocondri",
     "aiExample": "Esame AWS Solutions Architect tra 3 settimane"
-  },
-  "musgo": {
-    "title": "Ecco Musgo.",
-    "body": "Se vuoi, ti ricorda di studiare: al massimo una volta al giorno, e solo quando ci sono carte in attesa.",
-    "tap": "Saluta Musgo",
-    "recapLabel": "Sessione completata",
-    "recapKnown": "6 sapute",
-    "recapRows": [
-      "2 domani",
-      "3 tra 4 giorni",
-      "1 tra 12 giorni"
-    ],
-    "modesTitle": "Giorno o notte.",
-    "modes": {
-      "day": "Giorno",
-      "night": "Notte",
-      "system": "Sistema"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "Mi serve AnkiDroid?",
-        "answer": "No. Puoi creare mazzi in Engram, o farne scrivere uno a Musgo dai tuoi appunti. Se usi già AnkiDroid, Engram può studiare anche quei mazzi."
+        "answer": "No. Puoi creare mazzi in Engram, o farne scrivere uno all'IA dai tuoi appunti. Se usi già AnkiDroid, Engram può studiare anche quei mazzi."
       },
       {
         "question": "Modifica la mia raccolta di Anki?",

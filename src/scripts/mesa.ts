@@ -8,12 +8,11 @@ import { reduceMotion } from "./musgo";
 
 type ThemeApi = {
   toggleNight(): void;
-  setMode(mode: string): void;
 };
 const theme = (window as unknown as { engramTheme?: ThemeApi }).engramTheme;
 const root = document.documentElement;
 
-/* ---- day / night toggle and theme picker ---- */
+/* ---- day / night toggle ---- */
 function syncThemeControls() {
   const night = root.dataset.night === "1";
   document
@@ -22,14 +21,6 @@ function syncThemeControls() {
       b.setAttribute(
         "aria-label",
         (night ? b.dataset.labelDay : b.dataset.labelNight) || "",
-      ),
-    );
-  document
-    .querySelectorAll<HTMLElement>("[data-set-mode]")
-    .forEach((b) =>
-      b.setAttribute(
-        "aria-pressed",
-        String(b.dataset.setMode === root.dataset.mode),
       ),
     );
   const paper = getComputedStyle(root).getPropertyValue("--mesa-paper").trim();
@@ -44,11 +35,6 @@ function syncThemeControls() {
 document
   .querySelectorAll("[data-night-toggle]")
   .forEach((b) => b.addEventListener("click", () => theme?.toggleNight()));
-document
-  .querySelectorAll<HTMLElement>("[data-set-mode]")
-  .forEach((b) =>
-    b.addEventListener("click", () => theme?.setMode(b.dataset.setMode!)),
-  );
 document.addEventListener("engram:theme", syncThemeControls);
 syncThemeControls();
 

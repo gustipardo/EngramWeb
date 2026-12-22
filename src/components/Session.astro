@@ -1,10 +1,13 @@
 ---
 /**
- * Voice commands: what you can say during a session (the app's "?" sheet). How a card
- * goes is shown by the hero demo and by "try it", not repeated here.
+ * Voice commands, acted out: seven things you can say and what the card does with each
+ * (the app's "?" sheet). Choreography: src/scripts/commands.ts. The phrases are real
+ * text and buttons; the stage repeats them in pictures and is hidden from screen readers.
  */
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
+import Musgo from './Musgo.astro';
+import PixelLogo from './PixelLogo.astro';
 import SectionHead from './SectionHead.astro';
 
 interface Props {
@@ -12,30 +15,382 @@ interface Props {
 }
 const { locale } = Astro.props;
 const i = t(locale).session;
+const d = t(locale).demo;
+/** what lights up one by one: words, or characters where words have no spaces */
+const cjk = locale === 'ja' || locale === 'zh';
+const split = (s: string) => (cjk ? Array.from(s) : s.split(' ').map((w, n, all) => (n < all.length - 1 ? `${w} ` : w)));
 ---
 
-<section id="commands" class="scroll-mt-16 py-16 sm:py-24" aria-labelledby="commands-h">
-  <div class="wrap">
-    <SectionHead id="commands-h" title={i.title} />
-    <ul class="mt-10 flex flex-wrap gap-3 sm:gap-4">
-      {
-        i.commands.map((say, n) => (
-          <li class="reveal bubble" style={`transition-delay:${n * 50}ms`}>
-            {say}
-          </li>
-        ))
-      }
-    </ul>
+<section id="commands" class="mat show scroll-mt-16" aria-labelledby="commands-h">
+  <div class="wrap acts" data-commands>
+    <canvas class="wave" data-wave aria-hidden="true"></canvas>
+
+    <div class="say">
+      <SectionHead id="commands-h" title={i.title} />
+      <ul class="lines">
+        {
+          i.commands.map((say, n) => (
+            <li>
+              <button type="button" class="line" data-cmd={n} aria-pressed={n === 0 ? 'true' : 'false'}>
+                <i class="bar" data-bar aria-hidden="true" />
+                <span data-text>{split(say).map((w) => <span>{w}</span>)}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="stage" data-stage aria-hidden="true">
+      <span class="glow" data-glow></span>
+      <div class="rig" data-rig>
+        <p class="strip" data-strip>{i.hint}</p>
+        <span class="box inside" data-box></span>
+        {
+          d.cards.map((c, n) => (
+            <div class="c" data-c>
+              <div class="face icard">
+                <p class="q"><span data-q>{split(c.q).map((w) => <span>{w}</span>)}</span></p>
+                <span class="rule" />
+                <div class="ans">
+                  <p class="txt" data-ans>{c.a}</p>
+                  <svg data-sticker viewBox="0 0 216 96">
+                    <defs>
+                      <clipPath id={`cmd-peel-${n}`}><polygon data-clip points="-4000,-4000 4000,-4000 -4000,4000" /></clipPath>
+                    </defs>
+                    <g clip-path={`url(#cmd-peel-${n})`}>
+                      <rect class="st-face" x=".5" y=".5" width="215" height="95" rx="6" />
+                      <rect class="st-dash" x="7.5" y="7.5" width="201" height="81" rx="4" />
+                      <rect class="st-flap" data-flap x=".5" y=".5" width="215" height="95" rx="6" />
+                    </g>
+                  </svg>
+                </div>
+                <span class="vstamp again" data-again-stamp>AGAIN</span>
+                <span class="vstamp good" data-good-stamp>GOOD</span>
+              </div>
+              <div class="face back cardback"><PixelLogo n={48} width={92} /></div>
+            </div>
+          ))
+        }
+        <span class="box front" data-box><i class="lid l" data-lid-l></i><i class="lid r" data-lid-r></i></span>
+        <span class="hop" data-hop><Musgo size={128} /></span>
+        <p class="disp recap" data-recap>{i.recap}</p>
+      </div>
+    </div>
+
+    <canvas class="fx" data-fx aria-hidden="true"></canvas>
+    <button type="button" class="hold" data-pause data-play-label={d.play} data-pause-label={d.pause} hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon-pause><rect x="4" y="3" width="3" height="10" fill="currentColor"></rect><rect x="9" y="3" width="3" height="10" fill="currentColor"></rect></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon-play hidden><path d="M5 3l8 5-8 5z" fill="currentColor"></path></svg>
+    </button>
   </div>
 </section>
 
+<script>
+  import { runCommands } from '../scripts/commands';
+  document.querySelectorAll<HTMLElement>('[data-commands]').forEach(runCommands);
+</script>
+
 <style>
-  /* the learner's side of the talk: the voice colour of the session's tape */
-  .bubble {
-    padding: 13px 20px 14px;
-    border-radius: 22px 22px 22px 5px;
-    background: color-mix(in srgb, var(--cafe-material-voice) 13%, var(--mesa-surface));
-    border: 1px solid color-mix(in srgb, var(--cafe-material-voice) 38%, transparent);
-    font: 600 clamp(18px, 2vw, 21px) / 1.3 var(--ui);
+  .show {
+    overflow: hidden;
+  }
+  .acts {
+    position: relative;
+    display: grid;
+    gap: 8px 40px;
+    padding-block: 64px 56px;
+  }
+  @media (min-width: 1024px) {
+    .acts {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+      align-items: center;
+      padding-block: 96px;
+    }
+  }
+  .wave,
+  .fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .fx {
+    z-index: 3;
+  }
+
+  /* on a phone: title, stage, phrases */
+  .say {
+    display: contents;
+  }
+  .lines {
+    position: relative;
+    z-index: 2;
+    order: 3;
+    display: grid;
+  }
+  @media (min-width: 1024px) {
+    .say {
+      display: block;
+    }
+    .lines {
+      margin-top: 36px;
+    }
+  }
+  .line {
+    --in: 0;
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 9px 0 9px 20px;
+    border: 0;
+    background: none;
+    text-align: left;
+    font: 600 clamp(20px, 2.3vw, 28px) / 1.25 var(--ui);
+    cursor: pointer;
+  }
+  .line > span {
+    display: inline-block;
+    transform: translateX(calc(var(--in) * 8px));
+  }
+  .line > span > span {
+    --lit: 0%;
+    white-space: pre-wrap;
+    color: color-mix(in srgb, var(--cafe-material-voice) var(--lit), var(--mesa-on-felt2));
+  }
+  .line:hover > span > span {
+    color: color-mix(in srgb, var(--cafe-material-voice) var(--lit), var(--mesa-on-felt));
+  }
+  .bar {
+    position: absolute;
+    left: 0;
+    top: 9px;
+    bottom: 9px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--cafe-material-voice);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    height: 440px;
+    perspective: 1300px;
+  }
+  @media (min-width: 1024px) {
+    .stage {
+      height: 540px;
+    }
+  }
+  .glow {
+    position: absolute;
+    inset: -8% -4%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--cafe-surface) 85%, transparent), transparent);
+    opacity: 0.35;
+  }
+  :global([data-cafe='night']) .glow {
+    background: radial-gradient(closest-side, var(--cafe-halo-mid), transparent);
+  }
+  .rig {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+  }
+  .rig > * {
+    position: absolute;
+  }
+  .c {
+    width: 260px;
+    height: 330px;
+    left: -130px;
+    top: -165px;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .face {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 18px 34px -20px var(--cafe-study-card-shadow), 2px 3px 0 var(--cafe-study-card-shadow);
+  }
+  .face.back {
+    display: grid;
+    place-items: center;
+    border: 7px solid var(--mesa-surface);
+    transform: rotateY(180deg);
+  }
+  .q {
+    display: grid;
+    place-content: center;
+    height: 152px;
+    margin: 22px 20px 0;
+    font: 600 22px/1.3 var(--ui);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .q :global(span) {
+    white-space: pre-wrap;
+  }
+  .rule {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    top: 182px;
+    height: 1px;
+    background: var(--cafe-study-card-rule);
+  }
+  .ans {
+    position: absolute;
+    left: 22px;
+    top: 200px;
+    width: 216px;
+    height: 96px;
+  }
+  .txt {
+    font: 500 17px/1.35 var(--ui);
+  }
+  .ans svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+  .st-face {
+    fill: var(--cafe-study-card-button);
+    stroke: var(--cafe-study-card-button-border);
+  }
+  .st-dash {
+    fill: none;
+    stroke: color-mix(in srgb, var(--cafe-study-card-button-ink) 30%, transparent);
+    stroke-dasharray: 3 3;
+  }
+  .st-flap {
+    fill: var(--cafe-study-card-button-border);
+    stroke: color-mix(in srgb, var(--cafe-study-card-ink) 16%, transparent);
+    opacity: 0;
+  }
+  .vstamp {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    padding: 5px 7px 4px 9px;
+    border: 3px solid;
+    border-radius: var(--cafe-radius-control);
+    font: 700 24px/1 var(--mono);
+    letter-spacing: 2px;
+    opacity: 0;
+  }
+  .vstamp.again {
+    color: var(--mesa-again);
+  }
+  .vstamp.good {
+    color: var(--mesa-good);
+  }
+  .strip {
+    z-index: 5;
+    left: -122px;
+    top: -30px;
+    width: 244px;
+    min-height: 62px;
+    display: grid;
+    place-items: center;
+    padding: 12px 14px 10px;
+    border-radius: 0 0 10px 10px;
+    background: var(--cafe-back);
+    color: var(--cafe-on-back);
+    font: 600 17px/1.25 var(--ui);
+    text-align: center;
+    opacity: 0;
+  }
+  .box {
+    left: -92px;
+    top: -52px;
+    width: 184px;
+    height: 104px;
+    border-radius: 5px;
+    opacity: 0;
+    transform-origin: 50% 100%;
+  }
+  .box.inside {
+    z-index: 8;
+    background: var(--cafe-material-button-to);
+    height: 40px;
+  }
+  .box.front {
+    z-index: 30;
+    border: 1px solid var(--cafe-material-button-border);
+    background: linear-gradient(120deg, var(--cafe-material-button-from), var(--cafe-material-button-to));
+  }
+  .box.front::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    width: 52px;
+    height: 12px;
+    margin-left: -26px;
+    border-radius: 6px;
+    background: var(--cafe-material-button-border);
+  }
+  .lid {
+    position: absolute;
+    top: -9px;
+    width: 50%;
+    height: 11px;
+    border-radius: 3px;
+    background: var(--cafe-material-button-from);
+    border: 1px solid var(--cafe-material-button-border);
+  }
+  .lid.l {
+    left: -3px;
+    transform-origin: 0 100%;
+  }
+  .lid.r {
+    right: -3px;
+    transform-origin: 100% 100%;
+  }
+  .hop {
+    z-index: 40;
+    left: -64px;
+    top: -64px;
+    opacity: 0;
+  }
+  .recap {
+    z-index: 41;
+    left: -230px;
+    width: 460px;
+    top: -30px;
+    text-align: center;
+    font-size: 58px;
+    opacity: 0;
+  }
+
+  .hold {
+    position: absolute;
+    z-index: 4;
+    right: 24px;
+    bottom: 24px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--cafe-study-card-button-border);
+    border-radius: 50%;
+    background: var(--mesa-surface);
+    color: var(--mesa-ink);
+    cursor: pointer;
+  }
+  .hold[hidden] {
+    display: none;
+  }
+  .hold svg {
+    width: 15px;
+    height: 15px;
   }
 </style>

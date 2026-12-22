@@ -22,6 +22,7 @@
  * while it sounds.
  */
 
+import { foldSticker } from "./peel";
 import { wavBase64 } from "./tryAudio";
 
 type Phase = "asking" | "answer" | "evaluating" | "feedback";
@@ -325,6 +326,11 @@ class Tape {
 export function runDemo(root: HTMLElement) {
   const tl: Timeline = JSON.parse(root.dataset.session!);
   const labels: Record<Phase, [string, string]> = JSON.parse(root.dataset.phases || "{}");
+  const stepSays: string[] = JSON.parse(root.dataset.steps || "[]");
+  const STEP_OF: Record<Phase, number> = { asking: 0, answer: 1, evaluating: 2, feedback: 3 };
+  const stepBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-step]"));
+  const stepSay = root.querySelector<HTMLElement>("[data-step-say]");
+  let shownStep = -1;
   const q = <T extends Element = HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const cardEls = Array.from(root.querySelectorAll<HTMLElement>("[data-card]"));
   const segs = Array.from(q("[data-segs]").children) as HTMLElement[];
@@ -337,7 +343,6 @@ export function runDemo(root: HTMLElement) {
     pause: q<HTMLButtonElement>("[data-pause]"),
     listen: q<HTMLButtonElement>("[data-listen]"),
     listenText: q("[data-listen-text]"),
-    said: q("[data-said]"),
   };
   /** the recording, while it is being heard; the drawing follows its clock */
   let sound: HTMLAudioElement | null = null;
@@ -350,18 +355,8 @@ export function runDemo(root: HTMLElement) {
   });
 
   // the sticker's diagonal peel (CardFace.tsx), in the sticker's own 284 × 130 box
-  const SW = 284;
-  const SH = 130;
-  const DIAG = (SW + SH) / Math.SQRT2;
   function reveal(card: HTMLElement, p: number) {
-    const tt = clamp(p / 0.9);
-    const fold = DIAG - DIAG * 1.15 * (tt * tt * (3 - 2 * tt));
-    const c = fold * Math.SQRT2;
-    const B = 4000;
-    card.querySelector("[data-clip]")!.setAttribute("points", `${-B},${-B} ${c + B},${-B} ${-B},${c + B}`);
-    const flap = card.querySelector<SVGElement>("[data-flap]")!;
-    flap.setAttribute("transform", `matrix(0,-1,-1,0,${c},${c})`);
-    flap.style.opacity = p > 0 ? String(1 - clamp((tt - 0.55) / 0.3)) : "0";
+    foldSticker(card.querySelector("[data-clip]")!, card.querySelector<SVGElement>("[data-flap]")!, 284, 130, p);
     card.querySelector<HTMLElement>("[data-ans]")!.style.opacity = String(clamp(p / 0.15));
     card.querySelector<HTMLElement>("[data-q]")!.style.color =
       `color-mix(in srgb, var(--cafe-study-card-label) ${Math.round(clamp((p - 0.3) / 0.6) * 100)}%, var(--cafe-study-card-ink))`;
@@ -377,6 +372,13 @@ export function runDemo(root: HTMLElement) {
     const k = since == null ? 1 : easeOut(clamp(since / 0.3));
     s.style.opacity = String(0.95 * k);
     s.style.transform = `scale(${lerp(1.6, 1, k)})`;
+  }
+
+  /** under the phone: what the current step is about (in silence) */
+  function sayStep() {
+    if (!stepSay) return;
+    delete stepSay.dataset.who;
+    stepSay.textContent = stepSays[shownStep] ?? "";
   }
 
   let last = 0;
@@ -435,11 +437,17 @@ export function runDemo(root: HTMLElement) {
     el.ko.textContent = `✗${ko}`;
     segs.forEach((s, i) => s.classList.toggle("on", i < ok));
 
+    const step = STEP_OF[phase];
+    if (step !== shownStep) {
+      shownStep = step;
+      stepBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(i === step)));
+      if (!sound) sayStep();
+    }
     if (sound) {
       const sp = tl.speech.filter((x) => t >= x.from).pop();
-      if (sp && el.said.textContent !== sp.text) {
-        el.said.textContent = sp.text;
-        el.said.dataset.who = sp.who;
+      if (stepSay && sp && stepSay.textContent !== sp.text) {
+        stepSay.textContent = sp.text;
+        stepSay.dataset.who = sp.who;
       }
     }
 
@@ -447,6 +455,13 @@ export function runDemo(root: HTMLElement) {
     if (el.label.textContent !== label) el.label.textContent = label;
     if (el.hint.textContent !== hint) el.hint.textContent = hint;
     tape.render(t);
+  }
+
+  /** start of `step` for the card on screen at time t (phases go 4 per card, in order) */
+  function stepStart(t: number, step: number) {
+    const card = tl.deals.filter((d) => t >= d.at).length;
+    const entry = tl.phases[card * 4 + step];
+    return entry ? entry[0] + 0.01 : t;
   }
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -515,7 +530,7 @@ export function runDemo(root: HTMLElement) {
     loading = false;
     old?.pause();
     if (reduce.matches) paused = true;
-    el.said.textContent = "";
+    sayStep();
     sync();
   }
 
@@ -535,6 +550,7 @@ export function runDemo(root: HTMLElement) {
   show(clock);
   sync();
 
+  stepBtns.forEach((b) => b.addEventListener("click", () => jump(stepStart(clock, Number(b.dataset.step)))));
   el.pause.addEventListener("click", () => {
     paused = !paused;
     sync();

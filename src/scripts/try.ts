@@ -10,6 +10,7 @@
  * whatever finishes late for an older one is dropped.
  */
 import { reduceMotion } from "./musgo";
+import { foldSticker } from "./peel";
 import { canRecord, TryAudio } from "./tryAudio";
 
 const API =
@@ -186,13 +187,8 @@ export function runTry(root: HTMLElement) {
   }
 
   /* ---- the sticker's peel (hero demo / CardFace.tsx) ---- */
-  const DIAG = (284 + 104) / Math.SQRT2;
   function peel(p: number) {
-    const tt = Math.min(1, p / 0.9);
-    const c = (DIAG - DIAG * 1.15 * (tt * tt * (3 - 2 * tt))) * Math.SQRT2;
-    el.clip.setAttribute("points", `-4000,-4000 ${c + 4000},-4000 -4000,${c + 4000}`);
-    el.flap.setAttribute("transform", `matrix(0,-1,-1,0,${c},${c})`);
-    el.flap.style.opacity = p > 0 ? String(1 - Math.min(1, Math.max(0, (tt - 0.55) / 0.3))) : "0";
+    foldSticker(el.clip, el.flap, 284, 104, p);
     el.ans.style.opacity = String(Math.min(1, p / 0.15));
     el.sticker.style.display = p >= 1 ? "none" : "";
   }

@@ -8,7 +8,6 @@
     "home": "Engram Startseite",
     "session": "So funktioniert es",
     "decks": "Stapel",
-    "musgo": "Musgo",
     "pricing": "Preise",
     "faq": "FAQ",
     "cta": "Engram holen",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "Diese Sitzung anhören",
-    "mute": "Stumm schalten"
+    "mute": "Stumm schalten",
+    "steps": [
+      {
+        "name": "Frage",
+        "say": "Es liest dir die Karte vor, in der Sprache des Stapels."
+      },
+      {
+        "name": "Du antwortest",
+        "say": "Laut, mit deinen eigenen Worten."
+      },
+      {
+        "name": "Bewertung",
+        "say": "Ein Synonym zählt. Ein fehlender Fakt nicht."
+      },
+      {
+        "name": "Rückmeldung",
+        "say": "Liegst du daneben, hörst du die Antwort; die Karte geht zurück in den Stapel."
+      }
+    ],
+    "stepsLabel": "Schritte einer Karte"
   },
   "manifesto": {
     "title": "Gewusst, und sie geht. Verpasst, und sie kommt wieder."
@@ -90,7 +108,9 @@
       "Das war richtig",
       "Archivier die Karte",
       "Lass uns aufhören"
-    ]
+    ],
+    "hint": "Eines davon senkt den Blutzucker.",
+    "recap": "6 gewusst"
   },
   "decks": {
     "title": "Bring deine Stapel mit oder erstell neue.",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "Mitochondrien",
     "aiExample": "AWS Solutions Architect Prüfung in 3 Wochen"
-  },
-  "musgo": {
-    "title": "Das ist Musgo.",
-    "body": "Wenn du willst, erinnert er dich ans Lernen: höchstens einmal am Tag und nur, wenn Karten warten.",
-    "tap": "Sag Musgo Hallo",
-    "recapLabel": "Sitzung abgeschlossen",
-    "recapKnown": "6 gewusst",
-    "recapRows": [
-      "2 morgen",
-      "3 in 4 Tagen",
-      "1 in 12 Tagen"
-    ],
-    "modesTitle": "Tag oder Nacht.",
-    "modes": {
-      "day": "Tag",
-      "night": "Nacht",
-      "system": "System"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "Brauche ich AnkiDroid?",
-        "answer": "Nein. Du kannst Stapel in Engram erstellen oder Musgo einen aus deinen Notizen schreiben lassen. Wenn du AnkiDroid schon nutzt, kann Engram auch diese Stapel lernen."
+        "answer": "Nein. Du kannst Stapel in Engram erstellen oder einen von der KI aus deinen Notizen schreiben lassen. Wenn du AnkiDroid schon nutzt, kann Engram auch diese Stapel lernen."
       },
       {
         "question": "Verändert es meine Anki-Sammlung?",

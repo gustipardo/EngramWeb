@@ -8,7 +8,6 @@
     "home": "Engram-startpagina",
     "session": "Hoe het werkt",
     "decks": "Stapels",
-    "musgo": "Musgo",
     "pricing": "Prijzen",
     "faq": "Vragen",
     "cta": "Download Engram",
@@ -75,7 +74,26 @@
       }
     ],
     "listen": "Luister naar deze sessie",
-    "mute": "Geluid uit"
+    "mute": "Geluid uit",
+    "steps": [
+      {
+        "name": "Vraag",
+        "say": "Het leest je de kaart voor, in de taal van de stapel."
+      },
+      {
+        "name": "Jij antwoordt",
+        "say": "Hardop, in je eigen woorden."
+      },
+      {
+        "name": "Beoordeling",
+        "say": "Een synoniem telt. Een ontbrekend feit niet."
+      },
+      {
+        "name": "Feedback",
+        "say": "Fout? Dan hoor je het antwoord en gaat de kaart terug in de stapel."
+      }
+    ],
+    "stepsLabel": "Stappen van een kaart"
   },
   "manifesto": {
     "title": "Ken je hem, dan gaat hij weg. Mis je hem, dan komt hij terug."
@@ -90,7 +108,9 @@
       "Ik had het goed",
       "Archiveer deze kaart",
       "Laten we stoppen"
-    ]
+    ],
+    "hint": "Een ervan verlaagt de bloedsuikerspiegel.",
+    "recap": "6 gekend"
   },
   "decks": {
     "title": "Neem je stapels mee, of maak nieuwe.",
@@ -115,24 +135,6 @@
     ],
     "cardFront": "Mitochondriën",
     "aiExample": "AWS Solutions Architect-examen over 3 weken"
-  },
-  "musgo": {
-    "title": "Maak kennis met Musgo.",
-    "body": "Als je wilt, herinnert hij je eraan om te leren: hooguit één keer per dag, en alleen als er kaarten klaarliggen.",
-    "tap": "Zeg hallo tegen Musgo",
-    "recapLabel": "Sessie voltooid",
-    "recapKnown": "6 gekend",
-    "recapRows": [
-      "2 morgen",
-      "3 over 4 dagen",
-      "1 over 12 dagen"
-    ],
-    "modesTitle": "Dag of nacht.",
-    "modes": {
-      "day": "Dag",
-      "night": "Nacht",
-      "system": "Systeem"
-    }
   },
   "details": {
     "items": [
@@ -176,7 +178,7 @@
     "items": [
       {
         "question": "Heb ik AnkiDroid nodig?",
-        "answer": "Nee. Je kunt stapels maken in Engram, of Musgo er een laten schrijven uit je aantekeningen. Gebruik je AnkiDroid al, dan kan Engram die stapels ook overhoren."
+        "answer": "Nee. Je kunt stapels maken in Engram, of AI er een laten schrijven uit je aantekeningen. Gebruik je AnkiDroid al, dan kan Engram die stapels ook overhoren."
       },
       {
         "question": "Verandert het mijn Anki-collectie?",
