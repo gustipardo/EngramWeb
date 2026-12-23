@@ -177,6 +177,8 @@
 .disp {
   font-family: var(--head);
   font-weight: 500;
+  /* at large sizes Fraunces thins its strokes on its own: keep the sturdy small-size cut */
+  font-variation-settings: "opsz" 14;
   letter-spacing: -0.025em;
   line-height: 1.04;
 }
