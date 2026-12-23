@@ -6,6 +6,7 @@
  * Cards: src/lib/tryCards.json and clips: public/try/, both written by
  * App/scripts/web-demo.sh. The microphone opens only after a tap on it.
  */
+import Title from './Title.astro';
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
 import { TRY, type TryCopy } from '../i18n/try';
@@ -28,7 +29,7 @@ const topics = Object.keys(c.topics) as (keyof typeof c.topics)[];
 <section id="try" class="scroll-mt-16 rule-b py-16 sm:py-24" aria-labelledby="try-h">
   <div class="wrap grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
     <div>
-      <h2 id="try-h" class="disp text-[clamp(32px,4.4vw,52px)]">{c.title}</h2>
+      <h2 id="try-h" class="disp text-[clamp(32px,4.4vw,52px)]"><Title text={c.title} /></h2>
     </div>
 
     <div class="table mat scroll-mt-20" data-try data-state="intro" data-locale={locale} data-cards={JSON.stringify(decks)} data-status={JSON.stringify(c.status)}>
@@ -87,7 +88,7 @@ const topics = Object.keys(c.topics) as (keyof typeof c.topics)[];
 
         <div class="result when-end">
           <Musgo size={92} />
-          <p class="disp score" aria-label={c.scoreLabel}><span data-score>0</span>/3</p>
+          <p class="pixel-type score" aria-label={c.scoreLabel}><span data-score>0</span>/3</p>
           <p class="text-[20px] font-semibold">{c.end}</p>
         </div>
       </div>

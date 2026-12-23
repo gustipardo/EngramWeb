@@ -1,0 +1,9 @@
+---
+/** A heading's words: what is between asterisks («Study your flashcards *out loud.*») is set in pixels. */
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split('*');
+---
+
+{parts.map((p, n) => (n % 2 ? <span class="pixel-type">{p}</span> : p))}

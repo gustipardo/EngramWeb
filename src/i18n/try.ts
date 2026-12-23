@@ -8,7 +8,7 @@ import type { Locale } from './index';
 
 const es = {
   hero: 'Probar con tu voz',
-  title: 'Probalo con tu voz.',
+  title: 'Probalo con *tu voz.*',
   topics: { medicine: 'Medicina', languages: 'Inglés', world: 'Cultura general' },
   answer: 'Respuesta',
   sticker: 'Decí tu respuesta',
@@ -45,7 +45,7 @@ const es = {
 
 const en: typeof es = {
   hero: 'Try it with your voice',
-  title: 'Try it with your voice.',
+  title: 'Try it with *your voice.*',
   topics: { medicine: 'Medicine', languages: 'Spanish', world: 'General knowledge' },
   answer: 'Answer',
   sticker: 'Say your answer',

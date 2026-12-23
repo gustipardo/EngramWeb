@@ -19,11 +19,13 @@
   --ui: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --wordmark: "Fraunces", Georgia, serif;
+  --head: var(--wordmark);
 }
 
-/* Doto draws Latin only: Russian headings use Geist Mono (it has Cyrillic); Japanese,
+/* Fraunces and Doto draw Latin only: Russian uses Geist and Geist Mono (they have Cyrillic); Japanese,
    Korean and Chinese use Noto Sans (loaded by Head.astro on those pages only). */
 :root:lang(ru) {
+  --head: var(--ui);
   --disp: "Geist Mono", ui-monospace, monospace;
 }
 :root:lang(ja) {
@@ -39,6 +41,7 @@
 :root:lang(ko),
 :root:lang(zh-Hans) {
   --disp: var(--cjk), system-ui, sans-serif;
+  --head: var(--disp);
   --ui: "Geist", var(--cjk), system-ui, sans-serif;
   --mono: "Geist Mono", var(--cjk), ui-monospace, monospace;
 }
@@ -51,10 +54,16 @@
 :root:lang(ko) .disp,
 :root:lang(zh-Hans) .disp,
 :root:lang(ru) .disp {
-  -webkit-text-stroke: 0; /* these are drawn by other, already heavy fonts */
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+:root:lang(ja) .pixel-type,
+:root:lang(ko) .pixel-type,
+:root:lang(zh-Hans) .pixel-type,
+:root:lang(ru) .pixel-type {
   letter-spacing: 0;
   word-spacing: 0;
-  line-height: 1.15;
 }
 
 /* ---------- roles → café tokens (App/src/theme/mesaTheme.ts does the same) ---------- */
@@ -164,16 +173,20 @@
 }
 
 /* ---------- type ---------- */
+/* headings: the wordmark's letter, easy to read in a full sentence */
 .disp {
+  font-family: var(--head);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+/* pixels: two or three words of a heading (Title.astro) and big numbers, never a sentence */
+.pixel-type {
   font-family: var(--disp);
   font-weight: 900;
-  /* Doto at its heaviest is still one pixel thick, with gaps between pixels, and spaced like
-     a typewriter: words fall apart. The stroke joins the pixels and thickens the letter;
-     the spacing brings the word together. In em, so it holds at every size. */
-  -webkit-text-stroke: 0.046em currentColor;
-  letter-spacing: 0.026em;
-  word-spacing: -0.24em;
-  line-height: 1.02;
+  letter-spacing: -0.03em;
+  word-spacing: -0.2em;
+  white-space: nowrap;
 }
 .kicker {
   font: 500 11.5px/1.4 var(--mono);
