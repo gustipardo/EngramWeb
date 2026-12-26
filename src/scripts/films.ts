@@ -133,7 +133,7 @@ function minutes(root: HTMLElement) {
   const amount = root.querySelector<HTMLElement>("[data-amount]")!;
   const total = Number(amount.textContent);
   const ink = new Ink(root.querySelector<HTMLCanvasElement>("canvas")!);
-  const COLS = 40;
+  const COLS = 45;
   const ROWS = 4;
   let last = 0;
   function draw(u: number) {

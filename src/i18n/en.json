@@ -149,24 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "One balance of minutes a month.",
-    "lede": "Studying and creating decks with AI draw on the same balance of minutes.",
+    "title": "Three allowances a month.",
+    "lede": "Voice minutes, audio credits and AI decks. Using one never spends another.",
     "free": {
       "label": "Free",
-      "amount": "300",
+      "amount": "60",
       "unit": "minutes a month",
       "features": [
+        "1,500 audio credits: 1 per letter, only the first time a card is recorded",
         "1 AI-written deck a month",
         "No credit card. Sign in with Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1600",
+      "amount": "1800",
       "unit": "minutes a month",
       "price": "Price set at the Google Play launch",
       "features": [
-        "30 AI-written decks a month",
+        "20,000 audio credits",
+        "15 AI-written decks a month",
         "Cancel from Google Play"
       ]
     },
@@ -190,7 +192,7 @@
       },
       {
         "question": "Where does my voice go?",
-        "answer": "The recording of your answer goes through our server to Google Gemini, which grades it. We don't keep it, except in the closed test: with notice first, deleted after 30 days."
+        "answer": "The recording of your answer goes through our server to Google Gemini, which grades it. We don't keep it."
       },
       {
         "question": "Does it work offline?",

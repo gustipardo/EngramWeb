@@ -149,24 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Un saldo de minutos por mes.",
-    "lede": "Estudiar y crear mazos con IA gastan del mismo saldo de minutos.",
+    "title": "Tres cupos por mes.",
+    "lede": "Minutos de voz, créditos de audio y mazos con IA. Usar uno no gasta los otros.",
     "free": {
       "label": "Gratis",
-      "amount": "300",
+      "amount": "60",
       "unit": "minutos por mes",
       "features": [
+        "1.500 créditos de audio: 1 por letra, solo la primera vez que se graba una tarjeta",
         "1 mazo escrito con IA por mes",
         "Sin tarjeta de crédito. Entrás con Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1600",
+      "amount": "1800",
       "unit": "minutos por mes",
       "price": "Precio al lanzar en Google Play",
       "features": [
-        "30 mazos escritos con IA por mes",
+        "20.000 créditos de audio",
+        "15 mazos escritos con IA por mes",
         "Se cancela desde Google Play"
       ]
     },
@@ -190,7 +192,7 @@
       },
       {
         "question": "¿Adónde va mi voz?",
-        "answer": "La grabación de tu respuesta pasa por nuestro servidor a Google Gemini, que la evalúa. No la guardamos, salvo en la prueba cerrada: con aviso previo y borrado a los 30 días."
+        "answer": "La grabación de tu respuesta pasa por nuestro servidor a Google Gemini, que la evalúa. No la guardamos."
       },
       {
         "question": "¿Funciona sin internet?",

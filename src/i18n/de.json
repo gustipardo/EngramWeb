@@ -149,24 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Ein Minutenguthaben pro Monat.",
-    "lede": "Lernen und Stapel mit KI erstellen nutzen dasselbe Minutenguthaben.",
+    "title": "Drei Kontingente pro Monat.",
+    "lede": "Sprachminuten, Audio-Credits und KI-Stapel. Keins verbraucht ein anderes.",
     "free": {
       "label": "Kostenlos",
-      "amount": "300",
+      "amount": "60",
       "unit": "Minuten im Monat",
       "features": [
+        "1.500 Audio-Credits: 1 pro Buchstabe, nur bei der ersten Aufnahme einer Karte",
         "1 KI-geschriebener Stapel im Monat",
         "Keine Kreditkarte. Anmeldung mit Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1600",
+      "amount": "1800",
       "unit": "Minuten im Monat",
       "price": "Preis wird zum Start auf Google Play festgelegt",
       "features": [
-        "30 KI-geschriebene Stapel im Monat",
+        "20.000 Audio-Credits",
+        "15 KI-geschriebene Stapel im Monat",
         "Kündigung über Google Play"
       ]
     },
@@ -190,7 +192,7 @@
       },
       {
         "question": "Wohin geht meine Stimme?",
-        "answer": "Die Aufnahme deiner Antwort geht über unseren Server an Google Gemini, das sie bewertet. Wir speichern sie nicht, außer im geschlossenen Test: mit vorheriger Ankündigung und Löschung nach 30 Tagen."
+        "answer": "Die Aufnahme deiner Antwort geht über unseren Server an Google Gemini, das sie bewertet. Wir speichern sie nicht."
       },
       {
         "question": "Funktioniert es offline?",

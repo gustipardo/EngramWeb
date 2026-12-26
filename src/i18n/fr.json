@@ -149,24 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Un solde de minutes par mois.",
-    "lede": "Étudier et créer des paquets avec l'IA puisent dans le même solde de minutes.",
+    "title": "Trois quotas par mois.",
+    "lede": "Minutes de voix, crédits audio et paquets avec l'IA. En utiliser un n'entame pas les autres.",
     "free": {
       "label": "Gratuit",
-      "amount": "300",
+      "amount": "60",
       "unit": "minutes par mois",
       "features": [
+        "1 500 crédits audio : 1 par lettre, seulement au premier enregistrement d'une carte",
         "1 paquet écrit par l'IA par mois",
         "Sans carte bancaire. Connexion avec Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1600",
+      "amount": "1800",
       "unit": "minutes par mois",
       "price": "Prix fixé au lancement sur Google Play",
       "features": [
-        "30 paquets écrits par l'IA par mois",
+        "20 000 crédits audio",
+        "15 paquets écrits par l'IA par mois",
         "Résiliation depuis Google Play"
       ]
     },
@@ -190,7 +192,7 @@
       },
       {
         "question": "Où va ma voix ?",
-        "answer": "L'enregistrement de ta réponse passe par notre serveur vers Google Gemini, qui la corrige. Nous ne le gardons pas, sauf pendant le test fermé : avec un avertissement préalable, supprimé après 30 jours."
+        "answer": "L'enregistrement de ta réponse passe par notre serveur vers Google Gemini, qui la corrige. Nous ne le gardons pas."
       },
       {
         "question": "Ça marche hors ligne ?",

@@ -149,24 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Eén tegoed aan minuten per maand.",
-    "lede": "Leren en stapels maken met AI gebruiken hetzelfde tegoed aan minuten.",
+    "title": "Drie tegoeden per maand.",
+    "lede": "Spraakminuten, audiotegoed en AI-stapels. Het ene kost nooit het andere.",
     "free": {
       "label": "Gratis",
-      "amount": "300",
+      "amount": "60",
       "unit": "minuten per maand",
       "features": [
+        "1.500 audiotegoed: 1 per letter, alleen de eerste keer dat een kaart wordt opgenomen",
         "1 door AI geschreven stapel per maand",
         "Geen creditcard. Inloggen met Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1600",
+      "amount": "1800",
       "unit": "minuten per maand",
       "price": "Prijs volgt bij de lancering op Google Play",
       "features": [
-        "30 door AI geschreven stapels per maand",
+        "20.000 audiotegoed",
+        "15 door AI geschreven stapels per maand",
         "Opzeggen via Google Play"
       ]
     },
@@ -190,7 +192,7 @@
       },
       {
         "question": "Waar gaat mijn stem heen?",
-        "answer": "De opname van je antwoord gaat via onze server naar Google Gemini, dat het beoordeelt. We bewaren de opname niet, behalve in de gesloten test: met voorafgaande melding, verwijderd na 30 dagen."
+        "answer": "De opname van je antwoord gaat via onze server naar Google Gemini, dat het beoordeelt. We bewaren de opname niet."
       },
       {
         "question": "Werkt het offline?",

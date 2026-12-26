@@ -6,7 +6,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   locale="en"
   title="Privacy Policy"
   description="How Engram (Conversational Flashcards) collects, uses, and shares your information."
-  effective="December 22, 2026"
+  effective="December 26, 2026"
   selfPath="/en/privacy"
   altPath="/privacy"
 >
@@ -20,7 +20,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   </p>
 
   <div class="summary">
-    <p><strong>The short version.</strong> We use Google Sign-In to create your account, and we store your plan and how many voice minutes you used this month. ElevenLabs reads the card aloud. Google Gemini evaluates your spoken answer and recognizes requests. Older versions and compatibility mode may use transcription and TypeSafe instead. If you build a deck with AI or ask for a hint, the request, the files you choose or the card's text are sent to DeepSeek, which processes them in China. We do not store your voice, except on closed-beta tester accounts with prior notice and automatic deletion after 30 days. Payments are handled entirely by Google Play. We do not sell your data. You can delete your account in the app.</p>
+    <p><strong>The short version.</strong> We use Google Sign-In to create your account, and we store your plan and how much of it you used this month. ElevenLabs reads the card aloud. Google Gemini evaluates your spoken answer and recognizes requests. Older versions and compatibility mode may use transcription and TypeSafe instead. If you build a deck with AI or ask for a hint, the request, the files you choose or the card's text are sent to DeepSeek, which processes them in China. We do not store your voice. Payments are handled entirely by Google Play. We do not sell your data. You can delete your account in the app.</p>
   </div>
 
   <h2>1. Who we are</h2>
@@ -52,7 +52,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
     card. Gemini returns a decision such as a grade or a request to repeat.
     When a server lacks this feature, ElevenLabs Scribe transcribes the answer
     and TypeSafe evaluates the text. Older versions may use OpenAI if Scribe fails.
-    We do not retain your voice on regular accounts. See the closed-beta exception below.
+    We do not retain your voice.
   </p>
 
   <h3 id="demo">Website demo</h3>
@@ -131,13 +131,12 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <h3>Plan and usage data</h3>
   <p>
     We store a small record tied to your account with your plan, your
-    subscription status, how many voice minutes and AI decks you used each
-    month, how many sessions you started (with the start time and the seconds
+    subscription status, how many voice minutes, audio credits and AI decks you used each month, how many sessions you started (with the start time and the seconds
     charged for each), and how much each AI feature used per day (AI tokens and
     characters of text recorded as voice). These are counts only: no audio,
     transcripts or card text. This is held in Google Cloud Firestore and is what enforces your
     plan's monthly allowance. When you subscribe, Google Play sends us a
-    purchase token so we can verify and unlock your subscription.
+    purchase token so we can verify and unlock your subscription, and tells us when it renews, is cancelled or is refunded. When you buy, we give Google Play your Engram account identifier (a code without your name or email).
   </p>
 
   <h3>Feedback you send</h3>
@@ -152,8 +151,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <p>
     To understand how the app is used and to fix problems, we collect product
     analytics through PostHog. These are usage events such as opening the app,
-    starting and completing a session, selecting a deck (which includes the deck
-    name), changing a setting, and subscription events. Events are associated
+    starting and completing a session, selecting a deck (whether it is from Engram or AnkiDroid, not its name), changing a setting, and subscription events. Events are associated
     with your account identifier. Analytics are disabled in development builds.
   </p>
 
@@ -166,33 +164,11 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
     (the error, the app's state at that moment, device model and OS version)
     linked to your account identifier.
   </p>
-  <p>
-    The app also keeps a diagnostic log on your phone, which includes the text
-    of the cards you study and the transcripts of your answers, so a problem in
-    a session can be traced. It stays on the device and is not sent to us;
-    files older than 14 days are deleted.
-  </p>
-
-  <h3>Diagnostic logs in the closed beta</h3>
-  <p>
-    For participants in the closed beta (accounts enabled as beta testers), our
-    server may temporarily store each study turn: the recording of your spoken
-    answer (a WAV file in Google Cloud Storage), the card text, and the
-    decision returned by Google Gemini (and, in compatibility mode or older
-    versions, the transcript and grade from TypeSafe (Jev)). We use these logs
-    only to find and fix speech-recognition and grading errors. We notify each
-    tester in advance, and you can ask us to turn this off at any time by
-    writing to
-    <a href="mailto:support@engramcards.com">support@engramcards.com</a>. These
-    logs and audio files are deleted automatically after 30 days, and are also
-    deleted right away if you delete your account.
-  </p>
-
   <h2>3. How we use your information</h2>
   <ul>
     <li>To provide the core feature: a voice tutor over your decks.</li>
     <li>To create your account, sign you in, and keep your access in sync across devices.</li>
-    <li>To apply your plan's monthly voice minutes and AI decks, and to verify and manage subscriptions.</li>
+    <li>To apply your plan's monthly voice minutes, audio credits and AI decks, and to verify and manage subscriptions.</li>
     <li>To understand usage, diagnose problems, and improve the app.</li>
     <li>To respond to your support requests.</li>
     <li>To comply with legal obligations and enforce our Terms of Use.</li>
@@ -204,7 +180,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
     data only as needed to provide its part of the service:
   </p>
   <ul>
-    <li><strong>Google (Firebase Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Crashlytics):</strong> account sign-in, plan and usage records, backend logic, storage of recorded voice clips, temporary closed-beta diagnostic logs, and crash reports.</li>
+    <li><strong>Google (Firebase Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Crashlytics):</strong> account sign-in, plan and usage records, backend logic, storage of recorded voice clips, and crash reports.</li>
     <li><strong>Google Gemini</strong> processes response audio and study context to evaluate each turn.</li>
     <li><strong>ElevenLabs:</strong> recording the tutor's voice from the text of cards, hints and the tutor's prewritten phrases, and transcription in compatibility mode and older versions (Scribe).</li>
     <li><strong>OpenAI:</strong> fallback transcription of your spoken answers when ElevenLabs does not respond.</li>
@@ -221,18 +197,15 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
 
   <h2>5. Data retention</h2>
   <p>
-    On regular accounts we do not keep your voice: each recorded answer is
+    We do not keep your voice: each recorded answer is
     sent to the applicable provider described above and
-    discarded by our server. As the sole exception, closed-beta diagnostic logs
-    and audio recordings are kept for at most 30 days and deleted automatically
-    (or sooner if you ask us). Recorded voice clips are kept as described in
+    discarded by our server. Answers stored during the closed beta, now over, are deleted automatically 30 days after they were recorded. Recorded voice clips are kept as described in
     "Recorded voice clips". Google, ElevenLabs, OpenAI, DeepSeek and TypeSafe keep what
     they receive according to their own terms. Your account record, plan and
     usage counts are kept while your account exists so the service can
     function. Feedback is kept until it has been handled. Analytics events and
     crash reports are retained for a limited period. When you delete your
-    account, we delete your account record, usage counts, feedback, beta
-    diagnostic logs and purchase records right away (see "Your rights").
+    account, we delete your account record, usage counts, feedback, anything left from the beta and purchase records right away (see "Your rights").
   </p>
 
   <h2>6. Security</h2>

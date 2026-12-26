@@ -149,24 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Un saldo de minuts al mes.",
-    "lede": "Estudiar i crear paquets amb IA gasten el mateix saldo de minuts.",
+    "title": "Tres quotes al mes.",
+    "lede": "Minuts de veu, crèdits d'àudio i paquets amb IA. Fer-ne servir una no gasta les altres.",
     "free": {
       "label": "Gratuït",
-      "amount": "300",
+      "amount": "60",
       "unit": "minuts al mes",
       "features": [
+        "1.500 crèdits d'àudio: 1 per lletra, només el primer cop que es grava una targeta",
         "1 paquet escrit per IA al mes",
         "Sense targeta de crèdit. Inicia sessió amb Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1600",
+      "amount": "1800",
       "unit": "minuts al mes",
       "price": "Preu fixat al llançament a Google Play",
       "features": [
-        "30 paquets escrits per IA al mes",
+        "20.000 crèdits d'àudio",
+        "15 paquets escrits per IA al mes",
         "Cancel·la des de Google Play"
       ]
     },
@@ -190,7 +192,7 @@
       },
       {
         "question": "On va la meva veu?",
-        "answer": "La gravació de la teva resposta passa pel nostre servidor cap a Google Gemini, que la corregeix. No la guardem, excepte a la prova tancada: amb avís previ, i s'esborra al cap de 30 dies."
+        "answer": "La gravació de la teva resposta passa pel nostre servidor cap a Google Gemini, que la corregeix. No la guardem."
       },
       {
         "question": "Funciona sense connexió?",

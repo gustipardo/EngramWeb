@@ -149,24 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Um saldo de minutos por mês.",
-    "lede": "Estudar e criar baralhos com IA usam o mesmo saldo de minutos.",
+    "title": "Três cotas por mês.",
+    "lede": "Minutos de voz, créditos de áudio e baralhos com IA. Usar uma não gasta as outras.",
     "free": {
       "label": "Grátis",
-      "amount": "300",
+      "amount": "60",
       "unit": "minutos por mês",
       "features": [
+        "1.500 créditos de áudio: 1 por letra, só na primeira vez que um cartão é gravado",
         "1 baralho escrito por IA por mês",
         "Sem cartão de crédito. Entre com o Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1600",
+      "amount": "1800",
       "unit": "minutos por mês",
       "price": "Preço definido no lançamento no Google Play",
       "features": [
-        "30 baralhos escritos por IA por mês",
+        "20.000 créditos de áudio",
+        "15 baralhos escritos por IA por mês",
         "Cancele pelo Google Play"
       ]
     },
@@ -190,7 +192,7 @@
       },
       {
         "question": "Para onde vai minha voz?",
-        "answer": "A gravação da sua resposta passa pelo nosso servidor até o Google Gemini, que faz a correção. Não guardamos a gravação, exceto no teste fechado: com aviso prévio, apagada após 30 dias."
+        "answer": "A gravação da sua resposta passa pelo nosso servidor até o Google Gemini, que faz a correção. Não guardamos a gravação."
       },
       {
         "question": "Funciona sem internet?",
