@@ -158,7 +158,7 @@
       "features": [
         "Il tuo primo mazzo con l'IA e l'audio delle tue prime 20 carte non usano minuti",
         "Studiare 1 minuto: 1 minuto",
-        "L'audio di una carta nuova: circa 5, solo la prima volta",
+        "L'audio di una carta nuova: 1 ogni 10 lettere, solo la prima volta",
         "Creare un mazzo con l'IA: 10, o 20 da file",
         "Nessuna carta di credito. Accedi con Google"
       ]
