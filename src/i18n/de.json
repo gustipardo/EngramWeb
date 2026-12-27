@@ -149,26 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Drei Kontingente pro Monat.",
-    "lede": "Sprachminuten, Audio-Credits und KI-Stapel. Keins verbraucht ein anderes.",
+    "title": "Ein Guthaben, in Minuten.",
+    "lede": "Per Stimme lernen, neue Karten aufnehmen und Stapel mit KI erstellen: alles aus demselben Guthaben.",
     "free": {
       "label": "Kostenlos",
-      "amount": "60",
+      "amount": "150",
       "unit": "Minuten im Monat",
       "features": [
-        "1.500 Audio-Credits: 1 pro Buchstabe, nur bei der ersten Aufnahme einer Karte",
-        "1 KI-geschriebener Stapel im Monat",
+        "1 Minute lernen: 1 Minute",
+        "Eine neue Karte aufnehmen: etwa 5, nur beim ersten Mal",
+        "Einen Stapel mit KI erstellen: 10, aus Dateien 20",
         "Keine Kreditkarte. Anmeldung mit Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1800",
+      "amount": "2400",
       "unit": "Minuten im Monat",
       "price": "Preis wird zum Start auf Google Play festgelegt",
       "features": [
-        "20.000 Audio-Credits",
-        "15 KI-geschriebene Stapel im Monat",
+        "Dieselben Möglichkeiten, 16-mal so viele Minuten",
         "Kündigung über Google Play"
       ]
     },

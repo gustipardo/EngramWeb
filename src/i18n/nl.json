@@ -149,26 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Drie tegoeden per maand.",
-    "lede": "Spraakminuten, audiotegoed en AI-stapels. Het ene kost nooit het andere.",
+    "title": "Eén tegoed, in minuten.",
+    "lede": "Leren met je stem, nieuwe kaarten opnemen en stapels maken met AI gaan van hetzelfde tegoed af.",
     "free": {
       "label": "Gratis",
-      "amount": "60",
+      "amount": "150",
       "unit": "minuten per maand",
       "features": [
-        "1.500 audiotegoed: 1 per letter, alleen de eerste keer dat een kaart wordt opgenomen",
-        "1 door AI geschreven stapel per maand",
+        "1 minuut leren: 1 minuut",
+        "Een nieuwe kaart opnemen: ongeveer 5, alleen de eerste keer",
+        "Een stapel maken met AI: 10, of 20 uit bestanden",
         "Geen creditcard. Inloggen met Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1800",
+      "amount": "2400",
       "unit": "minuten per maand",
       "price": "Prijs volgt bij de lancering op Google Play",
       "features": [
-        "20.000 audiotegoed",
-        "15 door AI geschreven stapels per maand",
+        "Hetzelfde gebruik, 16 keer zoveel minuten",
         "Opzeggen via Google Play"
       ]
     },

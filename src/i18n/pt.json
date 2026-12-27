@@ -149,26 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Três cotas por mês.",
-    "lede": "Minutos de voz, créditos de áudio e baralhos com IA. Usar uma não gasta as outras.",
+    "title": "Um só saldo, em minutos.",
+    "lede": "Estudar por voz, gravar cartões novos e criar baralhos com IA saem do mesmo lugar.",
     "free": {
       "label": "Grátis",
-      "amount": "60",
+      "amount": "150",
       "unit": "minutos por mês",
       "features": [
-        "1.500 créditos de áudio: 1 por letra, só na primeira vez que um cartão é gravado",
-        "1 baralho escrito por IA por mês",
+        "Estudar 1 minuto: 1 minuto",
+        "Gravar um cartão novo: cerca de 5, só na primeira vez",
+        "Criar um baralho com IA: 10, ou 20 a partir de arquivos",
         "Sem cartão de crédito. Entre com o Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1800",
+      "amount": "2400",
       "unit": "minutos por mês",
       "price": "Preço definido no lançamento no Google Play",
       "features": [
-        "20.000 créditos de áudio",
-        "15 baralhos escritos por IA por mês",
+        "Os mesmos usos, 16 vezes mais minutos",
         "Cancele pelo Google Play"
       ]
     },

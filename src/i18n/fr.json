@@ -149,26 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Trois quotas par mois.",
-    "lede": "Minutes de voix, crédits audio et paquets avec l'IA. En utiliser un n'entame pas les autres.",
+    "title": "Un seul solde, en minutes.",
+    "lede": "Étudier à la voix, enregistrer de nouvelles cartes et créer des paquets avec l'IA puisent au même endroit.",
     "free": {
       "label": "Gratuit",
-      "amount": "60",
+      "amount": "150",
       "unit": "minutes par mois",
       "features": [
-        "1 500 crédits audio : 1 par lettre, seulement au premier enregistrement d'une carte",
-        "1 paquet écrit par l'IA par mois",
+        "Étudier 1 minute : 1 minute",
+        "Enregistrer une nouvelle carte : environ 5, seulement la première fois",
+        "Créer un paquet avec l'IA : 10, ou 20 à partir de fichiers",
         "Sans carte bancaire. Connexion avec Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1800",
+      "amount": "2400",
       "unit": "minutes par mois",
       "price": "Prix fixé au lancement sur Google Play",
       "features": [
-        "20 000 crédits audio",
-        "15 paquets écrits par l'IA par mois",
+        "Les mêmes usages, 16 fois plus de minutes",
         "Résiliation depuis Google Play"
       ]
     },

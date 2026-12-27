@@ -149,26 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Three allowances a month.",
-    "lede": "Voice minutes, audio credits and AI decks. Using one never spends another.",
+    "title": "One balance, in minutes.",
+    "lede": "Studying by voice, recording new cards and creating decks with AI all draw from it.",
     "free": {
       "label": "Free",
-      "amount": "60",
+      "amount": "150",
       "unit": "minutes a month",
       "features": [
-        "1,500 audio credits: 1 per letter, only the first time a card is recorded",
-        "1 AI-written deck a month",
+        "Studying for 1 minute: 1 minute",
+        "Recording a new card: about 5, only the first time",
+        "Creating a deck with AI: 10, or 20 from files",
         "No credit card. Sign in with Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1800",
+      "amount": "2400",
       "unit": "minutes a month",
       "price": "Price set at the Google Play launch",
       "features": [
-        "20,000 audio credits",
-        "15 AI-written decks a month",
+        "The same uses, 16 times the minutes",
         "Cancel from Google Play"
       ]
     },

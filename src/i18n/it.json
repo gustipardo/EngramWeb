@@ -149,26 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Tre quote al mese.",
-    "lede": "Minuti di voce, crediti audio e mazzi con l'IA. Usarne una non consuma le altre.",
+    "title": "Un solo saldo, in minuti.",
+    "lede": "Studiare a voce, registrare carte nuove e creare mazzi con l'IA attingono allo stesso saldo.",
     "free": {
       "label": "Gratis",
-      "amount": "60",
+      "amount": "150",
       "unit": "minuti al mese",
       "features": [
-        "1.500 crediti audio: 1 per lettera, solo la prima volta che una carta viene registrata",
-        "1 mazzo scritto dall'IA al mese",
+        "Studiare 1 minuto: 1 minuto",
+        "Registrare una carta nuova: circa 5, solo la prima volta",
+        "Creare un mazzo con l'IA: 10, o 20 da file",
         "Nessuna carta di credito. Accedi con Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1800",
+      "amount": "2400",
       "unit": "minuti al mese",
       "price": "Prezzo definito al lancio su Google Play",
       "features": [
-        "20.000 crediti audio",
-        "15 mazzi scritti dall'IA al mese",
+        "Gli stessi usi, 16 volte i minuti",
         "Disdici da Google Play"
       ]
     },

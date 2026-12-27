@@ -149,26 +149,26 @@
     ]
   },
   "pricing": {
-    "title": "Tres quotes al mes.",
-    "lede": "Minuts de veu, crèdits d'àudio i paquets amb IA. Fer-ne servir una no gasta les altres.",
+    "title": "Un sol saldo, en minuts.",
+    "lede": "Estudiar per veu, gravar targetes noves i crear paquets amb IA surten del mateix lloc.",
     "free": {
       "label": "Gratuït",
-      "amount": "60",
+      "amount": "150",
       "unit": "minuts al mes",
       "features": [
-        "1.500 crèdits d'àudio: 1 per lletra, només el primer cop que es grava una targeta",
-        "1 paquet escrit per IA al mes",
+        "Estudiar 1 minut: 1 minut",
+        "Gravar una targeta nova: uns 5, només el primer cop",
+        "Crear un paquet amb IA: 10, o 20 a partir de fitxers",
         "Sense targeta de crèdit. Inicia sessió amb Google"
       ]
     },
     "pro": {
       "label": "Engram Pro",
-      "amount": "1800",
+      "amount": "2400",
       "unit": "minuts al mes",
       "price": "Preu fixat al llançament a Google Play",
       "features": [
-        "20.000 crèdits d'àudio",
-        "15 paquets escrits per IA al mes",
+        "Els mateixos usos, 16 vegades més minuts",
         "Cancel·la des de Google Play"
       ]
     },
