@@ -156,8 +156,9 @@
       "amount": "150",
       "unit": "minuts al mes",
       "features": [
+        "El teu primer paquet amb IA i l'àudio de les teves primeres 20 targetes no gasten minuts",
         "Estudiar 1 minut: 1 minut",
-        "Gravar una targeta nova: uns 5, només el primer cop",
+        "L'àudio d'una targeta nova: uns 5, només el primer cop",
         "Crear un paquet amb IA: 10, o 20 a partir de fitxers",
         "Sense targeta de crèdit. Inicia sessió amb Google"
       ]

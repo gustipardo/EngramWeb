@@ -156,8 +156,9 @@
       "amount": "150",
       "unit": "minutes par mois",
       "features": [
+        "Ton premier paquet avec l'IA et l'audio de tes 20 premières cartes n'utilisent pas de minutes",
         "Étudier 1 minute : 1 minute",
-        "Enregistrer une nouvelle carte : environ 5, seulement la première fois",
+        "L'audio d'une nouvelle carte : environ 5, seulement la première fois",
         "Créer un paquet avec l'IA : 10, ou 20 à partir de fichiers",
         "Sans carte bancaire. Connexion avec Google"
       ]

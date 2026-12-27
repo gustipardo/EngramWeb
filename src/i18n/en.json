@@ -156,8 +156,9 @@
       "amount": "150",
       "unit": "minutes a month",
       "features": [
+        "Your first AI deck and the audio of your first 20 cards use no minutes",
         "Studying for 1 minute: 1 minute",
-        "Recording a new card: about 5, only the first time",
+        "Audio for a new card: about 5, only the first time",
         "Creating a deck with AI: 10, or 20 from files",
         "No credit card. Sign in with Google"
       ]

@@ -156,8 +156,9 @@
       "amount": "150",
       "unit": "minuten per maand",
       "features": [
+        "Je eerste AI-stapel en de audio van je eerste 20 kaarten kosten geen minuten",
         "1 minuut leren: 1 minuut",
-        "Een nieuwe kaart opnemen: ongeveer 5, alleen de eerste keer",
+        "Audio voor een nieuwe kaart: ongeveer 5, alleen de eerste keer",
         "Een stapel maken met AI: 10, of 20 uit bestanden",
         "Geen creditcard. Inloggen met Google"
       ]

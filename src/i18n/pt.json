@@ -156,8 +156,9 @@
       "amount": "150",
       "unit": "minutos por mês",
       "features": [
+        "Seu primeiro baralho com IA e o áudio dos seus primeiros 20 cartões não gastam minutos",
         "Estudar 1 minuto: 1 minuto",
-        "Gravar um cartão novo: cerca de 5, só na primeira vez",
+        "O áudio de um cartão novo: cerca de 5, só na primeira vez",
         "Criar um baralho com IA: 10, ou 20 a partir de arquivos",
         "Sem cartão de crédito. Entre com o Google"
       ]

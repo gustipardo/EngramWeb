@@ -156,8 +156,9 @@
       "amount": "150",
       "unit": "minutos por mes",
       "features": [
+        "Tu primer mazo con IA y el audio de tus primeras 20 tarjetas no gastan minutos",
         "Estudiar 1 minuto: 1 minuto",
-        "Grabar una tarjeta nueva: unos 5, solo la primera vez",
+        "El audio de una tarjeta nueva: unos 5, solo la primera vez",
         "Crear un mazo con IA: 10, o 20 desde archivos",
         "Sin tarjeta de crédito. Entrás con Google"
       ]
