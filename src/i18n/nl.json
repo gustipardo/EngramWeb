@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Engram · Leer je flashcards hardop",
-    "description": "Android-app die je flashcards met je overhoort via spraak. Een tutor leest elke kaart voor, luistert naar je antwoord en beoordeelt wat je bedoelde. Werkt met AnkiDroid-stapels, stapels die je in Engram maakt, of stapels die AI uit je aantekeningen schrijft."
+    "description": "Android-app die je flashcards met je overhoort via spraak. Een tutor leest elke kaart voor, luistert naar je antwoord en beoordeelt wat je bedoelde. Werkt met stapels die je al hebt, stapels die je in Engram maakt, of stapels die AI uit je aantekeningen schrijft."
   },
   "skip": "Naar de inhoud",
   "nav": {
@@ -115,7 +115,7 @@
   "decks": {
     "title": "Neem je stapels mee, of maak nieuwe.",
     "items": [
-      "Je AnkiDroid-stapels",
+      "Stapels die je al hebt",
       "Stapels die je in Engram maakt",
       "Stapels uit je aantekeningen"
     ],
@@ -180,14 +180,6 @@
     "privacyLink": "Lees het privacybeleid",
     "items": [
       {
-        "question": "Heb ik AnkiDroid nodig?",
-        "answer": "Nee. Je kunt stapels maken in Engram, of AI er een laten schrijven uit je aantekeningen. Gebruik je AnkiDroid al, dan kan Engram die stapels ook overhoren."
-      },
-      {
-        "question": "Verandert het mijn Anki-collectie?",
-        "answer": "Alleen de beoordelingen. Engram leest je kaarten via de officiële API van AnkiDroid en schrijft elk resultaat terug als Good of Again, alsof je zelf had getikt. Kaarten, notitietypes en stapelopties blijven zoals ze zijn."
-      },
-      {
         "question": "En als het me verkeerd beoordeelt?",
         "answer": "Zeg \"Ik had het goed\" en de kaart die je net beantwoordde wordt als juist gemarkeerd. \"Dat was fout\" werkt andersom."
       },
@@ -222,7 +214,6 @@
     "hint": "Android 7 of nieuwer"
   },
   "footer": {
-    "builtBy": "Gemaakt door Tobías Pardo · UTN Facultad Regional Delta",
     "legal": "Juridisch",
     "links": {
       "privacy": "Privacy",
@@ -230,7 +221,6 @@
       "deleteAccount": "Je account verwijderen",
       "contact": "Support"
     },
-    "trademark": "Anki en AnkiDroid zijn handelsmerken van hun respectieve eigenaren. Engram is een onafhankelijk product en is niet aan hen verbonden of door hen goedgekeurd.",
     "copyright": "Engram",
     "legalInEnglish": "(in het Engels)"
   }

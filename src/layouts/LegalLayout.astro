@@ -28,10 +28,6 @@ const nightLabels =
   locale === 'es'
     ? { night: 'Cambiar a modo noche', day: 'Cambiar a modo día' }
     : { night: 'Switch to night mode', day: 'Switch to day mode' };
-const trademark =
-  locale === 'es'
-    ? 'Anki y AnkiDroid son marcas de sus respectivos dueños. Engram es un producto independiente, sin relación ni aval de ellos.'
-    : 'Anki and AnkiDroid are trademarks of their respective owners. Engram is an independent product and is not affiliated with or endorsed by them.';
 ---
 
 <!doctype html>
@@ -83,8 +79,7 @@ const trademark =
 
     <footer class="mx-auto max-w-3xl px-5 pb-12 sm:px-8">
       <div class="rule-t grid gap-1 pt-8 font-mono text-[11.5px] leading-relaxed" style="color:var(--mesa-ink3)">
-        <p>&copy; {new Date().getFullYear()} Engram · Tobías Pardo · UTN Facultad Regional Delta</p>
-        <p>{trademark}</p>
+        <p>&copy; {new Date().getFullYear()} Engram</p>
       </div>
     </footer>
 

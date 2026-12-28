@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Engram · Lerne deine Karteikarten laut",
-    "description": "Android-App, die deine Karteikarten mit dir per Stimme lernt. Ein Tutor liest jede Karte vor, hört deine Antwort und bewertet, was du gemeint hast. Funktioniert mit AnkiDroid-Stapeln, mit Stapeln, die du in Engram erstellst, oder mit Stapeln, die eine KI aus deinen Notizen schreibt."
+    "description": "Android-App, die deine Karteikarten mit dir per Stimme lernt. Ein Tutor liest jede Karte vor, hört deine Antwort und bewertet, was du gemeint hast. Funktioniert mit Stapeln, die du schon hast, mit Stapeln, die du in Engram erstellst, oder mit Stapeln, die eine KI aus deinen Notizen schreibt."
   },
   "skip": "Zum Inhalt springen",
   "nav": {
@@ -115,7 +115,7 @@
   "decks": {
     "title": "Bring deine Stapel mit oder erstell neue.",
     "items": [
-      "Deine AnkiDroid-Stapel",
+      "Stapel, die du schon hast",
       "Stapel, die du in Engram erstellst",
       "Stapel aus deinen Notizen"
     ],
@@ -180,14 +180,6 @@
     "privacyLink": "Datenschutzerklärung lesen",
     "items": [
       {
-        "question": "Brauche ich AnkiDroid?",
-        "answer": "Nein. Du kannst Stapel in Engram erstellen oder einen von der KI aus deinen Notizen schreiben lassen. Wenn du AnkiDroid schon nutzt, kann Engram auch diese Stapel lernen."
-      },
-      {
-        "question": "Verändert es meine Anki-Sammlung?",
-        "answer": "Nur die Bewertungen. Engram liest deine Karten über die offizielle API von AnkiDroid und schreibt jedes Ergebnis als Good oder Again zurück, als hättest du selbst getippt. Karten, Notiztypen und Stapeloptionen bleiben, wie sie sind."
-      },
-      {
         "question": "Was, wenn es mich falsch bewertet?",
         "answer": "Sag „Das war richtig“, und die gerade beantwortete Karte wird als richtig markiert. „Das war falsch“ funktioniert umgekehrt."
       },
@@ -222,7 +214,6 @@
     "hint": "Android 7 oder neuer"
   },
   "footer": {
-    "builtBy": "Entwickelt von Tobías Pardo · UTN Facultad Regional Delta",
     "legal": "Rechtliches",
     "links": {
       "privacy": "Datenschutz",
@@ -230,7 +221,6 @@
       "deleteAccount": "Konto löschen",
       "contact": "Support"
     },
-    "trademark": "Anki und AnkiDroid sind Marken ihrer jeweiligen Inhaber. Engram ist ein unabhängiges Produkt und steht in keiner Verbindung zu ihnen und wird nicht von ihnen unterstützt.",
     "copyright": "Engram",
     "legalInEnglish": "(auf Englisch)"
   }

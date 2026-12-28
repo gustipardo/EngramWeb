@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Engram · Estudia les teves targetes en veu alta",
-    "description": "App d'Android que estudia les teves targetes amb tu, de veu. Un tutor llegeix cada targeta, escolta la teva resposta i la corregeix pel que volies dir. Funciona amb paquets d'AnkiDroid, paquets que crees a Engram o paquets escrits per IA a partir dels teus apunts."
+    "description": "App d'Android que estudia les teves targetes amb tu, de veu. Un tutor llegeix cada targeta, escolta la teva resposta i la corregeix pel que volies dir. Funciona amb paquets que ja tens, paquets que crees a Engram o paquets escrits per IA a partir dels teus apunts."
   },
   "skip": "Vés al contingut",
   "nav": {
@@ -115,7 +115,7 @@
   "decks": {
     "title": "Porta els teus paquets, o fes-ne de nous.",
     "items": [
-      "Els teus paquets d'AnkiDroid",
+      "Els paquets que ja tens",
       "Paquets que fas a Engram",
       "Paquets escrits a partir dels teus apunts"
     ],
@@ -180,14 +180,6 @@
     "privacyLink": "Llegeix la política de privadesa",
     "items": [
       {
-        "question": "Em cal AnkiDroid?",
-        "answer": "No. Pots fer paquets a Engram, o demanar a la IA que n'escrigui un a partir dels teus apunts. Si ja fas servir AnkiDroid, Engram també pot estudiar aquells paquets."
-      },
-      {
-        "question": "Canvia la meva col·lecció d'Anki?",
-        "answer": "Només les notes. Engram llegeix les teves targetes a través de l'API oficial d'AnkiDroid i hi escriu cada resultat com a Good o Again, com si l'haguessis tocat tu. Les targetes, els tipus de nota i les opcions de paquet queden com estan."
-      },
-      {
         "question": "I si em corregeix malament?",
         "answer": "Digues \"Estava bé\" i la targeta que acabes de respondre queda marcada com a correcta. \"Estava malament\" funciona a l'inrevés."
       },
@@ -222,7 +214,6 @@
     "hint": "Android 7 o posterior"
   },
   "footer": {
-    "builtBy": "Fet per Tobías Pardo · UTN Facultad Regional Delta",
     "legal": "Legal",
     "links": {
       "privacy": "Privadesa",
@@ -230,7 +221,6 @@
       "deleteAccount": "Elimina el teu compte",
       "contact": "Suport"
     },
-    "trademark": "Anki i AnkiDroid són marques comercials dels seus respectius propietaris. Engram és un producte independent i no hi està afiliat ni té el seu aval.",
     "copyright": "Engram",
     "legalInEnglish": "(en anglès)"
   }

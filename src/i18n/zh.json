@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Engram · 开口学习你的抽认卡",
-    "description": "一款用语音陪你学习抽认卡的 Android 应用。导师朗读每张卡片，听你的回答，并按你想表达的意思评分。支持 AnkiDroid 牌组、在 Engram 里自己做的牌组，以及 AI 根据你的笔记写出的牌组。"
+    "description": "一款用语音陪你学习抽认卡的 Android 应用。导师朗读每张卡片，听你的回答，并按你想表达的意思评分。支持你已有的牌组、在 Engram 里自己做的牌组，以及 AI 根据你的笔记写出的牌组。"
   },
   "skip": "跳到正文",
   "nav": {
@@ -115,7 +115,7 @@
   "decks": {
     "title": "带上你的牌组，或者做新的。",
     "items": [
-      "你的 AnkiDroid 牌组",
+      "你已有的牌组",
       "在 Engram 里做的牌组",
       "根据你的笔记写成的牌组"
     ],
@@ -180,14 +180,6 @@
     "privacyLink": "阅读隐私政策",
     "items": [
       {
-        "question": "我需要 AnkiDroid 吗？",
-        "answer": "不需要。你可以在 Engram 里做牌组，或者让 AI 根据你的笔记写一个。如果你已经在用 AnkiDroid，Engram 也能学那些牌组。"
-      },
-      {
-        "question": "它会改动我的 Anki 收藏吗？",
-        "answer": "只改评分。Engram 通过 AnkiDroid 的官方 API 读取你的卡片，并把每次结果以 Good 或 Again 写回，就像你自己点的一样。卡片、笔记类型和牌组选项保持不变。"
-      },
-      {
         "question": "如果它评错了怎么办？",
         "answer": "说“我答对了”，你刚回答的那张卡片就会标为正确。说“刚才是错的”则反过来。"
       },
@@ -222,7 +214,6 @@
     "hint": "Android 7 或更高版本"
   },
   "footer": {
-    "builtBy": "由 Tobías Pardo 开发 · UTN Facultad Regional Delta",
     "legal": "法律信息",
     "links": {
       "privacy": "隐私",
@@ -230,7 +221,6 @@
       "deleteAccount": "删除你的账户",
       "contact": "支持"
     },
-    "trademark": "Anki 和 AnkiDroid 是其各自所有者的商标。Engram 是独立产品，与它们没有关联，也未获得它们的认可。",
     "copyright": "Engram",
     "legalInEnglish": "（英文）"
   }

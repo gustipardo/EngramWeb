@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Engram · Estudiá tus tarjetas en voz alta",
-    "description": "App para Android que estudia tus flashcards con vos, por voz. Un tutor te lee cada tarjeta, escucha tu respuesta y evalúa lo que quisiste decir. Funciona con mazos de AnkiDroid, mazos que armás en Engram o mazos que la IA escribe a partir de tus apuntes."
+    "description": "App para Android que estudia tus flashcards con vos, por voz. Un tutor te lee cada tarjeta, escucha tu respuesta y evalúa lo que quisiste decir. Funciona con mazos que ya tenés, mazos que armás en Engram o mazos que la IA escribe a partir de tus apuntes."
   },
   "skip": "Ir al contenido",
   "nav": {
@@ -115,7 +115,7 @@
   "decks": {
     "title": "Traé tus mazos, o armá nuevos.",
     "items": [
-      "Tus mazos de AnkiDroid",
+      "Los mazos que ya tenés",
       "Mazos que armás en Engram",
       "Mazos escritos desde tus apuntes"
     ],
@@ -180,14 +180,6 @@
     "privacyLink": "Leé la política de privacidad",
     "items": [
       {
-        "question": "¿Necesito AnkiDroid?",
-        "answer": "No. Podés armar mazos en Engram o pedirle a la IA que escriba uno con tus apuntes. Si ya usás AnkiDroid, Engram también estudia esos mazos."
-      },
-      {
-        "question": "¿Modifica mi colección de Anki?",
-        "answer": "Solo las notas. Engram lee tus tarjetas con la API oficial de AnkiDroid y guarda cada resultado como Good o Again, igual que si lo hubieras tocado vos. Tarjetas, tipos de nota y opciones de mazo quedan como están."
-      },
-      {
         "question": "¿Y si me evalúa mal?",
         "answer": "Decí \"Estaba bien\" y la tarjeta que acabás de responder queda como correcta. \"Estaba mal\" hace lo contrario."
       },
@@ -222,7 +214,6 @@
     "hint": "Android 7 o superior"
   },
   "footer": {
-    "builtBy": "Hecho por Tobías Pardo · UTN Facultad Regional Delta",
     "legal": "Legal",
     "links": {
       "privacy": "Privacidad",
@@ -230,7 +221,6 @@
       "deleteAccount": "Eliminar tu cuenta",
       "contact": "Soporte"
     },
-    "trademark": "Anki y AnkiDroid son marcas de sus respectivos dueños. Engram es un producto independiente, sin relación ni aval de ellos.",
     "copyright": "Engram",
     "legalInEnglish": ""
   }

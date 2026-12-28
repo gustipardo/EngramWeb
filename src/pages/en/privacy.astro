@@ -6,15 +6,15 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   locale="en"
   title="Privacy Policy"
   description="How Engram (Conversational Flashcards) collects, uses, and shares your information."
-  effective="December 26, 2026"
+  effective="December 28, 2026"
   selfPath="/en/privacy"
   altPath="/privacy"
 >
   <p class="lead">
     Engram is a voice study app: a tutor asks you your flashcards out loud and
     an AI grades your spoken answers. The decks can be ones you make in Engram,
-    ready-made decks included in the app or, if you use it, your AnkiDroid
-    collection. This policy explains what information the app
+    ready-made decks included in the app or, with your permission, the ones you
+    already have in another flashcard app on your phone. This policy explains what information the app
     handles, why, and who it is shared with. We try to collect as little as the
     app needs to work.
   </p>
@@ -26,9 +26,8 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <h2>1. Who we are</h2>
   <p>
     Engram (also presented as "Conversational Flashcards" / "Flashcards
-    Conversacionales") is an Android application developed by Tobías Pardo
-    (UTN Facultad Regional Delta, Argentina). In this policy, "Engram", "we",
-    "us", and "our" refer to this developer. You can reach us at
+    Conversacionales") is an Android application. In this policy, "Engram",
+    "we", "us", and "our" refer to the app's developer, based in Argentina. You can reach us at
     <a href="mailto:support@engramcards.com">support@engramcards.com</a>.
   </p>
 
@@ -71,8 +70,9 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <p>
     You can study decks you make in Engram (by hand or with AI), ready-made
     decks included in the app and, with your explicit on-device permission,
-    your AnkiDroid decks. AnkiDroid is optional. Engram reads AnkiDroid decks
-    through AnkiDroid's official API: the front and back text of due cards and
+    the decks you have in another compatible flashcard app installed on your
+    phone. That connection is optional. Engram reads those decks through the
+    other app's official API: the front and back text of due cards and
     their scheduling information. Decks you make or copy into Engram, and their
     review schedule, are saved only on your device.
   </p>
@@ -86,10 +86,11 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
     <li><strong>DeepSeek</strong>, only when you ask for a hint, to write it (see "Decks you create with AI" about DeepSeek).</li>
   </ul>
   <p>
-    When you answer, the app saves the grade on your device: in your local
-    AnkiDroid collection for AnkiDroid decks, and in Engram for the rest. We do
-    not copy your deck library to our servers, and we do not sync to AnkiWeb
-    (that stays a separate, user-initiated action inside AnkiDroid).
+    When you answer, the app saves the grade on your device: in the
+    other app for decks that live there, and in Engram for the rest. We do
+    not copy your deck library to our servers, and we do not sync the
+    other app with its cloud service (that stays a separate action you start
+    inside that app).
   </p>
 
   <h3>Recorded voice clips</h3>
@@ -151,7 +152,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <p>
     To understand how the app is used and to fix problems, we collect product
     analytics through PostHog. These are usage events such as opening the app,
-    starting and completing a session, selecting a deck (whether it is from Engram or AnkiDroid, not its name), changing a setting, and subscription events. Events are associated
+    starting and completing a session, selecting a deck (whether it is from Engram or another app, not its name), changing a setting, and subscription events. Events are associated
     with your account identifier. Analytics are disabled in development builds.
   </p>
 
@@ -237,7 +238,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
     other right, email
     <a href="mailto:support@engramcards.com">support@engramcards.com</a>.
     You can also stop the app's data collection at any time by signing out,
-    revoking the AnkiDroid or microphone permission in Android settings, or
+    revoking the microphone permission or the access to the other flashcard app in Android settings, or
     uninstalling the app. You manage or cancel your subscription directly in
     Google Play.
   </p>
@@ -245,7 +246,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   <h2>9. Permissions we request</h2>
   <ul>
     <li><strong>Microphone:</strong> to hear your spoken answers during a study session. Used only while a session is active.</li>
-    <li><strong>AnkiDroid access (optional):</strong> a permission granted to AnkiDroid that lets Engram read your decks and write grades back. Only needed to study your AnkiDroid decks. You grant it at runtime and can revoke it.</li>
+    <li><strong>Access to another flashcard app (optional):</strong> a permission of that app that lets Engram read your decks and write grades back. Only needed to study the decks you keep there. You grant it at runtime and can revoke it.</li>
     <li><strong>Notifications:</strong> to show the call-style session notification while a session runs in the background, to tell you when a deck you asked the AI to write is ready, and for study reminders if you turn them on.</li>
   </ul>
 

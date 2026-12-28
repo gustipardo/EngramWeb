@@ -328,7 +328,7 @@
   transform: rotate(180deg);
 }
 
-/* ---------- card backs: green for Engram decks, coffee for AnkiDroid (cafe.objects) ---------- */
+/* ---------- card backs: green for Engram decks, coffee for decks from other apps (cafe.objects) ---------- */
 .cardback {
   border-radius: 4px;
   background:
@@ -347,7 +347,7 @@
   --deck: var(--cafe-objects-engram-back);
   --weave: var(--cafe-objects-engram-weave);
 }
-.cardback.anki {
+.cardback.coffee {
   --deck: var(--cafe-objects-anki-back);
   --weave: var(--cafe-objects-anki-weave);
 }

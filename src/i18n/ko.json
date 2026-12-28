@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Engram · 플래시카드를 소리 내어 공부하세요",
-    "description": "플래시카드를 음성으로 함께 공부하는 Android 앱. 튜터가 카드를 읽고, 답을 듣고, 말하려던 뜻을 채점해요. AnkiDroid 덱, Engram에서 만든 덱, 노트를 바탕으로 AI가 쓴 덱 모두 쓸 수 있어요."
+    "description": "플래시카드를 음성으로 함께 공부하는 Android 앱. 튜터가 카드를 읽고, 답을 듣고, 말하려던 뜻을 채점해요. 이미 가진 덱, Engram에서 만든 덱, 노트를 바탕으로 AI가 쓴 덱 모두 쓸 수 있어요."
   },
   "skip": "본문으로 건너뛰기",
   "nav": {
@@ -115,7 +115,7 @@
   "decks": {
     "title": "가진 덱을 쓰거나, 새로 만드세요.",
     "items": [
-      "내 AnkiDroid 덱",
+      "이미 가진 덱",
       "Engram에서 만든 덱",
       "내 노트로 쓴 덱"
     ],
@@ -180,14 +180,6 @@
     "privacyLink": "개인정보처리방침 읽기",
     "items": [
       {
-        "question": "AnkiDroid가 필요한가요?",
-        "answer": "아니요. Engram에서 덱을 만들거나, AI에게 노트로 덱을 쓰게 할 수 있어요. 이미 AnkiDroid를 쓰고 있다면 그 덱도 Engram으로 공부할 수 있어요."
-      },
-      {
-        "question": "내 Anki 컬렉션이 바뀌나요?",
-        "answer": "채점만 바뀌어요. Engram은 AnkiDroid 공식 API로 카드를 읽고, 직접 누른 것처럼 각 결과를 Good 또는 Again으로 기록해요. 카드, 노트 유형, 덱 옵션은 그대로예요."
-      },
-      {
         "question": "채점이 틀리면 어떻게 하나요?",
         "answer": "\"내가 맞았어\"라고 말하면 방금 답한 카드가 정답으로 표시돼요. \"그건 틀렸어\"라고 하면 반대로 돼요."
       },
@@ -222,7 +214,6 @@
     "hint": "Android 7 이상"
   },
   "footer": {
-    "builtBy": "만든 사람: Tobías Pardo · UTN Facultad Regional Delta",
     "legal": "법적 고지",
     "links": {
       "privacy": "개인정보",
@@ -230,7 +221,6 @@
       "deleteAccount": "계정 삭제",
       "contact": "지원"
     },
-    "trademark": "Anki와 AnkiDroid는 각 소유자의 상표입니다. Engram은 독립적인 제품이며 이들과 제휴하거나 보증을 받지 않았습니다.",
     "copyright": "Engram",
     "legalInEnglish": "(영어)"
   }

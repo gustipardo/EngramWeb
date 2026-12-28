@@ -6,15 +6,15 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   locale="es"
   title="Política de Privacidad"
   description="Cómo Engram (Flashcards Conversacionales) recopila, usa y comparte tu información."
-  effective="26 de diciembre de 2026"
+  effective="28 de diciembre de 2026"
   selfPath="/privacy"
   altPath="/en/privacy"
 >
   <p class="lead">
     Engram es una app de estudio por voz: un tutor te pregunta tus tarjetas en
     voz alta y una IA califica tus respuestas habladas. Los mazos pueden ser
-    los que creás en Engram, los mazos listos que trae la app o, si la usás, tu
-    colección de AnkiDroid. Esta política explica qué información
+    los que creás en Engram, los mazos listos que trae la app o, con tu permiso, los que ya
+    tenés en otra app de tarjetas del teléfono. Esta política explica qué información
     maneja la app, para qué, y con quién se comparte. Procuramos recopilar lo
     mínimo que la app necesita para funcionar.
   </p>
@@ -26,9 +26,9 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <h2>1. Quiénes somos</h2>
   <p>
     Engram (también presentado como "Flashcards Conversacionales" /
-    "Conversational Flashcards") es una aplicación para Android desarrollada por
-    Tobías Pardo (UTN Facultad Regional Delta, Argentina). En esta política,
-    "Engram", "nosotros" y "nuestro" se refieren a este desarrollador. Podés
+    "Conversational Flashcards") es una aplicación para Android. En
+    esta política, "Engram", "nosotros" y "nuestro" se refieren al desarrollador
+    de la app, con sede en Argentina. Podés
     escribirnos a
     <a href="mailto:support@engramcards.com">support@engramcards.com</a>.
   </p>
@@ -73,9 +73,10 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <h3>Contenido de las tarjetas</h3>
   <p>
     Podés estudiar mazos que creás en Engram (a mano o con IA), mazos listos que
-    trae la app y, con tu permiso explícito en el dispositivo, tus mazos de
-    AnkiDroid. AnkiDroid es opcional. Engram lee los mazos de AnkiDroid a través
-    de la API oficial de AnkiDroid: el texto del frente y el dorso de las
+    trae la app y, con tu permiso explícito en el dispositivo, los mazos que
+    tenés en otra app de tarjetas compatible instalada en el teléfono. Esa
+    conexión es opcional. Engram lee esos mazos a través de la API oficial de la
+    otra app: el texto del frente y el dorso de las
     tarjetas pendientes y su información de programación. Los mazos que creás o
     copiás a Engram, y su programación de repasos, se guardan solo en tu
     dispositivo.
@@ -90,11 +91,10 @@ import LegalLayout from '../layouts/LegalLayout.astro';
     <li><strong>DeepSeek</strong>, solo cuando pedís una pista, para escribirla (ver "Mazos que creás con IA" sobre DeepSeek).</li>
   </ul>
   <p>
-    Cuando respondés, la app guarda la calificación en tu dispositivo: en tu
-    colección local de AnkiDroid para los mazos de AnkiDroid, y en Engram para
-    el resto. No copiamos tu biblioteca de mazos a nuestros servidores ni
-    sincronizamos con AnkiWeb (eso sigue siendo una acción aparte que iniciás
-    vos dentro de AnkiDroid).
+    Cuando respondés, la app guarda la calificación en tu dispositivo: en la
+    otra app para los mazos que están ahí, y en Engram para el resto. No copiamos tu biblioteca de mazos a nuestros servidores ni
+    sincronizamos la otra app con su servicio en la nube (eso sigue siendo una
+    acción aparte que iniciás vos dentro de ella).
   </p>
 
   <h3>Clips de voz grabados</h3>
@@ -161,7 +161,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <p>
     Para entender cómo se usa la app y corregir problemas, recopilamos analítica
     de producto a través de PostHog. Son eventos de uso como abrir la app, iniciar
-    y completar una sesión, elegir un mazo (si es de Engram o de AnkiDroid, sin su nombre),
+    y completar una sesión, elegir un mazo (si es de Engram o de otra app, sin su nombre),
     cambiar una preferencia y eventos de suscripción. Los eventos se asocian a tu
     identificador de cuenta. La analítica está desactivada en las compilaciones de
     desarrollo.
@@ -257,7 +257,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
     cualquier otro derecho, escribí a
     <a href="mailto:support@engramcards.com">support@engramcards.com</a>.
     También podés frenar la recopilación de datos en cualquier momento cerrando
-    sesión, revocando el permiso de AnkiDroid o de micrófono en los ajustes de
+    sesión, revocando el permiso de acceso a la otra app de tarjetas o de micrófono en los ajustes de
     Android, o desinstalando la app. Tu suscripción la administrás o cancelás
     directamente en Google Play.
   </p>
@@ -265,7 +265,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <h2>9. Permisos que solicitamos</h2>
   <ul>
     <li><strong>Micrófono:</strong> para escuchar tus respuestas habladas durante una sesión de estudio. Se usa solo mientras la sesión está activa.</li>
-    <li><strong>Acceso a AnkiDroid (opcional):</strong> un permiso otorgado a AnkiDroid que le permite a Engram leer tus mazos y escribir las calificaciones. Solo hace falta para estudiar tus mazos de AnkiDroid. Lo concedés en tiempo de ejecución y podés revocarlo.</li>
+    <li><strong>Acceso a otra app de tarjetas (opcional):</strong> un permiso de esa app que le permite a Engram leer tus mazos y escribir las calificaciones. Solo hace falta para estudiar los mazos que tenés ahí. Lo concedés en tiempo de ejecución y podés revocarlo.</li>
     <li><strong>Notificaciones:</strong> para mostrar la notificación de sesión tipo llamada mientras una sesión corre en segundo plano, avisarte cuando está listo un mazo que le pediste a la IA, y para los recordatorios de estudio si los activás.</li>
   </ul>
 

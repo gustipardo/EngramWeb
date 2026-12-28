@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Engram · フラッシュカードを声に出して学習",
-    "description": "フラッシュカードを音声で一緒に学習するAndroidアプリ。チューターが各カードを読み上げ、あなたの回答を聞き、言いたかった内容で採点します。AnkiDroidのデッキ、Engramで作ったデッキ、ノートからAIが作ったデッキに対応しています。"
+    "description": "フラッシュカードを音声で一緒に学習するAndroidアプリ。チューターが各カードを読み上げ、あなたの回答を聞き、言いたかった内容で採点します。手持ちのデッキ、Engramで作ったデッキ、ノートからAIが作ったデッキに対応しています。"
   },
   "skip": "本文へ移動",
   "nav": {
@@ -115,7 +115,7 @@
   "decks": {
     "title": "手持ちのデッキでも、新しいデッキでも。",
     "items": [
-      "AnkiDroidのデッキ",
+      "手持ちのデッキ",
       "Engramで作るデッキ",
       "ノートから作るデッキ"
     ],
@@ -180,14 +180,6 @@
     "privacyLink": "プライバシーポリシーを読む",
     "items": [
       {
-        "question": "AnkiDroidは必要ですか？",
-        "answer": "いいえ。Engramでデッキを作ることも、ノートからAIにデッキを作ってもらうこともできます。すでにAnkiDroidを使っているなら、そのデッキもEngramで学習できます。"
-      },
-      {
-        "question": "Ankiのコレクションは変更されますか？",
-        "answer": "評価だけです。EngramはAnkiDroidの公式APIでカードを読み込み、各結果をGoodまたはAgainとして、あなたがタップしたのと同じように書き戻します。カード、ノートタイプ、デッキのオプションはそのままです。"
-      },
-      {
         "question": "採点が間違っていたら？",
         "answer": "「合ってたよ」と言えば、直前に回答したカードが正解になります。「間違ってた」と言えば逆になります。"
       },
@@ -222,7 +214,6 @@
     "hint": "Android 7以降"
   },
   "footer": {
-    "builtBy": "制作：Tobías Pardo · UTN Facultad Regional Delta",
     "legal": "法的情報",
     "links": {
       "privacy": "プライバシー",
@@ -230,7 +221,6 @@
       "deleteAccount": "アカウントを削除",
       "contact": "サポート"
     },
-    "trademark": "AnkiおよびAnkiDroidは各所有者の商標です。Engramは独立した製品であり、これらの所有者と提携しておらず、承認も受けていません。",
     "copyright": "Engram",
     "legalInEnglish": "(英語)"
   }

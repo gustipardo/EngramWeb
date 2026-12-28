@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Engram · Révise tes flashcards à voix haute",
-    "description": "Application Android qui révise tes flashcards avec toi, à la voix. Un tuteur lit chaque carte, écoute ta réponse et évalue ce que tu voulais dire. Fonctionne avec les paquets AnkiDroid, ceux que tu crées dans Engram ou ceux que l'IA écrit à partir de tes notes."
+    "description": "Application Android qui révise tes flashcards avec toi, à la voix. Un tuteur lit chaque carte, écoute ta réponse et évalue ce que tu voulais dire. Fonctionne avec les paquets que tu as déjà, ceux que tu crées dans Engram ou ceux que l'IA écrit à partir de tes notes."
   },
   "skip": "Aller au contenu",
   "nav": {
@@ -115,7 +115,7 @@
   "decks": {
     "title": "Apporte tes paquets, ou crées-en.",
     "items": [
-      "Tes paquets AnkiDroid",
+      "Les paquets que tu as déjà",
       "Des paquets créés dans Engram",
       "Des paquets écrits à partir de tes notes"
     ],
@@ -180,14 +180,6 @@
     "privacyLink": "Lire la politique de confidentialité",
     "items": [
       {
-        "question": "Ai-je besoin d'AnkiDroid ?",
-        "answer": "Non. Tu peux créer des paquets dans Engram, ou demander à l'IA d'en écrire un à partir de tes notes. Si tu utilises déjà AnkiDroid, Engram peut aussi réviser ces paquets."
-      },
-      {
-        "question": "Est-ce que ça modifie ma collection Anki ?",
-        "answer": "Seulement les notes. Engram lit tes cartes via l'API officielle d'AnkiDroid et enregistre chaque résultat comme Good ou Again, comme si tu avais appuyé toi-même. Les cartes, types de notes et options de paquet restent tels quels."
-      },
-      {
         "question": "Et s'il me corrige mal ?",
         "answer": "Dis « J'avais raison » et la carte à laquelle tu viens de répondre est marquée correcte. « C'était faux » fait l'inverse."
       },
@@ -222,7 +214,6 @@
     "hint": "Android 7 ou plus récent"
   },
   "footer": {
-    "builtBy": "Créé par Tobías Pardo · UTN Facultad Regional Delta",
     "legal": "Mentions légales",
     "links": {
       "privacy": "Confidentialité",
@@ -230,7 +221,6 @@
       "deleteAccount": "Supprimer ton compte",
       "contact": "Support"
     },
-    "trademark": "Anki et AnkiDroid sont des marques de leurs propriétaires respectifs. Engram est un produit indépendant, ni affilié à eux ni approuvé par eux.",
     "copyright": "Engram",
     "legalInEnglish": "(en anglais)"
   }

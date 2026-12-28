@@ -7,7 +7,7 @@ import { bump, clamp, film, Ink, lerp, ramp, spring } from "./motion";
 
 const all = (root: Element, s: string) => Array.from(root.querySelectorAll<HTMLElement>(s));
 
-/** AnkiDroid: the due counts go down, a card turned for each one. */
+/** Decks you already have: the due counts go down, a card turned for each one. */
 function due(root: HTMLElement) {
   const rows = all(root, "[data-row]").map((r) => ({
     r,

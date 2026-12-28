@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Engram · Study your flashcards out loud",
-    "description": "Android app that studies your flashcards with you by voice. A tutor reads each card, listens to your answer and grades what you meant. Works with AnkiDroid decks, decks you make in Engram, or decks written by AI from your notes."
+    "description": "Android app that studies your flashcards with you by voice. A tutor reads each card, listens to your answer and grades what you meant. Works with decks you already have, decks you make in Engram, or decks written by AI from your notes."
   },
   "skip": "Skip to content",
   "nav": {
@@ -115,7 +115,7 @@
   "decks": {
     "title": "Bring your decks, or make new ones.",
     "items": [
-      "Your AnkiDroid decks",
+      "Decks you already have",
       "Decks you make in Engram",
       "Decks written from your notes"
     ],
@@ -180,14 +180,6 @@
     "privacyLink": "Read the privacy policy",
     "items": [
       {
-        "question": "Do I need AnkiDroid?",
-        "answer": "No. You can make decks in Engram, or have AI write one from your notes. If you already use AnkiDroid, Engram can study those decks too."
-      },
-      {
-        "question": "Does it change my Anki collection?",
-        "answer": "Only the grades. Engram reads your cards through AnkiDroid's official API and writes each result back as Good or Again, as if you had tapped it. Cards, note types and deck options stay as they are."
-      },
-      {
         "question": "What if it grades me wrong?",
         "answer": "Say \"I was right\" and the card you just answered is marked correct. \"That was wrong\" works the other way."
       },
@@ -222,7 +214,6 @@
     "hint": "Android 7 or newer"
   },
   "footer": {
-    "builtBy": "Built by Tobías Pardo · UTN Facultad Regional Delta",
     "legal": "Legal",
     "links": {
       "privacy": "Privacy",
@@ -230,7 +221,6 @@
       "deleteAccount": "Delete your account",
       "contact": "Support"
     },
-    "trademark": "Anki and AnkiDroid are trademarks of their respective owners. Engram is an independent product and is not affiliated with or endorsed by them.",
     "copyright": "Engram",
     "legalInEnglish": ""
   }
