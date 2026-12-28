@@ -4,10 +4,10 @@ export const SITE_URL = "https://engramcards.com";
 export const SUPPORT_EMAIL = "support@engramcards.com";
 
 /**
- * Google Play listing. Empty until the app is published: the download buttons then
- * become "Join the test group" (mailto SUPPORT_EMAIL). Set it and every CTA switches.
+ * Google Play listing, public since 2026-12-28. If emptied, every download button
+ * becomes "Join the test group" (mailto SUPPORT_EMAIL).
  */
-export const PLAY_URL = "";
+export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.engram.app";
 
 /**
  * Pro's price is not set yet (App functions/src/plans.ts, 2026-11-17): the page shows
