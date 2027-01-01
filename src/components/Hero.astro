@@ -19,7 +19,7 @@ const i = t(locale);
     <div>
       <h1 class="disp hero-title"><Title text={i.hero.title} /></h1>
       <p class="hero-lede mt-3 max-w-[34rem] text-[17px] leading-normal sm:mt-6 sm:text-[19px] sm:leading-relaxed">{i.hero.lede}</p>
-      <div class="hero-ctas mt-5 flex items-center flex-wrap gap-[10px] sm:mt-9 sm:gap-3">
+      <div class="hero-ctas mt-5 flex items-center flex-wrap gap-3 sm:mt-9 sm:gap-4">
         <DownloadLink locale={locale} />
         {TRY[locale] && <a href="#try" class="btn btn-o btn-lg">{TRY[locale].hero}</a>}
       </div>
@@ -38,6 +38,9 @@ const i = t(locale);
   .hero-lede {
     color: var(--mesa-on-felt2);
   }
+  .hero-ctas > .btn {
+    height: 4rem;
+  }
   /* On a phone the live card has to be on the first screen: everything above it is tight. */
   @media (max-width: 639px) {
     .hero {
@@ -47,11 +50,14 @@ const i = t(locale);
       font-size: min(11vw, 44px);
     }
     .hero-ctas {
+      width: min(100%, calc(100vw - 2rem));
       flex-wrap: nowrap;
     }
     .hero-ctas > .btn {
+      height: 3.5rem;
       flex: 1 1 0;
       text-align: center;
+      text-wrap: balance;
       white-space: normal;
       padding-inline: 12px;
       font-size: 15px;

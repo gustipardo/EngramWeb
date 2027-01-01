@@ -120,7 +120,7 @@ const topics = Object.keys(c.topics) as (keyof typeof c.topics)[];
 
         <button type="button" class="btn btn-lg when-feedback" data-next>{c.next} <PxIcon name="arrow" size={14} /></button>
 
-        <div class="flex flex-wrap justify-center gap-3 when-end">
+        <div class="flex flex-wrap items-center justify-center gap-4 when-end">
           <DownloadLink locale={locale} />
           <button type="button" class="btn btn-o" data-again>{c.again}</button>
         </div>

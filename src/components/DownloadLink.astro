@@ -12,36 +12,57 @@ const { locale, compact, class: extra } = Astro.props;
 const i = t(locale);
 ---
 <a
+  data-locale={locale}
   href={getEngramHref(i.cta.mailSubject)}
   class:list={[PLAY_URL ? 'play-badge' : 'btn', compact && 'compact', extra]}
 >
   {PLAY_URL ? (
-    <img src={`/play/${locale}.png`} width="646" height="250" alt={i.cta.button} class:list={{ english: locale === 'en' }} />
+    <img src={`/play/${locale}.png`} width="646" height="250" alt={i.cta.button} />
   ) : i.nav.ctaEarly}
 </a>
 
 <style>
-  /* Match the large and small buttons. Only the transparent PNG margins differ. */
+  /* Match the background of each Google PNG. Keep the original artwork
+     centered and replace only its outer frame with the button's border. */
   .play-badge {
-    width: 10.9375rem;
-    max-width: 100%;
-    aspect-ratio: 646 / 192;
-    overflow: hidden;
+    --play-fill: #040707;
     position: relative;
+    width: 13rem;
+    height: 4rem;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--play-fill);
+    border: 1px solid rgb(255 255 255 / 48%);
+    border-radius: var(--cafe-radius-button);
+    box-shadow: var(--soft-shadow);
   }
-  .compact {
-    width: 7.5625rem;
-  }
+  .play-badge[data-locale="nl"] { --play-fill: #0a0b09; }
+  .play-badge[data-locale="en"] { --play-fill: black; }
   img {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 100%;
+    width: 88%;
     max-width: none;
     height: auto;
+    clip-path: inset(18% 4%);
   }
-  .english {
-    width: calc(100% * 646 / 564);
+  [data-locale="en"] img {
+    width: 101%;
+    clip-path: inset(22% 10%);
+  }
+  .play-badge:hover { border-color: white; }
+  .play-badge:active { box-shadow: none; }
+  @media (max-width: 639px) {
+    .play-badge {
+      width: min(10.75rem, 46vw);
+      height: 3.5rem;
+    }
+  }
+  .compact {
+    width: 9rem;
+    height: 2.75rem;
+    border-radius: var(--cafe-radius-control);
   }
 </style>
