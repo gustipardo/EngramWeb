@@ -6,7 +6,7 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
   locale="en"
   title="Privacy Policy"
   description="How Engram (Conversational Flashcards) collects, uses, and shares your information."
-  effective="December 28, 2026"
+  effective="January 1, 2027"
   selfPath="/en/privacy"
   altPath="/privacy"
 >
@@ -53,6 +53,10 @@ import LegalLayout from '../../layouts/LegalLayout.astro';
     and TypeSafe evaluates the text. Older versions may use OpenAI if Scribe fails.
     We do not retain your voice.
   </p>
+
+  <h3>Visits and campaigns</h3>
+  <p>We use PostHog to count landing page visits, demo starts and completions, and clicks to Google Play. Each page load gets a random identifier discarded on reload or close. We send the language, button location and campaign tags from the link. This measurement uses no cookies and excludes your answers. The provider receives the IP address when handling the connection. We skip this measurement when the browser signals Do Not Track or Global Privacy Control.</p>
+  <p>Google Play links may include campaign tags. When you open the app after installing it, we may receive these tags from Google Play and associate them with usage and subscription events in PostHog. We do not send the page visit identifier to Google Play.</p>
 
   <h3 id="demo">Website demo</h3>
   <p>

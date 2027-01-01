@@ -36,3 +36,8 @@ const { locale } = Astro.props;
   </main>
   <Footer locale={locale} />
 </Layout>
+
+<script>
+  import { measureLanding } from '../scripts/acquisition';
+  measureLanding();
+</script>

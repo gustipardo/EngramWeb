@@ -369,6 +369,7 @@ export function runTry(root: HTMLElement) {
     audio.stop();
     el.score.textContent = String(score);
     setState("end");
+    document.dispatchEvent(new Event("engram:try-end"));
   }
 
   /** One demo sounds at a time (the hero's session is the other one). */
@@ -381,6 +382,7 @@ export function runTry(root: HTMLElement) {
   });
 
   function start() {
+    document.dispatchEvent(new Event("engram:try-start"));
     claimSound();
     audio.unlock();
     at = 0;
