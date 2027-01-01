@@ -8,10 +8,9 @@
  */
 import Title from './Title.astro';
 import type { Locale } from '../i18n';
-import { t } from '../i18n';
 import { TRY, type TryCopy } from '../i18n/try';
 import cards from '../lib/tryCards.json';
-import { getEngramHref, PLAY_URL } from '../lib/site';
+import DownloadLink from './DownloadLink.astro';
 import Musgo from './Musgo.astro';
 import PixelLogo from './PixelLogo.astro';
 import PxIcon from './PxIcon.astro';
@@ -21,7 +20,6 @@ interface Props {
 }
 const { locale } = Astro.props;
 const c = TRY[locale] as TryCopy;
-const i = t(locale);
 const decks = cards[locale as keyof typeof cards];
 const topics = Object.keys(c.topics) as (keyof typeof c.topics)[];
 ---
@@ -123,7 +121,7 @@ const topics = Object.keys(c.topics) as (keyof typeof c.topics)[];
         <button type="button" class="btn btn-lg when-feedback" data-next>{c.next} <PxIcon name="arrow" size={14} /></button>
 
         <div class="flex flex-wrap justify-center gap-3 when-end">
-          <a href={getEngramHref(i.cta.mailSubject)} class="btn">{PLAY_URL ? i.nav.cta : i.nav.ctaEarly}</a>
+          <DownloadLink locale={locale} />
           <button type="button" class="btn btn-o" data-again>{c.again}</button>
         </div>
       </div>

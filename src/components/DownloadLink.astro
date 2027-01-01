@@ -1,0 +1,47 @@
+---
+import { t, type Locale } from '../i18n';
+import { getEngramHref, PLAY_URL } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+  class?: string;
+}
+
+const { locale, compact, class: extra } = Astro.props;
+const i = t(locale);
+---
+<a
+  href={getEngramHref(i.cta.mailSubject)}
+  class:list={[PLAY_URL ? 'play-badge' : 'btn', compact && 'compact', extra]}
+>
+  {PLAY_URL ? (
+    <img src={`/play/${locale}.png`} width="646" height="250" alt={i.cta.button} class:list={{ english: locale === 'en' }} />
+  ) : i.nav.ctaEarly}
+</a>
+
+<style>
+  /* Match the large and small buttons. Only the transparent PNG margins differ. */
+  .play-badge {
+    width: 10.9375rem;
+    max-width: 100%;
+    aspect-ratio: 646 / 192;
+    overflow: hidden;
+    position: relative;
+  }
+  .compact {
+    width: 7.5625rem;
+  }
+  img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+  .english {
+    width: calc(100% * 646 / 564);
+  }
+</style>

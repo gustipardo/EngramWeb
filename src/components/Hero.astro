@@ -2,10 +2,9 @@
 import type { Locale } from '../i18n';
 import { t } from '../i18n';
 import Title from './Title.astro';
-import PxIcon from './PxIcon.astro';
 import SessionDemo from './SessionDemo.astro';
 import { TRY } from '../i18n/try';
-import { getEngramHref, PLAY_URL } from '../lib/site';
+import DownloadLink from './DownloadLink.astro';
 
 interface Props {
   locale: Locale;
@@ -13,7 +12,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const i = t(locale);
-const href = getEngramHref(i.cta.mailSubject);
 ---
 
 <section class="mat hero">
@@ -21,11 +19,8 @@ const href = getEngramHref(i.cta.mailSubject);
     <div>
       <h1 class="disp hero-title"><Title text={i.hero.title} /></h1>
       <p class="hero-lede mt-3 max-w-[34rem] text-[17px] leading-normal sm:mt-6 sm:text-[19px] sm:leading-relaxed">{i.hero.lede}</p>
-      <div class="hero-ctas mt-5 flex flex-wrap gap-[10px] sm:mt-9 sm:gap-3">
-        <a href={href} class="btn btn-lg">
-          <PxIcon name={PLAY_URL ? 'down' : 'mail'} />
-          {PLAY_URL ? i.hero.ctaPrimary : i.hero.ctaEarly}
-        </a>
+      <div class="hero-ctas mt-5 flex items-center flex-wrap gap-[10px] sm:mt-9 sm:gap-3">
+        <DownloadLink locale={locale} />
         {TRY[locale] && <a href="#try" class="btn btn-o btn-lg">{TRY[locale].hero}</a>}
       </div>
       <p class="mt-5 hidden text-[16px] sm:block" style="color:var(--mesa-on-felt2)">{i.cta.hint}</p>
@@ -51,8 +46,13 @@ const href = getEngramHref(i.cta.mailSubject);
     .hero-title {
       font-size: min(11vw, 44px);
     }
-    .hero-ctas > a {
-      flex: 1 1 auto;
+    .hero-ctas {
+      flex-wrap: nowrap;
+    }
+    .hero-ctas > .btn {
+      flex: 1 1 0;
+      text-align: center;
+      white-space: normal;
       padding-inline: 12px;
       font-size: 15px;
     }

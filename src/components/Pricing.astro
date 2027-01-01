@@ -3,7 +3,8 @@ import type { Locale } from '../i18n';
 import { t } from '../i18n';
 import PxIcon from './PxIcon.astro';
 import SectionHead from './SectionHead.astro';
-import { getEngramHref, PLAY_URL } from '../lib/site';
+import DownloadLink from './DownloadLink.astro';
+import { PLAY_URL } from '../lib/site';
 
 interface Props {
   locale: Locale;
@@ -12,8 +13,6 @@ interface Props {
 const { locale } = Astro.props;
 const i = t(locale);
 const p = i.pricing;
-const href = getEngramHref(i.cta.mailSubject);
-const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
 ---
 
 <section id="pricing" class="scroll-mt-16 rule-t py-16 sm:py-24" aria-labelledby="pricing-h">
@@ -40,7 +39,7 @@ const ctaLabel = PLAY_URL ? i.nav.cta : i.nav.ctaEarly;
             }
           </ul>
           <span class="min-h-8 flex-1"></span>
-          <a href={href} class="btn w-full">{ctaLabel}</a>
+          <DownloadLink locale={locale} class="block mx-auto" />
         </div>
       </article>
 
